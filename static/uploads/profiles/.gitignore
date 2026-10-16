@@ -1,0 +1,10 @@
+# Abaikan seluruh file upload dalam folder profiles
+*
+
+# Pengecualian file konfigurasi git
+!.gitignore
+!.gitkeep
+
+# Pengecualian aset seeded
+!kepsek_default.webp
+!kepala_sekolah.webp

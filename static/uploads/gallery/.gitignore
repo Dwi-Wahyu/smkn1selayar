@@ -1,0 +1,18 @@
+# Abaikan seluruh file upload dalam folder gallery
+*
+
+# Pengecualian file konfigurasi git
+!.gitignore
+!.gitkeep
+
+# Pengecualian aset gambar yang di-seed
+!ekstrakurikuler-pramuka.jpg
+!literasi-perpustakaan.jpg
+!praktik-kerja-lapangan.jpg
+!praktik-lab-komputer.jpg
+!praktik-maritim-taruna.jpg
+!prestasi-juara-sulsel.jpg
+!prestasi-piala-lomba.jpg
+!ujian-praktik-kejuruan.jpg
+!upacara-bendera-paskibra.jpg
+!wisuda-kelulusan-siswa.jpg

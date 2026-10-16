@@ -1,0 +1,14 @@
+export { default as Navbar } from './Navbar.svelte';
+export { default as HeroSection } from './HeroSection.svelte';
+export { default as QuickActionSection } from './QuickActionSection.svelte';
+export { default as StudyProgramsSection } from './StudyProgramsSection.svelte';
+export { default as PrincipalGreetingSection } from './PrincipalGreetingSection.svelte';
+export { default as VisionMissionSection } from './VisionMissionSection.svelte';
+export { default as NewsSection } from './NewsSection.svelte';
+export { default as GallerySection } from './GallerySection.svelte';
+export { default as PartnersSection } from './PartnersSection.svelte';
+export { default as Footer } from './Footer.svelte';
+export { default as SplashScreen } from './SplashScreen.svelte';
+export { default as PpdbBannerSection } from './PpdbBannerSection.svelte';
+export { default as ArticleModal } from './ArticleModal.svelte';
+export { default as LightboxModal } from './LightboxModal.svelte';

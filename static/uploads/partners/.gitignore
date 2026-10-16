@@ -1,0 +1,11 @@
+# Abaikan seluruh file upload dalam folder partners
+*
+
+# Pengecualian file konfigurasi git
+!.gitignore
+!.gitkeep
+
+# Pengecualian aset seeded
+!samudera_laut.webp
+!brpbl.webp
+!selayar_net.webp

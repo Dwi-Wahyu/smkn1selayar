@@ -1,0 +1,11 @@
+# Abaikan seluruh file upload dalam folder news
+*
+
+# Pengecualian file konfigurasi git
+!.gitignore
+!.gitkeep
+
+# Pengecualian aset seeded
+!ppdb_2026.webp
+!sertifikasi_maritim.webp
+!pelepasan_pkl.webp

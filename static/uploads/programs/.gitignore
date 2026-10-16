@@ -1,0 +1,11 @@
+# Abaikan seluruh file upload dalam folder programs
+*
+
+# Pengecualian file konfigurasi git
+!.gitignore
+!.gitkeep
+
+# Pengecualian aset seeded
+!nkpi_cover.webp
+!apapl_cover.webp
+!tkj_cover.webp

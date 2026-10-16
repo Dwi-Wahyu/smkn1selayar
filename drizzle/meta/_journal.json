@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1791822168225,
+      "tag": "0000_rainy_rachel_grey",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1791822796257,
+      "tag": "0001_tricky_silver_centurion",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1791826109996,
+      "tag": "0002_short_the_twelve",
+      "breakpoints": true
+    }
+  ]
+}
