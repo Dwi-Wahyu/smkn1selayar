@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { sql } from 'drizzle-orm';
 import * as schema from '../schema.js';
 import { createSeedClient, type SeedDb } from './client.js';
 
@@ -31,6 +32,10 @@ export const schoolProfileData = {
 
 export async function seedProfile(db: SeedDb): Promise<void> {
 	console.log('--- SEEDING PROFIL SEKOLAH (SINGLETON) ---');
+
+	await db.execute(
+		sql`ALTER TABLE \`school_profile\` MODIFY COLUMN \`akreditasi\` varchar(500) NULL`
+	);
 
 	const existingProfile = await db.select().from(schema.schoolProfile).limit(1);
 

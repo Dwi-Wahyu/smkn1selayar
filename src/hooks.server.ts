@@ -5,7 +5,56 @@ import { redirect } from '@sveltejs/kit';
 import { type Handle, sequence } from '@sveltejs/kit/hooks';
 import { getTextDirection } from '#lib/paraglide/runtime.js';
 import { paraglideMiddleware } from '#lib/paraglide/server.js';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
+const UPLOAD_MIME_TYPES: Record<string, string> = {
+	'.webp': 'image/webp',
+	'.jpg': 'image/jpeg',
+	'.jpeg': 'image/jpeg',
+	'.png': 'image/png',
+	'.avif': 'image/avif',
+	'.svg': 'image/svg+xml',
+	'.pdf': 'application/pdf'
+};
+
+const UPLOADS_ROOT = path.resolve('static', 'uploads');
+
+const handleDynamicUploads: Handle = async ({ event, resolve }) => {
+	const { pathname } = event.url;
+
+	if (
+		(event.request.method === 'GET' || event.request.method === 'HEAD') &&
+		pathname.startsWith('/uploads/')
+	) {
+		const relativePath = decodeURIComponent(pathname.slice('/uploads/'.length));
+		const resolvedPath = path.resolve(UPLOADS_ROOT, relativePath);
+
+		if (resolvedPath.startsWith(UPLOADS_ROOT + path.sep)) {
+			try {
+				const stat = await fs.stat(resolvedPath);
+				if (stat.isFile()) {
+					const ext = path.extname(resolvedPath).toLowerCase();
+					const contentType = UPLOAD_MIME_TYPES[ext] || 'application/octet-stream';
+					const buffer = event.request.method === 'HEAD' ? null : await fs.readFile(resolvedPath);
+
+					return new Response(buffer, {
+						status: 200,
+						headers: {
+							'content-type': contentType,
+							'content-length': stat.size.toString(),
+							'cache-control': 'public, max-age=604800, stale-while-revalidate=86400'
+						}
+					});
+				}
+			} catch {
+				// Lanjutkan ke resolver standar jika berkas tidak ditemukan di static/uploads
+			}
+		}
+	}
+
+	return resolve(event);
+};
 
 const handleParaglide: Handle = ({ event, resolve }) => paraglideMiddleware(event.request, ({ request, locale }) => {
 	return resolve({ ...event, request }, {
@@ -44,4 +93,9 @@ const handleCacheHeaders: Handle = async ({ event, resolve }) => {
 	return response;
 };
 
-export const handle: Handle = sequence(handleParaglide, handleBetterAuth, handleCacheHeaders);
+export const handle: Handle = sequence(
+	handleDynamicUploads,
+	handleParaglide,
+	handleBetterAuth,
+	handleCacheHeaders
+);

@@ -1,0 +1,1 @@
+ALTER TABLE `school_profile` MODIFY COLUMN `akreditasi` varchar(500);
