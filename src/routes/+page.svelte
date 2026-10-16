@@ -11,7 +11,7 @@
 	import GallerySection from '#lib/components/landing/GallerySection.svelte';
 	import PartnersSection from '#lib/components/landing/PartnersSection.svelte';
 	import Footer from '#lib/components/landing/Footer.svelte';
-	import SplashScreen from '#lib/components/landing/SplashScreen.svelte';
+	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	let { data }: PageProps = $props();
 
@@ -21,6 +21,7 @@
 	const pageDesc = $derived(
 		`Website Resmi ${data.profile?.namaSekolah || 'SMK Negeri 5 Selayar'}, sekolah kejuruan kemaritiman dan teknologi di Kabupaten Kepulauan Selayar. Program keahlian NKPI, APAPL, dan TKJ.`
 	);
+	const heroSrcSet = getResponsiveSrcSet('/hero.webp', 'hero');
 </script>
 
 <svelte:head>
@@ -30,12 +31,17 @@
 	<meta property="og:description" content={pageDesc} />
 	<meta property="og:image" content="/hero.webp" />
 	<meta property="og:type" content="website" />
+	<link
+		rel="preload"
+		as="image"
+		href="/hero.webp"
+		imagesrcset={heroSrcSet}
+		imagesizes="100vw"
+		fetchpriority="high"
+	/>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
-	<!-- Splash Screen Preloader (SMK & Vokasi Logos Berdampingan) -->
-	<SplashScreen profile={data.profile} />
-
 	<!-- Official Top Header & Navbar -->
 	<Navbar contacts={data.contacts} />
 

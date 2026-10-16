@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { IconX, IconChevronLeft, IconChevronRight, IconCalendar, IconTag } from '@tabler/icons-svelte';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface GalleryItem {
 		id: number;
@@ -99,11 +100,16 @@
 			<!-- Image Content View -->
 			<div class="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[300px] max-h-[65vh]">
 				<img
-					src={item.gambarUrl}
+					src={getOptimizedImageUrl(item.gambarUrl)}
+					srcset={getResponsiveSrcSet(item.gambarUrl, 'gallery')}
+					sizes="(max-width: 1024px) 95vw, 1024px"
 					alt={item.judul}
+					decoding="async"
 					class="max-w-full max-h-full object-contain select-none"
 					onerror={(e) => {
-						(e.currentTarget as HTMLImageElement).src = '/hero.webp';
+						const target = e.currentTarget as HTMLImageElement;
+						target.removeAttribute('srcset');
+						target.src = '/hero.webp';
 					}}
 				/>
 

@@ -8,6 +8,7 @@
 	} from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface StudyProgram {
 		id: number;
@@ -112,22 +113,25 @@
 						<div>
 							<!-- Cover Image -->
 							<div class="relative h-56 w-full overflow-hidden bg-slate-800">
-								{#if prog.gambarSampul}
-									<img
-										src={prog.gambarSampul}
-										alt={prog.nama}
-										class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-										onerror={(e) => {
-											(e.currentTarget as HTMLImageElement).src = '/hero.webp';
-										}}
-									/>
-								{:else}
-									<img
-										src="/hero.webp"
-										alt={prog.nama}
-										class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-									/>
-								{/if}
+								<img
+									src={getOptimizedImageUrl(prog.gambarSampul)}
+									srcset={getResponsiveSrcSet(
+										prog.gambarSampul || '/hero.webp',
+										prog.gambarSampul ? 'programs' : 'hero'
+									)}
+									sizes="(max-width: 768px) 92vw, (max-width: 1024px) 45vw, 380px"
+									width="400"
+									height="224"
+									loading="lazy"
+									decoding="async"
+									alt={prog.nama}
+									class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+									onerror={(e) => {
+										const target = e.currentTarget as HTMLImageElement;
+										target.removeAttribute('srcset');
+										target.src = '/hero.webp';
+									}}
+								/>
 								<div class="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
 							</div>
 

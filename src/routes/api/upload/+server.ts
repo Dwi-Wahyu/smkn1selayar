@@ -2,11 +2,15 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { processImageBuffer, type AssetCategory } from '#lib/server/image-processor.js';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	// 1. Otorisasi admin aktif
 	if (!locals.user) {
-		return json({ success: false, message: 'Akses tidak diizinkan. Silakan login terlebih dahulu.' }, { status: 401 });
+		return json(
+			{ success: false, message: 'Akses tidak diizinkan. Silakan login terlebih dahulu.' },
+			{ status: 401 }
+		);
 	}
 
 	try {
@@ -29,37 +33,61 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			'image/jpeg': 'jpg',
 			'image/png': 'png',
 			'image/webp': 'webp',
+			'image/avif': 'avif',
 			'application/pdf': 'pdf'
 		};
 
 		if (!allowedTypes[file.type]) {
-			return json({ success: false, message: 'Format berkas tidak didukung. Harap gunakan JPEG, PNG, WebP, atau PDF.' }, { status: 400 });
+			return json(
+				{
+					success: false,
+					message: 'Format berkas tidak didukung. Harap gunakan JPEG, PNG, WebP, AVIF, atau PDF.'
+				},
+				{ status: 400 }
+			);
 		}
 
-		// 4. Validasi ukuran berkas (maksimal 10 MB untuk PDF, 5 MB untuk gambar)
+		// 4. Validasi ukuran berkas (maksimal 10 MB untuk PDF maupun gambar mentah sebelum kompresi)
 		const isPdf = file.type === 'application/pdf';
-		const maxSizeBytes = isPdf ? 10 * 1024 * 1024 : 5 * 1024 * 1024;
+		const maxSizeBytes = 10 * 1024 * 1024;
 		if (file.size > maxSizeBytes) {
-			return json({
-				success: false,
-				message: `Ukuran berkas melebihi batas maksimum ${isPdf ? '10 MB' : '5 MB'}.`
-			}, { status: 400 });
+			return json(
+				{
+					success: false,
+					message: 'Ukuran berkas melebihi batas maksimum 10 MB.'
+				},
+				{ status: 400 }
+			);
 		}
 
-		// 5. Sanitasi nama berkas unik
-		const ext = allowedTypes[file.type];
-		const sanitizedName = `${folder}_${Date.now()}_${crypto.randomUUID().slice(0, 8)}.${ext}`;
-
+		// 5. Sanitasi nama berkas unik & pemrosesan mandiri
+		const baseName = `${folder}_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`;
 		const targetDir = path.resolve('static', 'uploads', folder);
 		await fs.mkdir(targetDir, { recursive: true });
-		const targetPath = path.join(targetDir, sanitizedName);
 
 		const buffer = Buffer.from(await file.arrayBuffer());
-		await fs.writeFile(targetPath, buffer);
+
+		if (isPdf) {
+			const sanitizedName = `${baseName}.pdf`;
+			const targetPath = path.join(targetDir, sanitizedName);
+			await fs.writeFile(targetPath, buffer);
+
+			return json({
+				success: true,
+				url: `/uploads/${folder}/${sanitizedName}`
+			});
+		}
+
+		// Konversi gambar ke WebP teroptimasi & buat subset ukuran responsif (-400w, -800w, dst.)
+		const category = (folder === 'documents' ? 'news' : folder) as AssetCategory;
+		const processed = await processImageBuffer(buffer, category, targetDir, baseName);
 
 		return json({
 			success: true,
-			url: `/uploads/${folder}/${sanitizedName}`
+			url: `/uploads/${folder}/${processed.mainFile}`,
+			variants: processed.variants.map((v) => `/uploads/${folder}/${v}`),
+			originalSizeBytes: file.size,
+			optimizedSizeBytes: processed.optimizedSizeBytes
 		});
 	} catch (err) {
 		console.error('Error saat menyimpan unggahan berkas:', err);

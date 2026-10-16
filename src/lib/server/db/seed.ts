@@ -7,7 +7,8 @@ import {
 	seedNews,
 	seedPrograms,
 	seedPartners,
-	seedGallery
+	seedGallery,
+	optimizeAllSeedAssets
 } from './seeds/index.js';
 
 export async function runAllSeeds() {
@@ -15,6 +16,9 @@ export async function runAllSeeds() {
 
 	try {
 		console.log('=== MEMULAI PROSES DATABASE SEEDING ===');
+
+		// 0. Optimasi aset gambar & buat subset responsif (.webp)
+		await optimizeAllSeedAssets();
 
 		// 1. User Seeder
 		const adminId = await seedUser(db);

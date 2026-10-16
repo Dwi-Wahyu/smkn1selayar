@@ -5,7 +5,7 @@
 !.gitignore
 !.gitkeep
 
-# Pengecualian aset seeded
-!ppdb_2026.webp
-!sertifikasi_maritim.webp
-!pelepasan_pkl.webp
+# Pengecualian aset seeded beserta subset responsifnya
+!ppdb_2026*.webp
+!sertifikasi_maritim*.webp
+!pelepasan_pkl*.webp

@@ -3,6 +3,7 @@ import type { PageServerLoad, Actions } from './$types.js';
 import { db } from '#lib/server/db/index.js';
 import * as schema from '#lib/server/db/schema.js';
 import { newsArticleSchema } from '#lib/schemas/school.js';
+import { ensureOptimizedUploadUrl } from '#lib/server/image-processor.js';
 import type { ValidationError } from 'yup';
 
 export const load: PageServerLoad = async () => {
@@ -47,6 +48,7 @@ export const actions: Actions = {
 		}
 
 		try {
+			rawData.thumbnail = await ensureOptimizedUploadUrl(rawData.thumbnail, 'news');
 			await db.insert(schema.newsArticles).values({
 				judul: rawData.judul,
 				slug: rawData.slug,

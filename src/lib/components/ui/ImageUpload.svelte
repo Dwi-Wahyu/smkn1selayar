@@ -1,5 +1,13 @@
 <script lang="ts">
-	import { IconUpload, IconPhoto, IconTrash, IconLoader2, IconAlertCircle } from '@tabler/icons-svelte';
+	import {
+		IconUpload,
+		IconPhoto,
+		IconTrash,
+		IconLoader2,
+		IconAlertCircle,
+		IconSparkles
+	} from '@tabler/icons-svelte';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Props {
 		label?: string;
@@ -18,7 +26,7 @@
 		folder = 'news',
 		name,
 		error,
-		helperText = 'Format: JPG, PNG, atau WebP (Maks. 5 MB)',
+		helperText = 'Format: JPG, PNG, WebP, atau AVIF (Otomatis dioptimasi ke WebP Responsif)',
 		class: className = '',
 		onUploadSuccess
 	}: Props = $props();
@@ -26,6 +34,11 @@
 	let fileInput = $state<HTMLInputElement>();
 	let isUploading = $state(false);
 	let uploadError = $state<string | null>(null);
+	let optimizationInfo = $state<string | null>(null);
+
+	function formatKiB(bytes: number): string {
+		return `${(bytes / 1024).toFixed(1)} KiB`;
+	}
 
 	async function handleFileChange(e: Event) {
 		const target = e.target as HTMLInputElement;
@@ -33,6 +46,7 @@
 		if (!file) return;
 
 		uploadError = null;
+		optimizationInfo = null;
 		isUploading = true;
 
 		try {
@@ -51,6 +65,12 @@
 				uploadError = data.message || 'Gagal mengunggah berkas gambar.';
 			} else {
 				value = data.url;
+				if (data.originalSizeBytes && data.optimizedSizeBytes) {
+					const variantCount = Array.isArray(data.variants) ? data.variants.length + 1 : 1;
+					optimizationInfo = `Dioptimasi: ${formatKiB(data.originalSizeBytes)} → ${formatKiB(data.optimizedSizeBytes)} (${variantCount} ukuran WebP responsif)`;
+				} else {
+					optimizationInfo = 'Gambar telah dioptimasi ke WebP & subset ukuran responsif.';
+				}
 				if (onUploadSuccess) {
 					onUploadSuccess(data.url);
 				}
@@ -66,6 +86,7 @@
 	function removeImage() {
 		value = '';
 		uploadError = null;
+		optimizationInfo = null;
 	}
 </script>
 
@@ -83,30 +104,43 @@
 
 	<input
 		type="file"
-		accept="image/jpeg,image/png,image/webp"
+		accept="image/jpeg,image/png,image/webp,image/avif"
 		bind:this={fileInput}
 		onchange={handleFileChange}
 		class="hidden"
 	/>
 
 	{#if value}
-		<div class="relative group rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden bg-gray-50 dark:bg-gray-800/60 p-2 flex items-center gap-4">
+		<div class="relative group rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden bg-gray-50 dark:bg-gray-800/60 p-2.5 flex items-center gap-4">
 			<div class="w-24 h-24 rounded-lg bg-gray-200 dark:bg-gray-700 overflow-hidden shrink-0 flex items-center justify-center">
 				<img
-					src={value}
+					src={getOptimizedImageUrl(value)}
+					srcset={getResponsiveSrcSet(value, folder)}
+					sizes="96px"
+					width="96"
+					height="96"
+					loading="lazy"
+					decoding="async"
 					alt="Pratinjau media"
 					class="w-full h-full object-cover"
 					onerror={(e) => {
-						// fallback if image not found
-						(e.currentTarget as HTMLElement).style.display = 'none';
+						const target = e.currentTarget as HTMLImageElement;
+						target.removeAttribute('srcset');
+						target.style.display = 'none';
 					}}
 				/>
 			</div>
 
 			<div class="flex-1 min-w-0">
-				<p class="text-xs font-mono text-gray-500 dark:text-gray-400 truncate mb-2">
-					{value}
+				<p class="text-xs font-mono text-gray-500 dark:text-gray-400 truncate mb-1">
+					{getOptimizedImageUrl(value)}
 				</p>
+
+				<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 mb-2">
+					<IconSparkles size={12} />
+					<span>{optimizationInfo || 'WebP & Subset Responsif Aktif'}</span>
+				</div>
+
 				<div class="flex items-center gap-2">
 					<button
 						type="button"
@@ -145,7 +179,9 @@
 			{#if isUploading}
 				<div class="flex flex-col items-center justify-center py-2">
 					<IconLoader2 size={32} class="animate-spin text-blue-600 dark:text-blue-400 mb-2" />
-					<p class="text-xs font-semibold text-gray-700 dark:text-gray-300">Sedang mengunggah berkas...</p>
+					<p class="text-xs font-semibold text-gray-700 dark:text-gray-300">
+						Mengunggah & mengoptimasi ukuran gambar...
+					</p>
 				</div>
 			{:else}
 				<div class="flex flex-col items-center justify-center">

@@ -15,6 +15,7 @@
 		ConfirmModal
 	} from '#lib/components/index.js';
 	import { toast } from '#lib/utils/toast.svelte.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconBuildingCommunity,
 		IconPlus,
@@ -156,11 +157,19 @@
 											<div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0 flex items-center justify-center border border-gray-200 dark:border-gray-700 p-1">
 												{#if partner.logo}
 													<img
-														src={partner.logo}
+														src={getOptimizedImageUrl(partner.logo)}
+														srcset={getResponsiveSrcSet(partner.logo, 'partners')}
+														sizes="48px"
+														width="48"
+														height="48"
+														loading="lazy"
+														decoding="async"
 														alt=""
 														class="w-full h-full object-contain"
 														onerror={(e) => {
-															(e.currentTarget as HTMLElement).style.display = 'none';
+															const target = e.currentTarget as HTMLImageElement;
+															target.removeAttribute('srcset');
+															target.style.display = 'none';
 														}}
 													/>
 												{:else}

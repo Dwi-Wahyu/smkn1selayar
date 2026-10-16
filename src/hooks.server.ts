@@ -28,4 +28,20 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 	return svelteKitHandler({ event, resolve, auth, building });
 };
 
-export const handle: Handle = sequence(handleParaglide, handleBetterAuth);
+const handleCacheHeaders: Handle = async ({ event, resolve }) => {
+	const response = await resolve(event);
+	const pathname = event.url.pathname;
+
+	if (
+		pathname.startsWith('/uploads/') ||
+		/\.(webp|jpg|jpeg|png|svg|ico|woff2?)$/i.test(pathname)
+	) {
+		if (!response.headers.has('cache-control')) {
+			response.headers.set('cache-control', 'public, max-age=604800, stale-while-revalidate=86400');
+		}
+	}
+
+	return response;
+};
+
+export const handle: Handle = sequence(handleParaglide, handleBetterAuth, handleCacheHeaders);

@@ -8,13 +8,14 @@
 	import Reveal from '#lib/components/Reveal.svelte';
 	import CardSelect from '#lib/components/ui/CardSelect.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Article {
 		id: number;
 		judul: string;
 		slug: string;
 		ringkasan?: string | null;
-		konten: string;
+		konten?: string;
 		thumbnail?: string | null;
 		isFeatured?: boolean | null;
 		viewsCount?: number | null;
@@ -132,11 +133,22 @@
 									class="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-800 block"
 								>
 									<img
-										src={featuredArticle.thumbnail || '/hero.webp'}
+										src={getOptimizedImageUrl(featuredArticle.thumbnail)}
+										srcset={getResponsiveSrcSet(
+											featuredArticle.thumbnail || '/hero.webp',
+											featuredArticle.thumbnail ? 'news' : 'hero'
+										)}
+										sizes="(max-width: 1024px) 92vw, 55vw"
+										width="800"
+										height="450"
+										loading="lazy"
+										decoding="async"
 										alt={featuredArticle.judul}
 										class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
 										onerror={(e) => {
-											(e.currentTarget as HTMLImageElement).src = '/hero.webp';
+											const target = e.currentTarget as HTMLImageElement;
+											target.removeAttribute('srcset');
+											target.src = '/hero.webp';
 										}}
 									/>
 									<div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
@@ -194,11 +206,22 @@
 									class="relative w-full sm:w-36 h-36 sm:h-auto rounded-xl overflow-hidden bg-slate-800 shrink-0 block"
 								>
 									<img
-										src={article.thumbnail || '/hero.webp'}
+										src={getOptimizedImageUrl(article.thumbnail)}
+										srcset={getResponsiveSrcSet(
+											article.thumbnail || '/hero.webp',
+											article.thumbnail ? 'news' : 'hero'
+										)}
+										sizes="(max-width: 640px) 92vw, 160px"
+										width="400"
+										height="267"
+										loading="lazy"
+										decoding="async"
 										alt={article.judul}
 										class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
 										onerror={(e) => {
-											(e.currentTarget as HTMLImageElement).src = '/hero.webp';
+											const target = e.currentTarget as HTMLImageElement;
+											target.removeAttribute('srcset');
+											target.src = '/hero.webp';
 										}}
 									/>
 								</a>

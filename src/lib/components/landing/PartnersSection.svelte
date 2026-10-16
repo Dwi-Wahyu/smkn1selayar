@@ -2,6 +2,7 @@
 	import { IconBuildingSkyscraper, IconExternalLink, IconBriefcase } from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Partner {
 		id: number;
@@ -56,9 +57,6 @@
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<!-- Section Header (Scroll Reveal) -->
 		<Reveal preset="slide-up" duration={600} class="text-center max-w-3xl mx-auto mb-12">
-			<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 mb-3">
-				{m.partners_badge()}
-			</span>
 			<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
 				{m.partners_title()}
 			</h2>
@@ -81,10 +79,15 @@
 						<div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center overflow-hidden">
 							{#if p.logo}
 								<img
-									src={p.logo}
+									src={getOptimizedImageUrl(p.logo)}
+									srcset={getResponsiveSrcSet(p.logo, 'partners')}
+									sizes="48px"
+									width="48"
+									height="48"
 									alt={p.nama}
 									class="w-full h-full object-contain p-1"
 									loading="lazy"
+									decoding="async"
 								/>
 							{:else}
 								<IconBuildingSkyscraper size={24} />

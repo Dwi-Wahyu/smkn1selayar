@@ -11,6 +11,7 @@
 	} from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Profile {
 		namaSekolah?: string;
@@ -138,12 +139,21 @@
 						<div class="relative aspect-[3/4] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
 							<img
 								src={profile?.fotoKepalaSekolah || '/uploads/profiles/kepsek_default.webp'}
+								srcset={getResponsiveSrcSet(
+									profile?.fotoKepalaSekolah || '/uploads/profiles/kepsek_default.webp',
+									'profiles'
+								)}
+								sizes="(max-width: 1024px) 92vw, 380px"
+								width="400"
+								height="533"
 								alt={namaKepsek}
 								class="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-500"
 								loading="lazy"
+								decoding="async"
 								onerror={(e) => {
 									const target = e.currentTarget as HTMLImageElement;
 									if (!target.src.includes('kepala_sekolah.webp')) {
+										target.removeAttribute('srcset');
 										target.src = '/uploads/profiles/kepala_sekolah.webp';
 									}
 								}}

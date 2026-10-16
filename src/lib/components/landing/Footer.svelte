@@ -16,6 +16,7 @@
 	} from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Contacts {
 		alamat?: string;
@@ -77,6 +78,12 @@
 				<div class="flex items-center gap-3">
 					<img
 						src="/logo.webp"
+						srcset={getResponsiveSrcSet('/logo.webp', 'logo')}
+						sizes="56px"
+						width="56"
+						height="56"
+						loading="lazy"
+						decoding="async"
 						alt="Logo SMKN 5 Selayar"
 						class="w-14 h-14 object-contain"
 					/>
@@ -105,6 +112,12 @@
 				<div class="pt-2 flex items-center gap-4">
 					<img
 						src="/smk-bisa-hebat.webp"
+						srcset={getResponsiveSrcSet('/smk-bisa-hebat.webp', 'vokasi')}
+						sizes="64px"
+						width="64"
+						height="48"
+						loading="lazy"
+						decoding="async"
 						alt="SMK Bisa Hebat"
 						class="h-10 w-auto object-contain brightness-95"
 					/>

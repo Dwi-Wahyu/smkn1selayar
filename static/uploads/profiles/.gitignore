@@ -5,6 +5,6 @@
 !.gitignore
 !.gitkeep
 
-# Pengecualian aset seeded
-!kepsek_default.webp
-!kepala_sekolah.webp
+# Pengecualian aset seeded beserta subset responsifnya
+!kepsek_default*.webp
+!kepala_sekolah*.webp

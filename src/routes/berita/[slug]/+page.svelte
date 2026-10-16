@@ -5,6 +5,7 @@
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconCalendar,
 		IconEye,
@@ -140,11 +141,22 @@
 			<Reveal preset="slide-up" delay={150} duration={650} class="mt-8 mb-10">
 				<div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-slate-900">
 					<img
-						src={data.article.thumbnail || '/hero.webp'}
+						src={getOptimizedImageUrl(data.article.thumbnail)}
+						srcset={getResponsiveSrcSet(
+							data.article.thumbnail || '/hero.webp',
+							data.article.thumbnail ? 'news' : 'hero'
+						)}
+						sizes="(max-width: 1024px) 95vw, 896px"
+						width="1200"
+						height="675"
+						fetchpriority="high"
+						decoding="async"
 						alt={data.article.judul}
 						class="w-full h-full object-cover"
 						onerror={(e) => {
-							(e.currentTarget as HTMLImageElement).src = '/hero.webp';
+							const target = e.currentTarget as HTMLImageElement;
+							target.removeAttribute('srcset');
+							target.src = '/hero.webp';
 						}}
 					/>
 				</div>
@@ -227,11 +239,22 @@
 								<div>
 									<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-800">
 										<img
-											src={rel.thumbnail || '/hero.webp'}
+											src={getOptimizedImageUrl(rel.thumbnail)}
+											srcset={getResponsiveSrcSet(
+												rel.thumbnail || '/hero.webp',
+												rel.thumbnail ? 'news' : 'hero'
+											)}
+											sizes="(max-width: 768px) 92vw, 280px"
+											width="400"
+											height="250"
+											loading="lazy"
+											decoding="async"
 											alt={rel.judul}
 											class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
 											onerror={(e) => {
-												(e.currentTarget as HTMLImageElement).src = '/hero.webp';
+												const target = e.currentTarget as HTMLImageElement;
+												target.removeAttribute('srcset');
+												target.src = '/hero.webp';
 											}}
 										/>
 									</div>

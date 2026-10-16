@@ -5,7 +5,7 @@
 !.gitignore
 !.gitkeep
 
-# Pengecualian aset seeded
-!nkpi_cover.webp
-!apapl_cover.webp
-!tkj_cover.webp
+# Pengecualian aset seeded beserta subset responsifnya
+!nkpi_cover*.webp
+!apapl_cover*.webp
+!tkj_cover*.webp

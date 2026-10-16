@@ -3,6 +3,7 @@
 	import LightboxModal from './LightboxModal.svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface GalleryItem {
 		id: number;
@@ -75,9 +76,6 @@
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<!-- Section Header (Scroll Reveal) -->
 		<Reveal preset="slide-up" duration={600} class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-			<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 mb-3">
-				{m.gallery_badge()}
-			</span>
 			<h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
 				{m.gallery_title()}
 			</h2>
@@ -126,12 +124,19 @@
 					>
 						<!-- Image Background -->
 						<img
-							src={item.gambarUrl}
+							src={getOptimizedImageUrl(item.gambarUrl)}
+							srcset={getResponsiveSrcSet(item.gambarUrl, 'gallery')}
+							sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px"
+							width="400"
+							height="300"
 							alt={item.judul}
 							loading="lazy"
+							decoding="async"
 							class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
 							onerror={(e) => {
-								(e.currentTarget as HTMLImageElement).src = '/hero.webp';
+								const target = e.currentTarget as HTMLImageElement;
+								target.removeAttribute('srcset');
+								target.src = '/hero.webp';
 							}}
 						/>
 

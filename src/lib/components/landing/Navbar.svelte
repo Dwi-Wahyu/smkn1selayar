@@ -15,6 +15,7 @@
 	} from '@tabler/icons-svelte';
 	import { getLocale, setLocale } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Contacts {
 		telepon?: string | null;
@@ -282,6 +283,11 @@
 					<div class="relative w-12 h-12 flex items-center justify-center shrink-0">
 						<img
 							src="/logo.webp"
+							srcset={getResponsiveSrcSet('/logo.webp', 'logo')}
+							sizes="48px"
+							width="48"
+							height="48"
+							decoding="async"
 							alt="Logo SMKN 5 Selayar"
 							class="w-12 h-12 object-contain group-hover:scale-105 transition-transform"
 						/>

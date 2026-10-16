@@ -16,6 +16,7 @@
 		ConfirmModal
 	} from '#lib/components/index.js';
 	import { toast } from '#lib/utils/toast.svelte.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconPhoto,
 		IconPlus,
@@ -176,11 +177,19 @@
 						<!-- Photo Thumbnail -->
 						<div class="relative aspect-video w-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
 							<img
-								src={item.gambarUrl}
+								src={getOptimizedImageUrl(item.gambarUrl)}
+								srcset={getResponsiveSrcSet(item.gambarUrl, 'gallery')}
+								sizes="(max-width: 640px) 92vw, 280px"
+								width="400"
+								height="225"
+								loading="lazy"
+								decoding="async"
 								alt={item.judul}
 								class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
 								onerror={(e) => {
-									(e.currentTarget as HTMLElement).style.display = 'none';
+									const target = e.currentTarget as HTMLImageElement;
+									target.removeAttribute('srcset');
+									target.style.display = 'none';
 								}}
 							/>
 

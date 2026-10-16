@@ -3,6 +3,7 @@ import type { PageServerLoad, Actions } from './$types.js';
 import { db } from '#lib/server/db/index.js';
 import * as schema from '#lib/server/db/schema.js';
 import { partnerSchema } from '#lib/schemas/school.js';
+import { ensureOptimizedUploadUrl } from '#lib/server/image-processor.js';
 import { eq, asc } from 'drizzle-orm';
 import type { ValidationError } from 'yup';
 
@@ -52,6 +53,7 @@ export const actions: Actions = {
 		}
 
 		try {
+			rawData.logo = await ensureOptimizedUploadUrl(rawData.logo, 'partners');
 			if (id) {
 				await db
 					.update(schema.partners)

@@ -8,7 +8,6 @@ export { default as NewsSection } from './NewsSection.svelte';
 export { default as GallerySection } from './GallerySection.svelte';
 export { default as PartnersSection } from './PartnersSection.svelte';
 export { default as Footer } from './Footer.svelte';
-export { default as SplashScreen } from './SplashScreen.svelte';
 export { default as PpdbBannerSection } from './PpdbBannerSection.svelte';
 export { default as ArticleModal } from './ArticleModal.svelte';
 export { default as LightboxModal } from './LightboxModal.svelte';

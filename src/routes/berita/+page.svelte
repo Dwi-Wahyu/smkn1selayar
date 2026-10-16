@@ -5,6 +5,7 @@
 	import CardSelect from '#lib/components/ui/CardSelect.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconSearch,
 		IconCalendar,
@@ -235,12 +236,22 @@
 										class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 block"
 									>
 										<img
-											src={article.thumbnail || '/hero.webp'}
+											src={getOptimizedImageUrl(article.thumbnail)}
+											srcset={getResponsiveSrcSet(
+												article.thumbnail || '/hero.webp',
+												article.thumbnail ? 'news' : 'hero'
+											)}
+											sizes="(max-width: 768px) 92vw, (max-width: 1024px) 45vw, 380px"
+											width="400"
+											height="250"
 											alt={article.judul}
 											class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
 											loading="lazy"
+											decoding="async"
 											onerror={(e) => {
-												(e.currentTarget as HTMLImageElement).src = '/hero.webp';
+												const target = e.currentTarget as HTMLImageElement;
+												target.removeAttribute('srcset');
+												target.src = '/hero.webp';
 											}}
 										/>
 										<div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>

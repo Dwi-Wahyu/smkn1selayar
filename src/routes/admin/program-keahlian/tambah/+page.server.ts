@@ -3,6 +3,7 @@ import type { Actions } from './$types.js';
 import { db } from '#lib/server/db/index.js';
 import * as schema from '#lib/server/db/schema.js';
 import { studyProgramSchema } from '#lib/schemas/school.js';
+import { ensureOptimizedUploadUrl } from '#lib/server/image-processor.js';
 import type { ValidationError } from 'yup';
 
 export const actions: Actions = {
@@ -42,6 +43,7 @@ export const actions: Actions = {
 		}
 
 		try {
+			rawData.gambarSampul = await ensureOptimizedUploadUrl(rawData.gambarSampul, 'programs');
 			await db.insert(schema.studyPrograms).values(rawData);
 		} catch (err: any) {
 			console.error('Error saat menambah program keahlian:', err);

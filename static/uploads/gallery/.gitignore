@@ -5,14 +5,24 @@
 !.gitignore
 !.gitkeep
 
-# Pengecualian aset gambar yang di-seed
-!ekstrakurikuler-pramuka.jpg
-!literasi-perpustakaan.jpg
-!praktik-kerja-lapangan.jpg
-!praktik-lab-komputer.jpg
-!praktik-maritim-taruna.jpg
-!prestasi-juara-sulsel.jpg
-!prestasi-piala-lomba.jpg
-!ujian-praktik-kejuruan.jpg
-!upacara-bendera-paskibra.jpg
-!wisuda-kelulusan-siswa.jpg
+# Pengecualian aset gambar yang di-seed beserta subset responsifnya
+!ekstrakurikuler-pramuka*.jpg
+!ekstrakurikuler-pramuka*.webp
+!literasi-perpustakaan*.jpg
+!literasi-perpustakaan*.webp
+!praktik-kerja-lapangan*.jpg
+!praktik-kerja-lapangan*.webp
+!praktik-lab-komputer*.jpg
+!praktik-lab-komputer*.webp
+!praktik-maritim-taruna*.jpg
+!praktik-maritim-taruna*.webp
+!prestasi-juara-sulsel*.jpg
+!prestasi-juara-sulsel*.webp
+!prestasi-piala-lomba*.jpg
+!prestasi-piala-lomba*.webp
+!ujian-praktik-kejuruan*.jpg
+!ujian-praktik-kejuruan*.webp
+!upacara-bendera-paskibra*.jpg
+!upacara-bendera-paskibra*.webp
+!wisuda-kelulusan-siswa*.jpg
+!wisuda-kelulusan-siswa*.webp

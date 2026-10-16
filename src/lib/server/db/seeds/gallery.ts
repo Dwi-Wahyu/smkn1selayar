@@ -8,7 +8,7 @@ export const galleryItemsData = [
 		judul: 'Selamat! Siswa SMKN 5 Selayar Raih Juara 1 Tingkat Provinsi Sulawesi Selatan',
 		deskripsi:
 			'Apresiasi dan ucapan selamat setinggi-tingginya kepada kontingen taruna-siswi SMKN 5 Selayar yang berhasil mempersembahkan gelar Juara 1 tingkat Provinsi Sulawesi Selatan dalam ajang kompetisi kejuruan.',
-		gambarUrl: '/uploads/gallery/prestasi-juara-sulsel.jpg',
+		gambarUrl: '/uploads/gallery/prestasi-juara-sulsel.webp',
 		kategori: 'Prestasi',
 		tanggalKegiatan: new Date('2026-03-15'),
 		urutan: 1,
@@ -18,7 +18,7 @@ export const galleryItemsData = [
 		judul: 'Penyerahan Piala Juara Umum dan Piagam Prestasi Keterampilan Siswa',
 		deskripsi:
 			'Momen kebanggaan saat perwakilan siswa menerima piala kejuaraan dan piagam kehormatan atas torehan prestasi membanggakan pada kompetisi antarpelajar.',
-		gambarUrl: '/uploads/gallery/prestasi-piala-lomba.jpg',
+		gambarUrl: '/uploads/gallery/prestasi-piala-lomba.webp',
 		kategori: 'Prestasi',
 		tanggalKegiatan: new Date('2026-02-28'),
 		urutan: 2,
@@ -28,7 +28,7 @@ export const galleryItemsData = [
 		judul: 'Studi Bahari dan Olah Gerak Kapal Taruna Nautika Kapal Penangkap Ikan (NKPI)',
 		deskripsi:
 			'Taruna jurusan NKPI melaksanakan praktik lapangan navigasi bahari, pembacaan instrumen kapal, dan pengenalan keselamatan pelayaran di dermaga pelabuhan.',
-		gambarUrl: '/uploads/gallery/praktik-maritim-taruna.jpg',
+		gambarUrl: '/uploads/gallery/praktik-maritim-taruna.webp',
 		kategori: 'Praktik/PKL',
 		tanggalKegiatan: new Date('2026-03-05'),
 		urutan: 3,
@@ -38,7 +38,7 @@ export const galleryItemsData = [
 		judul: 'Praktik Kerja Lapangan (PKL) Industri Bersama Mitra DU/DI Perikanan & Kelautan',
 		deskripsi:
 			'Peserta didik kejuruan terjun langsung dalam kegiatan Praktik Kerja Lapangan (PKL) untuk mengasah keterampilan teknis operasional bersama instruktur industri mitra.',
-		gambarUrl: '/uploads/gallery/praktik-kerja-lapangan.jpg',
+		gambarUrl: '/uploads/gallery/praktik-kerja-lapangan.webp',
 		kategori: 'Praktik/PKL',
 		tanggalKegiatan: new Date('2026-01-20'),
 		urutan: 4,
@@ -48,7 +48,7 @@ export const galleryItemsData = [
 		judul: 'Praktik Konfigurasi Jaringan Komputer & Administrasi Server di Lab TIK',
 		deskripsi:
 			'Siswa program keahlian Teknik Komputer dan Jaringan (TKJ) melakukan instalasi perangkat jaringan, konfigurasi server, dan fiber optic di laboratorium komputer.',
-		gambarUrl: '/uploads/gallery/praktik-lab-komputer.jpg',
+		gambarUrl: '/uploads/gallery/praktik-lab-komputer.webp',
 		kategori: 'Akademik',
 		tanggalKegiatan: new Date('2026-02-12'),
 		urutan: 5,
@@ -58,7 +58,7 @@ export const galleryItemsData = [
 		judul: 'Upacara Khidmat Pengibaran Bendera Merah Putih oleh Paskibra Sekolah',
 		deskripsi:
 			'Regu Pasukan Pengibar Bendera (Paskibra) SMKN 5 Selayar memimpin upacara bendera hari Senin dan peringatan hari besar nasional di lapangan upacara Bahari.',
-		gambarUrl: '/uploads/gallery/upacara-bendera-paskibra.jpg',
+		gambarUrl: '/uploads/gallery/upacara-bendera-paskibra.webp',
 		kategori: 'Kegiatan',
 		tanggalKegiatan: new Date('2025-10-28'),
 		urutan: 6,
@@ -68,7 +68,7 @@ export const galleryItemsData = [
 		judul: 'Latihan Ketangkasan Baris-Berbaris (LKBB) Ekstrakurikuler Pramuka Penegak',
 		deskripsi:
 			'Anggota Gugus Depan Pramuka Penegak aktif mengikuti pembinaan kedisiplinan, formasi baris-berbaris, dan kepemimpinan karakter bahari.',
-		gambarUrl: '/uploads/gallery/ekstrakurikuler-pramuka.jpg',
+		gambarUrl: '/uploads/gallery/ekstrakurikuler-pramuka.webp',
 		kategori: 'Ekstrakurikuler',
 		tanggalKegiatan: new Date('2026-01-14'),
 		urutan: 7,
@@ -78,7 +78,7 @@ export const galleryItemsData = [
 		judul: 'Selamat Atas Kelulusan! Upacara Wisuda & Pelepasan Purna Siswa Angkatan 2025/2026',
 		deskripsi:
 			'Pemberian ucapan selamat dan pelepasan purna siswa yang sukses menyelesaikan pendidikan kejuruan 3 tahun dan siap melangkah ke industri maritim maupun perguruan tinggi.',
-		gambarUrl: '/uploads/gallery/wisuda-kelulusan-siswa.jpg',
+		gambarUrl: '/uploads/gallery/wisuda-kelulusan-siswa.webp',
 		kategori: 'Kegiatan',
 		tanggalKegiatan: new Date('2026-05-18'),
 		urutan: 8,
@@ -88,7 +88,7 @@ export const galleryItemsData = [
 		judul: 'Kegiatan Literasi Mandiri & Riset Pembelajaran Siswa di Perpustakaan',
 		deskripsi:
 			'Suasana belajar kondusif siswa dalam memperdalam literatur sains bahari, teknologi digital, dan referensi akademik di perpustakaan sekolah.',
-		gambarUrl: '/uploads/gallery/literasi-perpustakaan.jpg',
+		gambarUrl: '/uploads/gallery/literasi-perpustakaan.webp',
 		kategori: 'Akademik',
 		tanggalKegiatan: new Date('2026-02-05'),
 		urutan: 9,
@@ -98,7 +98,7 @@ export const galleryItemsData = [
 		judul: 'Uji Kompetensi Keahlian (UKK) Praktik Kejuruan Terstandar Nasional',
 		deskripsi:
 			'Pelaksanaan asesmen dan pengujian kompetensi kejuruan siswa di hadapan tim asesor industri untuk sertifikasi keahlian profesional.',
-		gambarUrl: '/uploads/gallery/ujian-praktik-kejuruan.jpg',
+		gambarUrl: '/uploads/gallery/ujian-praktik-kejuruan.webp',
 		kategori: 'Praktik/PKL',
 		tanggalKegiatan: new Date('2026-03-25'),
 		urutan: 10,
@@ -124,14 +124,16 @@ export async function seedGallery(db: SeedDb): Promise<void> {
 	}
 
 	for (const item of galleryItemsData) {
-		// Cari apakah sudah ada item dengan judul ini atau gambarUrl ini (baik versi /gallery-example maupun /uploads/gallery)
-		const legacyExampleUrl = item.gambarUrl.replace('/uploads/gallery/', '/gallery-example/');
+		// Cari apakah sudah ada item dengan judul ini atau gambarUrl ini (baik versi .jpg, /gallery-example, maupun .webp)
+		const legacyJpgUrl = item.gambarUrl.replace(/\.webp$/, '.jpg');
+		const legacyExampleUrl = legacyJpgUrl.replace('/uploads/gallery/', '/gallery-example/');
 		const existing = await db
 			.select()
 			.from(schema.galleryItems)
 			.where(
 				or(
 					eq(schema.galleryItems.gambarUrl, item.gambarUrl),
+					eq(schema.galleryItems.gambarUrl, legacyJpgUrl),
 					eq(schema.galleryItems.gambarUrl, legacyExampleUrl),
 					eq(schema.galleryItems.judul, item.judul)
 				)

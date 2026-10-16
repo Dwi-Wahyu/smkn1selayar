@@ -3,6 +3,7 @@
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { prefersReducedMotion } from '#lib/animations/index.js';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Profile {
 		namaSekolah?: string;
@@ -54,9 +55,15 @@
 		>
 			<img
 				src="/hero.webp"
+				srcset={getResponsiveSrcSet('/hero.webp', 'hero')}
+				sizes="100vw"
+				width="1200"
+				height="857"
 				alt="Kampus SMK Negeri 5 Selayar"
 				class="w-full h-full object-cover object-center filter brightness-70 contrast-105"
 				loading="eager"
+				fetchpriority="high"
+				decoding="async"
 			/>
 		</div>
 		<!-- Multi-layer Gradient Overlay untuk Legibility & Kontras Maksimal -->
@@ -67,23 +74,23 @@
 	<div
 		class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 lg:pb-24 text-center flex-1 flex flex-col items-center justify-center"
 	>
-		<!-- Main Headline (Ditengah) - Gaya teks gradien dihapus -->
-		<Reveal preset="slide-up" immediate={true} delay={100} duration={700} class="max-w-4xl mx-auto">
+		<!-- Main Headline (Ditengah) - Dirender langsung tanpa blokir opacity JS untuk FCP & LCP instan -->
+		<div class="max-w-4xl mx-auto">
 			<h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
 				{m.hero_headline_1()} <br class="hidden sm:inline" />
 				<span>{m.hero_headline_2()}</span> {m.hero_headline_3()}
 			</h1>
-		</Reveal>
+		</div>
 
 		<!-- Sub-headline / Deskripsi Realistis (Ditengah) -->
-		<Reveal preset="slide-up" immediate={true} delay={200} duration={700} class="max-w-3xl mx-auto mt-6">
+		<div class="max-w-3xl mx-auto mt-6">
 			<p class="text-base sm:text-lg lg:text-xl text-slate-200/90 leading-relaxed font-normal">
 				{m.hero_description()}
 			</p>
-		</Reveal>
+		</div>
 
 		<!-- Satu-satunya CTA: "Informasi PPDB 2026" (Ditengah) -->
-		<Reveal preset="slide-up" immediate={true} delay={300} duration={700} class="mt-8 flex justify-center">
+		<div class="mt-8 flex justify-center">
 			<a
 				href="#berita"
 				class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-base sm:text-lg bg-blue-600 hover:bg-blue-500 text-white shadow-xl hover:shadow-blue-500/30 transition-all transform active:scale-95"
@@ -91,7 +98,7 @@
 				<span>{m.hero_cta_ppdb()}</span>
 				<IconArrowRight size={20} stroke={2.5} />
 			</a>
-		</Reveal>
+		</div>
 	</div>
 
 	<!-- 4 Stat Counter Bar (Berada pas di tengah batas hero section dengan section berikutnya) -->

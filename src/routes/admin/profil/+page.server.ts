@@ -3,6 +3,7 @@ import type { PageServerLoad, Actions } from './$types.js';
 import { db } from '#lib/server/db/index.js';
 import * as schema from '#lib/server/db/schema.js';
 import { schoolProfileSchema } from '#lib/schemas/school.js';
+import { ensureOptimizedUploadUrl } from '#lib/server/image-processor.js';
 import { eq } from 'drizzle-orm';
 import type { ValidationError } from 'yup';
 
@@ -54,6 +55,10 @@ export const actions: Actions = {
 		}
 
 		try {
+			rawData.fotoKepalaSekolah = await ensureOptimizedUploadUrl(
+				rawData.fotoKepalaSekolah,
+				'profiles'
+			);
 			const existing = await db.select().from(schema.schoolProfile).limit(1);
 
 			if (existing.length > 0) {

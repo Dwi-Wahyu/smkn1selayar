@@ -5,7 +5,7 @@
 !.gitignore
 !.gitkeep
 
-# Pengecualian aset seeded
-!samudera_laut.webp
-!brpbl.webp
-!selayar_net.webp
+# Pengecualian aset seeded beserta subset responsifnya
+!samudera_laut*.webp
+!brpbl*.webp
+!selayar_net*.webp

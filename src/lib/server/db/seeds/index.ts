@@ -6,3 +6,4 @@ export { seedNews, newsCategoriesData } from './news.js';
 export { seedPrograms, programsData } from './programs.js';
 export { seedPartners, partnersData } from './partners.js';
 export { seedGallery, galleryItemsData } from './gallery.js';
+export { optimizeAllSeedAssets } from './optimize-assets.js';

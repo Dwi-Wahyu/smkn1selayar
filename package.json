@@ -26,6 +26,7 @@
 		"seed:news": "bun run src/lib/server/db/seeds/news.ts",
 		"seed:programs": "bun run src/lib/server/db/seeds/programs.ts",
 		"seed:partners": "bun run src/lib/server/db/seeds/partners.ts",
+		"optimize:images": "bun run src/lib/server/db/seeds/optimize-assets.ts",
 		"auth:schema": "auth generate --config src/lib/server/auth.ts --output src/lib/server/db/auth.schema.ts --yes"
 	},
 	"devDependencies": {
@@ -64,6 +65,7 @@
 		"@tiptap/extension-bubble-menu": "^3.31.4",
 		"@tiptap/pm": "^3.31.4",
 		"@tiptap/starter-kit": "^3.31.4",
+		"sharp": "^0.35.5",
 		"yup": "^1.7.1"
 	}
 }
