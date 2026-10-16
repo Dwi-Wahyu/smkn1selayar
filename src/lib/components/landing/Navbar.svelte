@@ -15,7 +15,6 @@
 	} from '@tabler/icons-svelte';
 	import { getLocale, setLocale } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Contacts {
 		telepon?: string | null;
@@ -283,7 +282,7 @@
 					<div class="relative w-12 h-12 flex items-center justify-center shrink-0">
 						<img
 							src="/logo.webp"
-							srcset={getResponsiveSrcSet('/logo.webp', 'logo')}
+							srcset="/logo-64w.webp 64w, /logo-96w.webp 96w, /logo-160w.webp 160w, /logo.webp 300w"
 							sizes="48px"
 							width="48"
 							height="48"

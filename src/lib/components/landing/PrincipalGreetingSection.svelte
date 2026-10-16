@@ -11,7 +11,7 @@
 	} from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getResponsiveSrcSet } from '#lib/utils/image.js';
+	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Profile {
 		namaSekolah?: string;
@@ -31,6 +31,10 @@
 
 	const namaKepsek = $derived(profile?.namaKepalaSekolah || 'Drs. H. Ahmad Marzuki, M.Pd.');
 	const nipKepsek = $derived(profile?.nipKepalaSekolah || '197105121998021004');
+	const fotoKepsek = $derived(
+		getOptimizedImageUrl(profile?.fotoKepalaSekolah, '/uploads/profiles/kepsek_default.webp')
+	);
+	const fotoKepsekSrcSet = $derived(getResponsiveSrcSet(fotoKepsek, 'profiles'));
 	const sambutan = $derived(
 		profile?.sambutanKepalaSekolah ||
 			`<h3>Assalamu’alaikum Warahmatullahi Wabarakatuh</h3>
@@ -138,11 +142,8 @@
 					<div class="bg-slate-50 dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg group">
 						<div class="relative aspect-[3/4] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
 							<img
-								src={profile?.fotoKepalaSekolah || '/uploads/profiles/kepsek_default.webp'}
-								srcset={getResponsiveSrcSet(
-									profile?.fotoKepalaSekolah || '/uploads/profiles/kepsek_default.webp',
-									'profiles'
-								)}
+								src={fotoKepsek}
+								srcset={fotoKepsekSrcSet}
 								sizes="(max-width: 1024px) 92vw, 380px"
 								width="400"
 								height="533"

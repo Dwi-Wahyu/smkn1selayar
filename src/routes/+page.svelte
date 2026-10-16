@@ -11,7 +11,6 @@
 	import GallerySection from '#lib/components/landing/GallerySection.svelte';
 	import PartnersSection from '#lib/components/landing/PartnersSection.svelte';
 	import Footer from '#lib/components/landing/Footer.svelte';
-	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	let { data }: PageProps = $props();
 
@@ -21,7 +20,6 @@
 	const pageDesc = $derived(
 		`Website Resmi ${data.profile?.namaSekolah || 'SMK Negeri 5 Selayar'}, sekolah kejuruan kemaritiman dan teknologi di Kabupaten Kepulauan Selayar. Program keahlian NKPI, APAPL, dan TKJ.`
 	);
-	const heroSrcSet = getResponsiveSrcSet('/hero.webp', 'hero');
 </script>
 
 <svelte:head>
@@ -35,7 +33,7 @@
 		rel="preload"
 		as="image"
 		href="/hero.webp"
-		imagesrcset={heroSrcSet}
+		imagesrcset="/hero-400w.webp 400w, /hero-800w.webp 800w, /hero.webp 1200w"
 		imagesizes="100vw"
 		fetchpriority="high"
 	/>

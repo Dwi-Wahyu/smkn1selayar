@@ -3,7 +3,6 @@
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { prefersReducedMotion } from '#lib/animations/index.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Profile {
 		namaSekolah?: string;
@@ -55,7 +54,7 @@
 		>
 			<img
 				src="/hero.webp"
-				srcset={getResponsiveSrcSet('/hero.webp', 'hero')}
+				srcset="/hero-400w.webp 400w, /hero-800w.webp 800w, /hero.webp 1200w"
 				sizes="100vw"
 				width="1200"
 				height="857"
