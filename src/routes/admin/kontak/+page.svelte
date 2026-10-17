@@ -53,18 +53,24 @@
 	let youtubeUrl = $state('');
 	let tiktokUrl = $state('');
 
-	let previewEmbedUrl = $derived.by(() => {
-		const lat = latitude.trim();
-		const lng = longitude.trim();
-		if (!lat || !lng) return '';
-		return `https://maps.google.com/maps?q=${lat},${lng}&hl=id&z=16&output=embed`;
+	let mapEmbedUrl = $derived.by(() => {
+		if (c?.mapsEmbedUrl) return c.mapsEmbedUrl;
+		const lat = c?.latitude?.trim();
+		const lng = c?.longitude?.trim();
+		if (lat && lng) {
+			return `https://maps.google.com/maps?q=${lat},${lng}&hl=id&z=16&output=embed`;
+		}
+		return 'https://maps.google.com/maps?q=-8.652263,116.518636&hl=id&z=16&output=embed';
 	});
 
-	let previewDirectUrl = $derived.by(() => {
-		const lat = latitude.trim();
-		const lng = longitude.trim();
-		if (!lat || !lng) return '';
-		return `https://www.google.com/maps?q=${lat},${lng}`;
+	let mapDirectUrl = $derived.by(() => {
+		if (c?.googleMapsUrl) return c.googleMapsUrl;
+		const lat = c?.latitude?.trim();
+		const lng = c?.longitude?.trim();
+		if (lat && lng) {
+			return `https://www.google.com/maps?q=${lat},${lng}`;
+		}
+		return 'https://www.google.com/maps?q=-8.652263,116.518636';
 	});
 
 	function handleLatInput(e: Event) {
@@ -91,34 +97,46 @@
 		}
 	}
 
+	let lastSyncedKey = $state<string | null>(null);
+
 	$effect(() => {
-		if (c) {
-			alamat = c.alamat ?? '';
-			kelurahanDesa = c.kelurahanDesa ?? '';
-			kecamatan = c.kecamatan ?? '';
-			kabupatenKota = c.kabupatenKota ?? 'Kabupaten Kepulauan Selayar';
-			provinsi = c.provinsi ?? 'Sulawesi Selatan';
-			kodePos = c.kodePos ?? '';
-			telepon = c.telepon ?? '';
-			whatsapp = c.whatsapp ?? '';
-			email = c.email ?? '';
-			jamOperasional = c.jamOperasional ?? '';
-			latitude = c.latitude ?? '';
-			longitude = c.longitude ?? '';
+		const currentKey = c
+			? `${c.id ?? 0}_${c.updatedAt ? new Date(c.updatedAt).getTime() : 0}`
+			: 'empty';
 
-			if (!latitude && !longitude) {
-				const sourceUrl = c.googleMapsUrl || c.mapsEmbedUrl || '';
-				const match = sourceUrl.match(/q=([-\d.]+),([-\d.]+)/);
-				if (match) {
-					latitude = match[1];
-					longitude = match[2];
+		if (currentKey !== lastSyncedKey) {
+			lastSyncedKey = currentKey;
+
+			if (c) {
+				alamat = c.alamat ?? '';
+				kelurahanDesa = c.kelurahanDesa ?? '';
+				kecamatan = c.kecamatan ?? '';
+				kabupatenKota = c.kabupatenKota ?? 'Kabupaten Kepulauan Selayar';
+				provinsi = c.provinsi ?? 'Sulawesi Selatan';
+				kodePos = c.kodePos ?? '';
+				telepon = c.telepon ?? '';
+				whatsapp = c.whatsapp ?? '';
+				email = c.email ?? '';
+				jamOperasional = c.jamOperasional ?? '';
+
+				let initialLat = c.latitude ?? '';
+				let initialLng = c.longitude ?? '';
+				if (!initialLat && !initialLng) {
+					const sourceUrl = c.googleMapsUrl || c.mapsEmbedUrl || '';
+					const match = sourceUrl.match(/q=([-\d.]+),([-\d.]+)/);
+					if (match) {
+						initialLat = match[1];
+						initialLng = match[2];
+					}
 				}
-			}
+				latitude = initialLat;
+				longitude = initialLng;
 
-			facebookUrl = c.facebookUrl ?? '';
-			instagramUrl = c.instagramUrl ?? '';
-			youtubeUrl = c.youtubeUrl ?? '';
-			tiktokUrl = c.tiktokUrl ?? '';
+				facebookUrl = c.facebookUrl ?? '';
+				instagramUrl = c.instagramUrl ?? '';
+				youtubeUrl = c.youtubeUrl ?? '';
+				tiktokUrl = c.tiktokUrl ?? '';
+			}
 		}
 	});
 
@@ -323,16 +341,16 @@
 					/>
 				</div>
 
-				{#if previewEmbedUrl}
+				{#if mapEmbedUrl}
 					<div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
 						<div class="flex items-center justify-between text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
 							<span class="flex items-center gap-1.5">
 								<IconCurrentLocation size={16} class="text-blue-600" />
-								Pratinjau Peta Lokasi
+								Peta Lokasi Saat Ini (Tersimpan)
 							</span>
-							{#if previewDirectUrl}
+							{#if mapDirectUrl}
 								<a
-									href={previewDirectUrl}
+									href={mapDirectUrl}
 									target="_blank"
 									rel="noreferrer"
 									class="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 hover:underline"
@@ -344,12 +362,15 @@
 						</div>
 						<div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 h-64 bg-gray-100 dark:bg-gray-800 shadow-inner">
 							<iframe
-								title="Pratinjau Peta Lokasi Sekolah"
-								src={previewEmbedUrl}
+								title="Peta Lokasi Sekolah Tersimpan"
+								src={mapEmbedUrl}
 								class="w-full h-full border-0"
 								loading="lazy"
 							></iframe>
 						</div>
+						<p class="text-xs text-gray-500 dark:text-gray-400 italic">
+							* Pratinjau peta di atas menampilkan lokasi yang tersimpan di sistem. Perubahan nilai koordinat baru akan diterapkan dan diperbarui pada peta setelah Anda mengklik tombol "Simpan Perubahan Kontak".
+						</p>
 					</div>
 				{/if}
 			</CardContent>

@@ -7,10 +7,17 @@ import { eq } from 'drizzle-orm';
 import type { ValidationError } from 'yup';
 
 export const load: PageServerLoad = async () => {
-	const contacts = await db.select().from(schema.schoolContacts).limit(1);
-	return {
-		contact: contacts[0] ?? null
-	};
+	try {
+		const contacts = await db.select().from(schema.schoolContacts).limit(1);
+		return {
+			contact: contacts[0] ?? null
+		};
+	} catch (err) {
+		console.error('[Admin Kontak Load Error]:', err);
+		return {
+			contact: null
+		};
+	}
 };
 
 export const actions: Actions = {
