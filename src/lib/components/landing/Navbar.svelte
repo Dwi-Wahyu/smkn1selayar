@@ -15,6 +15,7 @@
 	} from '@tabler/icons-svelte';
 	import { getLocale, setLocale } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
+	import { page } from '$app/state';
 
 	interface Contacts {
 		telepon?: string | null;
@@ -42,6 +43,9 @@
 	let scrollY = $state(0);
 	let innerHeight = $state(0);
 
+	const isHome = $derived(page.url.pathname === '/');
+	const isNewsList = $derived(page.url.pathname === '/berita');
+
 	function resolveLocale(): string {
 		try {
 			const loc = typeof getLocale === 'function' ? getLocale() : 'id';
@@ -56,14 +60,15 @@
 
 	const navLinks = $derived.by(() => {
 		const _ = currentLocale;
+		const prefix = isHome ? '' : '/';
 		return [
-			{ name: m.nav_home(), href: '#beranda' },
-			{ name: m.nav_programs(), href: '#jurusan' },
-			{ name: m.nav_greeting(), href: '#sambutan' },
-			{ name: m.nav_vision_mission(), href: '#visi-misi' },
-			{ name: m.nav_news(), href: '#berita' },
-			{ name: m.nav_gallery(), href: '#galeri' },
-			{ name: m.nav_contact(), href: '#kontak' }
+			{ name: m.nav_home(), href: isHome ? '#beranda' : '/' },
+			{ name: m.nav_programs(), href: `${prefix}#jurusan` },
+			{ name: m.nav_greeting(), href: `${prefix}#sambutan` },
+			{ name: m.nav_vision_mission(), href: `${prefix}#visi-misi` },
+			{ name: m.nav_news(), href: '/berita' },
+			{ name: m.nav_gallery(), href: `${prefix}#galeri` },
+			{ name: m.nav_contact(), href: `${prefix}#kontak` }
 		];
 	});
 
@@ -124,9 +129,20 @@
 
 	// State scroll untuk mengontrol transparansi & warna teks
 	const isScrolled = $derived(scrollY > 30);
-	// Batas hero section: sekitar tinggi layar dikurangi offset transisi
-	const heroThreshold = $derived(innerHeight > 0 ? innerHeight - 120 : 650);
-	const isPastHero = $derived(scrollY >= heroThreshold);
+	// Batas pergantian tampilan navbar (transparan -> solid) berdasarkan konteks halaman:
+	// - Landing page: di bawah hero section
+	// - Daftar berita: di bawah header banner warta (~200px)
+	// - Detail berita/lainnya: selalu solid agar teks terbaca jelas di atas latar terang
+	const heroThreshold = $derived.by(() => {
+		if (isHome) {
+			return innerHeight > 0 ? innerHeight - 120 : 650;
+		}
+		if (isNewsList) {
+			return 200;
+		}
+		return 0;
+	});
+	const isPastHero = $derived(isHome || isNewsList ? scrollY >= heroThreshold : true);
 </script>
 
 <svelte:window bind:scrollY={scrollY} bind:innerHeight={innerHeight} />
@@ -278,7 +294,7 @@
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="flex items-center justify-between h-20">
 				<!-- Logo & Identitas Sekolah -->
-				<a href="#beranda" class="flex items-center gap-3.5 group">
+				<a href={isHome ? '#beranda' : '/'} class="flex items-center gap-3.5 group">
 					<div class="relative w-12 h-12 flex items-center justify-center shrink-0">
 						<img
 							src="/logo.webp"
@@ -426,7 +442,7 @@
 
 				<div class="pt-3 border-t flex flex-col gap-2.5 {isPastHero ? 'border-slate-100 dark:border-slate-800' : 'border-white/15'}">
 					<a
-						href="#berita"
+						href={isHome ? '#berita' : '/#berita'}
 						onclick={closeMenu}
 						class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white shadow-sm"
 					>

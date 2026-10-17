@@ -15,7 +15,6 @@
 		Tiptap
 	} from '#lib/components/index.js';
 	import {
-		IconNews,
 		IconArrowLeft,
 		IconDeviceFloppy,
 		IconAlertCircle
@@ -25,19 +24,21 @@
 
 	let a = $derived(data.article);
 
-	let judul = $state('');
-	let slug = $state('');
-	let ringkasan = $state('');
-	let konten = $state('');
-	let thumbnail = $state('');
-	let categoryId = $state<string>('');
-	let status = $state('draft');
-	let isFeatured = $state(false);
+	let judul = $state(data.article?.judul ?? '');
+	let slug = $state(data.article?.slug ?? '');
+	let ringkasan = $state(data.article?.ringkasan ?? '');
+	let konten = $state(data.article?.konten ?? '');
+	let thumbnail = $state(data.article?.thumbnail ?? '');
+	let categoryId = $state<string>(data.article?.categoryId ? String(data.article.categoryId) : '');
+	let status = $state(data.article?.status ?? 'draft');
+	let isFeatured = $state(Boolean(data.article?.isFeatured));
 
 	let isSubmitting = $state(false);
+	let currentArticleId = $state(data.article?.id);
 
 	$effect(() => {
-		if (a) {
+		if (a && a.id !== currentArticleId) {
+			currentArticleId = a.id;
 			judul = a.judul ?? '';
 			slug = a.slug ?? '';
 			ringkasan = a.ringkasan ?? '';
@@ -135,7 +136,7 @@
 
 						<div>
 							<label for="tiptap-content" class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-200">
-								Konten Lengkap Berita (Tiptap Rich-Text Editor)
+								Konten Lengkap Berita 
 							</label>
 							{#if errors.konten}
 								<p class="text-xs text-red-600 dark:text-red-400 mb-1 flex items-center gap-1">
@@ -144,7 +145,7 @@
 								</p>
 							{/if}
 							<Tiptap
-								content={konten}
+								bind:content={konten}
 								onchange={(html) => (konten = html)}
 							/>
 						</div>
@@ -192,7 +193,7 @@
 									class="w-4 h-4 text-blue-600 rounded-sm border-gray-300 focus:ring-blue-500"
 								/>
 								<span class="text-sm font-semibold text-gray-700 dark:text-gray-200">
-									Jadikan Berita Utama (Featured)
+									Jadikan Berita Utama
 								</span>
 							</label>
 						</div>
@@ -201,8 +202,7 @@
 
 				<Card>
 					<CardHeader>
-						<CardTitle>Gambar Sampul (Thumbnail)</CardTitle>
-						<CardDescription>Visual pratinjau berita di website sekolah.</CardDescription>
+						<CardTitle>Gambar Sampul</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<ImageUpload

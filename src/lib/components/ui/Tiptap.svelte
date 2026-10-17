@@ -19,14 +19,14 @@
 	} from '@tabler/icons-svelte';
 
 	interface Props {
-		content?: string;
+		content?: string | null;
 		placeholder?: string;
 		class?: string;
 		onchange?: (html: string) => void;
 	}
 
 	let {
-		content = '<p>Mulai menulis konten di sini...</p>',
+		content = $bindable('<p>Mulai menulis konten di sini...</p>'),
 		class: className = '',
 		onchange
 	}: Props = $props();
@@ -50,7 +50,7 @@
 						]
 					: [])
 			],
-			content,
+			content: content || '',
 			editorProps: {
 				attributes: {
 					class:
@@ -62,13 +62,29 @@
 				editor = instance;
 			},
 			onUpdate: ({ editor: ed }) => {
+				const html = ed.getHTML();
+				content = html;
 				if (onchange) {
-					onchange(ed.getHTML());
+					onchange(html);
 				}
 			}
 		});
 
 		editor = instance;
+	});
+
+	$effect(() => {
+		if (!editor || content === undefined) return;
+		const safeContent = content ?? '';
+		const currentHTML = editor.getHTML();
+		if (currentHTML !== safeContent) {
+			const isEditorEmpty = editor.isEmpty;
+			const isContentEmpty = !safeContent || safeContent === '<p></p>' || safeContent === '<p></p>\n';
+			if (isEditorEmpty && isContentEmpty) {
+				return;
+			}
+			editor.commands.setContent(safeContent, { emitUpdate: false });
+		}
 	});
 
 	onDestroy(() => {

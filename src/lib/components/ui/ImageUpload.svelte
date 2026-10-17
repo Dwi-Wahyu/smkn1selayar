@@ -132,9 +132,9 @@
 			</div>
 
 			<div class="flex-1 min-w-0">
-				<p class="text-xs font-mono text-gray-500 dark:text-gray-400 truncate mb-1">
+				<!-- <p class="text-xs font-mono text-gray-500 dark:text-gray-400 truncate mb-1">
 					{getOptimizedImageUrl(value)}
-				</p>
+				</p> -->
 
 				<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 mb-2">
 					<IconSparkles size={12} />

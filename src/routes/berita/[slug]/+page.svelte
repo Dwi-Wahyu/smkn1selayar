@@ -78,7 +78,7 @@
 
 	<main class="flex-1">
 		<!-- Article Container -->
-		<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16 sm:pb-24">
+		<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-24">
 			<!-- Breadcrumb & Back Button -->
 			<div class="flex items-center justify-between gap-4 mb-6">
 				<nav class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap" aria-label="Breadcrumb">

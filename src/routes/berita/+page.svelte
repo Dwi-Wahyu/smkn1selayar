@@ -13,7 +13,6 @@
 		IconArrowRight,
 		IconNews,
 		IconSparkles,
-		IconFilter,
 		IconReload,
 		IconChevronRight
 	} from '@tabler/icons-svelte';
@@ -109,7 +108,7 @@
 
 	<main class="flex-1">
 		<!-- Header Banner -->
-		<section class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white pt-12 sm:pt-16 pb-14 sm:pb-20 border-b border-slate-800">
+		<section class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-20 border-b border-slate-800">
 			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				<!-- Breadcrumb -->
 				<nav class="flex items-center gap-1.5 text-xs text-slate-400 mb-6" aria-label="Breadcrumb">

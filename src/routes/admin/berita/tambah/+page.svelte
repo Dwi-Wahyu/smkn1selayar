@@ -135,7 +135,7 @@
 
 						<div>
 							<label for="tiptap-content" class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-200">
-								Konten Lengkap Berita (Tiptap Rich-Text Editor)
+								Konten Lengkap Berita 
 							</label>
 							{#if errors.konten}
 								<p class="text-xs text-red-600 dark:text-red-400 mb-1 flex items-center gap-1">
@@ -192,7 +192,7 @@
 									class="w-4 h-4 text-blue-600 rounded-sm border-gray-300 focus:ring-blue-500"
 								/>
 								<span class="text-sm font-semibold text-gray-700 dark:text-gray-200">
-									Jadikan Berita Utama (Featured)
+									Jadikan Berita Utama
 								</span>
 							</label>
 							<p class="text-xs text-gray-500 mt-1 px-1">
@@ -204,8 +204,7 @@
 
 				<Card>
 					<CardHeader>
-						<CardTitle>Gambar Sampul (Thumbnail)</CardTitle>
-						<CardDescription>Visual pratinjau berita di website sekolah.</CardDescription>
+						<CardTitle>Gambar Sampul</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<ImageUpload

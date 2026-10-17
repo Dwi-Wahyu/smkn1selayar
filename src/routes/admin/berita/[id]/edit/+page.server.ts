@@ -68,6 +68,7 @@ export const actions: Actions = {
 
 		try {
 			rawData.thumbnail = await ensureOptimizedUploadUrl(rawData.thumbnail, 'news');
+			
 			await db
 				.update(schema.newsArticles)
 				.set({
