@@ -13,6 +13,8 @@ export const schoolContactsData = {
 	whatsapp: '081234567890',
 	email: 'info@smkn1selayar.sch.id',
 	jamOperasional: 'Senin - Jumat: 07.30 - 16.00 WITA',
+	latitude: '-8.652263',
+	longitude: '116.518636',
 	mapsEmbedUrl:
 		'https://maps.google.com/maps?q=-8.652263,116.518636&hl=id&z=16&output=embed',
 	googleMapsUrl: 'https://www.google.com/maps?q=-8.652263,116.518636',

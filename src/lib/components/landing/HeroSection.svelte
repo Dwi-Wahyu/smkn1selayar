@@ -110,29 +110,29 @@
 					<!-- Stat 1: Program Keahlian Vokasi -->
 					<div class="space-y-1.5 sm:px-3 flex flex-col items-center justify-center">
 						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-amber-500 dark:text-amber-400 tracking-tight">3</div>
-						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Program Keahlian Vokasi</div>
-						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">NKPI • APAPL • TKJ</div>
+						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Program Keahlian</div>
+						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Pilihan Konsentrasi Unggulan</div>
 					</div>
 
-					<!-- Stat 2: Uji Petik Sertifikasi -->
+					<!-- Stat 2: Uji Kompetensi Keahlian -->
 					<div class="space-y-1.5 sm:px-3 border-l border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center">
 						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-blue-600 dark:text-sky-400 tracking-tight">100%</div>
-						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Uji Petik Sertifikasi</div>
-						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Standar Kepelautan &amp; Industri</div>
+						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Uji Kompetensi Keahlian</div>
+						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Standar BNSP &amp; Dunia Industri</div>
 					</div>
 
-					<!-- Stat 3: Mitra DU/DI & Pelayaran -->
+					<!-- Stat 3: Mitra Dunia Industri -->
 					<div class="space-y-1.5 sm:px-3 pt-4 sm:pt-0 border-t sm:border-t-0 lg:border-l border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center">
 						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">15+</div>
-						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Mitra DU/DI &amp; Pelayaran</div>
+						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Mitra Dunia Industri</div>
 						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Penyaluran Magang &amp; PKL</div>
 					</div>
 
 					<!-- Stat 4: Tahun Berdiri -->
 					<div class="space-y-1.5 sm:px-3 pt-4 sm:pt-0 border-t sm:border-t-0 border-l border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center">
-						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-600 dark:text-indigo-400 tracking-tight">2012</div>
+						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-600 dark:text-indigo-400 tracking-tight">{profile?.tahunBerdiri || '2012'}</div>
 						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Tahun Berdiri</div>
-						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">14+ Tahun Berdedikasi</div>
+						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Dedikasi Pendidikan Vokasi</div>
 					</div>
 				</div>
 			</div>

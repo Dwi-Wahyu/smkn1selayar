@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { sql } from 'drizzle-orm';
+import { sql, eq } from 'drizzle-orm';
 import * as schema from '../schema.js';
 import { createSeedClient, type SeedDb } from './client.js';
 
@@ -43,7 +43,11 @@ export async function seedProfile(db: SeedDb): Promise<void> {
 		await db.insert(schema.schoolProfile).values(schoolProfileData);
 		console.log('Profil sekolah berhasil di-seed.');
 	} else {
-		console.log('Profil sekolah sudah ada. Melewati proses insert.');
+		await db
+			.update(schema.schoolProfile)
+			.set(schoolProfileData)
+			.where(eq(schema.schoolProfile.id, existingProfile[0].id));
+		console.log('Profil sekolah sudah ada. Berhasil memperbarui data profil.');
 	}
 }
 

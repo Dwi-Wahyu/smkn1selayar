@@ -63,7 +63,7 @@
 		const prefix = isHome ? '' : '/';
 		return [
 			{ name: m.nav_home(), href: isHome ? '#beranda' : '/' },
-			{ name: m.nav_programs(), href: `${prefix}#jurusan` },
+			{ name: m.nav_programs(), href: '/program-keahlian' },
 			{ name: m.nav_greeting(), href: `${prefix}#sambutan` },
 			{ name: m.nav_vision_mission(), href: `${prefix}#visi-misi` },
 			{ name: m.nav_news(), href: '/berita' },
@@ -151,7 +151,7 @@
 <div class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
 	<!-- 1. Top Bar Bahasa & Informasi Instansi -->
 	<div
-		class="hidden lg:block text-xs transition-all duration-300 {isScrolled
+		class="hidden lg:block text-xs transition-all border-b duration-300 {isScrolled
 			? 'max-h-0 opacity-0 overflow-hidden py-0 border-transparent pointer-events-none'
 			: isPastHero
 				? 'bg-slate-900 text-slate-300 border-b border-slate-800 py-2'
@@ -316,7 +316,7 @@
 							SMK NEGERI 1 SELAYAR
 						</span>
 						<span
-							class="text-xs font-semibold tracking-normal flex items-center gap-1.5 transition-colors {isPastHero
+							class="text-xs hidden md:flex font-semibold tracking-normal  items-center gap-1.5 transition-colors {isPastHero
 								? 'text-slate-500 dark:text-slate-400'
 								: 'text-slate-300 drop-shadow-xs'}"
 						>

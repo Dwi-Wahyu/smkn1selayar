@@ -122,7 +122,7 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section id="sambutan" class="py-16 sm:py-24 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800">
+<section id="sambutan" class="pb-16 pt-24 sm:py-24 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<!-- Grid Layout menggunakan Golden Ratio (~38.2% Kontainer Kiri & ~61.8% Kontainer Kanan) -->
 		<div class="grid grid-cols-1 lg:grid-cols-[1fr_1.618fr] gap-8 lg:gap-12 items-start">

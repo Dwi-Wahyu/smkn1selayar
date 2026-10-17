@@ -110,7 +110,7 @@
 									label="Nama Program Keahlian"
 									bind:value={nama}
 									error={errors.nama}
-									placeholder="Contoh: Nautika Kapal Penangkap Ikan"
+									placeholder=""
 									required
 								/>
 							</div>
@@ -135,7 +135,7 @@
 							bind:value={slug}
 							oninput={() => (manualSlug = true)}
 							error={errors.slug}
-							placeholder="nautika-kapal-penangkap-ikan"
+							placeholder=""
 							required
 						/>
 

@@ -7,7 +7,7 @@ export const programsData = [
 	{
 		nama: 'Nautika Kapal Penangkap Ikan',
 		kode: 'NKPI',
-		slug: 'nautika-kapal-penangkap-ikan',
+		slug: '',
 		deskripsiSingkat:
 			'Mempersiapkan perwira navigasi kapal penangkap ikan yang terampil, tangguh, dan bersertifikasi standar maritim internasional.',
 		deskripsiLengkap: `<h3>Profil Kompetensi Keahlian NKPI</h3>

@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { eq } from 'drizzle-orm';
+import { eq, or } from 'drizzle-orm';
 import * as schema from '../schema.js';
 import { createSeedClient, type SeedDb } from './client.js';
 
@@ -56,64 +56,109 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 		}
 	}
 
-	const existingNews = await db.select().from(schema.newsArticles).limit(1);
-	if (existingNews.length === 0) {
-		await db.insert(schema.newsArticles).values([
-			{
-				judul: 'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 Dibuka',
-				slug: 'penerimaan-peserta-didik-baru-ppdb-2026-2027',
-				ringkasan:
-					'SMK Negeri 1 Selayar secara resmi membuka pendaftaran calon taruna dan siswa baru untuk seluruh program keahlian unggulan kemaritiman dan teknologi.',
-				konten: `<p>SMK Negeri 1 Selayar mengumumkan pembukaan Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027. Sebagai sekolah rujukan kemaritiman di wilayah Kepulauan Selayar, kami membuka pendaftaran jalur afirmasi, prestasi, dan reguler.</p>
+	const initialArticles = [
+		{
+			judul: 'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 Dibuka',
+			slug: 'penerimaan-peserta-didik-baru-ppdb-2026-2027',
+			legacySlug: null,
+			ringkasan:
+				'SMK Negeri 1 Selayar secara resmi membuka pendaftaran calon siswa baru untuk seluruh program keahlian kejuruan.',
+			konten: `<p>SMK Negeri 1 Selayar mengumumkan pembukaan Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027. Sebagai sekolah kejuruan di wilayah Kepulauan Selayar, kami membuka pendaftaran jalur afirmasi, prestasi, dan reguler.</p>
 <h3>Program Keahlian yang Tersedia:</h3>
 <ul>
 <li><strong>Nautika Kapal Penangkap Ikan (NKPI)</strong>: Pelatihan navigasi kapal niaga dan penangkap ikan berstandar BST/ANAPIN.</li>
 <li><strong>Agribisnis Perikanan Air Payau dan Laut (APAPL)</strong>: Budidaya modern udang vaname, kerapu, dan rumput laut.</li>
-<li><strong>Teknik Komputer dan Jaringan (TKJ)</strong>: Rekayasa infrastruktur jaringan fiber optik, server Linux, dan IoT maritim.</li>
+<li><strong>Teknik Komputer dan Jaringan (TKJ)</strong>: Rekayasa infrastruktur jaringan fiber optik, server Linux, dan komputasi jaringan.</li>
 </ul>
 <p>Informasi pendaftaran dan verifikasi berkas dapat diakses langsung melalui loket panitia di kampus SMKN 1 Selayar.</p>`,
-				thumbnail: '/uploads/news/ppdb_2026.webp',
-				categoryId: categoryMap.get('pengumuman-resmi') ?? null,
-				authorId: resolvedAuthorId || null,
-				status: 'published',
-				isFeatured: true,
-				viewsCount: 142,
-				publishedAt: new Date()
-			},
-			{
-				judul: 'Taruna SMKN 1 Selayar Raih Sertifikasi Keahlian Maritim Standar Internasional',
-				slug: 'taruna-smkn-1-selayar-raih-sertifikasi-keahlian-maritim',
-				ringkasan:
-					'Sebanyak 35 taruna jurusan Nautika Kapal Penangkap Ikan dinyatakan kompeten dalam uji petik kelayakan sertifikasi Basic Safety Training (BST).',
-				konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik jurusan Nautika Kapal Penangkap Ikan (NKPI) SMK Negeri 1 Selayar. Dalam uji sertifikasi kepelautan yang diselenggarakan bekerja sama dengan Balai Pendidikan dan Pelatihan Ilmu Pelayaran (BP2IP), seluruh taruna tingkat akhir berhasil lulus dengan predikat memuaskan.</p>
-<p>Kepala Sekolah menyampaikan rasa bangga dan menegaskan bahwa sertifikat ini membuka peluang kerja langsung di kapal-kapal perikanan modern baik dalam maupun luar negeri.</p>`,
-				thumbnail: '/uploads/news/sertifikasi_maritim.webp',
-				categoryId: categoryMap.get('prestasi-siswa') ?? null,
-				authorId: resolvedAuthorId || null,
-				status: 'published',
-				isFeatured: true,
-				viewsCount: 88,
-				publishedAt: new Date()
-			},
-			{
-				judul: 'Pemberangkatan Praktik Kerja Lapangan (PKL) Industri Perikanan & Pelayaran Nasional',
-				slug: 'pemberangkatan-praktik-kerja-lapangan-pkl-industri',
-				ringkasan:
-					'Sebanyak 60 siswa dilepas secara resmi untuk menjalani magang industri selama 6 bulan di berbagai mitra DU/DI di Makassar, Surabaya, dan Benoa Bali.',
-				konten: `<p>Upacara pelepasan taruna Praktik Kerja Lapangan (PKL) dipimpin langsung oleh Kepala Sekolah bersama Komite Sekolah. Para siswa akan ditempatkan di kapal penangkap ikan modern, balai budidaya mutiara, serta instalasi telekomunikasi maritim.</p>
+			thumbnail: '/uploads/news/ppdb_2026.webp',
+			categoryId: categoryMap.get('pengumuman-resmi') ?? null,
+			authorId: resolvedAuthorId || null,
+			status: 'published' as const,
+			isFeatured: true,
+			viewsCount: 142,
+			publishedAt: new Date()
+		},
+		{
+			judul: 'Siswa SMKN 1 Selayar Raih Sertifikasi Keahlian Standar Industri',
+			slug: 'siswa-smkn-1-selayar-raih-sertifikasi-keahlian-standar-industri',
+			legacySlug: 'taruna-smkn-5-selayar-raih-sertifikasi-keahlian-maritim',
+			ringkasan:
+				'Sebanyak 35 peserta didik jurusan Nautika Kapal Penangkap Ikan dinyatakan kompeten dalam uji sertifikasi keahlian kejuruan.',
+			konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik jurusan Nautika Kapal Penangkap Ikan (NKPI) SMK Negeri 1 Selayar. Seluruh peserta didik tingkat akhir berhasil lulus uji kompetensi dengan predikat memuaskan.</p>
+<p>Kepala Sekolah menyampaikan rasa bangga dan menegaskan bahwa sertifikat ini membuka peluang kerja langsung di dunia usaha dan dunia industri baik dalam maupun luar negeri.</p>`,
+			thumbnail: '/uploads/news/sertifikasi_maritim.webp',
+			categoryId: categoryMap.get('prestasi-siswa') ?? null,
+			authorId: resolvedAuthorId || null,
+			status: 'published' as const,
+			isFeatured: true,
+			viewsCount: 88,
+			publishedAt: new Date()
+		},
+		{
+			judul: 'Pemberangkatan Praktik Kerja Lapangan (PKL) Industri Bersama Mitra DU/DI',
+			slug: 'pemberangkatan-praktik-kerja-lapangan-pkl-industri',
+			legacySlug: null,
+			ringkasan:
+				'Sebanyak 60 siswa dilepas secara resmi untuk menjalani magang industri selama 6 bulan di berbagai mitra DU/DI di Makassar, Surabaya, dan Benoa Bali.',
+			konten: `<p>Upacara pelepasan siswa Praktik Kerja Lapangan (PKL) dipimpin langsung oleh Kepala Sekolah bersama Komite Sekolah. Para siswa akan ditempatkan di berbagai unit usaha dan instansi industri mitra.</p>
 <p>Program PKL ini adalah perwujudan nyata konsep Link and Match antara SMK Negeri 1 Selayar dengan Dunia Industri.</p>`,
-				thumbnail: '/uploads/news/pelepasan_pkl.webp',
-				categoryId: categoryMap.get('kegiatan-sekolah') ?? null,
-				authorId: resolvedAuthorId || null,
-				status: 'published',
-				isFeatured: false,
-				viewsCount: 65,
-				publishedAt: new Date()
-			}
-		]);
-		console.log('Berita awal berhasil di-seed.');
-	} else {
-		console.log('Berita sudah ada. Melewati proses insert berita.');
+			thumbnail: '/uploads/news/pelepasan_pkl.webp',
+			categoryId: categoryMap.get('kegiatan-sekolah') ?? null,
+			authorId: resolvedAuthorId || null,
+			status: 'published' as const,
+			isFeatured: false,
+			viewsCount: 65,
+			publishedAt: new Date()
+		}
+	];
+
+	for (const article of initialArticles) {
+		const conditions = [eq(schema.newsArticles.slug, article.slug)];
+		if (article.legacySlug) {
+			conditions.push(eq(schema.newsArticles.slug, article.legacySlug));
+		}
+		conditions.push(eq(schema.newsArticles.slug, 'taruna-smkn-1-selayar-raih-sertifikasi-keahlian-maritim'));
+
+		const existing = await db
+			.select()
+			.from(schema.newsArticles)
+			.where(or(...conditions))
+			.limit(1);
+
+		if (existing.length === 0) {
+			await db.insert(schema.newsArticles).values({
+				judul: article.judul,
+				slug: article.slug,
+				ringkasan: article.ringkasan,
+				konten: article.konten,
+				thumbnail: article.thumbnail,
+				categoryId: article.categoryId,
+				authorId: article.authorId,
+				status: article.status,
+				isFeatured: article.isFeatured,
+				viewsCount: article.viewsCount,
+				publishedAt: article.publishedAt
+			});
+			console.log(`Berita ditambahkan: ${article.judul}`);
+		} else {
+			await db
+				.update(schema.newsArticles)
+				.set({
+					judul: article.judul,
+					slug: article.slug,
+					ringkasan: article.ringkasan,
+					konten: article.konten,
+					thumbnail: article.thumbnail,
+					categoryId: article.categoryId,
+					authorId: article.authorId,
+					status: article.status,
+					isFeatured: article.isFeatured,
+					updatedAt: new Date()
+				})
+				.where(eq(schema.newsArticles.id, existing[0].id));
+			console.log(`Berita diperbarui: ${article.judul}`);
+		}
 	}
 }
 

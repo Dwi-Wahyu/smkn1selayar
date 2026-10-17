@@ -22,7 +22,9 @@
 		IconBrandYoutube,
 		IconBrandTiktok,
 		IconDeviceFloppy,
-		IconClock
+		IconClock,
+		IconExternalLink,
+		IconCurrentLocation
 	} from '@tabler/icons-svelte';
 
 	let { data, form }: { data: PageServerData; form: ActionData } = $props();
@@ -43,13 +45,51 @@
 	let email = $state('');
 	let jamOperasional = $state('');
 
-	let mapsEmbedUrl = $state('');
-	let googleMapsUrl = $state('');
+	let latitude = $state('');
+	let longitude = $state('');
 
 	let facebookUrl = $state('');
 	let instagramUrl = $state('');
 	let youtubeUrl = $state('');
 	let tiktokUrl = $state('');
+
+	let previewEmbedUrl = $derived.by(() => {
+		const lat = latitude.trim();
+		const lng = longitude.trim();
+		if (!lat || !lng) return '';
+		return `https://maps.google.com/maps?q=${lat},${lng}&hl=id&z=16&output=embed`;
+	});
+
+	let previewDirectUrl = $derived.by(() => {
+		const lat = latitude.trim();
+		const lng = longitude.trim();
+		if (!lat || !lng) return '';
+		return `https://www.google.com/maps?q=${lat},${lng}`;
+	});
+
+	function handleLatInput(e: Event) {
+		const target = e.target as HTMLInputElement;
+		const val = target?.value || '';
+		if (val.includes(',')) {
+			const parts = val.split(',').map((p) => p.trim());
+			if (parts.length === 2 && !isNaN(Number(parts[0])) && !isNaN(Number(parts[1]))) {
+				latitude = parts[0];
+				longitude = parts[1];
+			}
+		}
+	}
+
+	function handleLatPaste(e: ClipboardEvent) {
+		const text = e.clipboardData?.getData('text');
+		if (text && text.includes(',')) {
+			const parts = text.split(',').map((p) => p.trim());
+			if (parts.length === 2 && !isNaN(Number(parts[0])) && !isNaN(Number(parts[1]))) {
+				e.preventDefault();
+				latitude = parts[0];
+				longitude = parts[1];
+			}
+		}
+	}
 
 	$effect(() => {
 		if (c) {
@@ -63,8 +103,18 @@
 			whatsapp = c.whatsapp ?? '';
 			email = c.email ?? '';
 			jamOperasional = c.jamOperasional ?? '';
-			mapsEmbedUrl = c.mapsEmbedUrl ?? '';
-			googleMapsUrl = c.googleMapsUrl ?? '';
+			latitude = c.latitude ?? '';
+			longitude = c.longitude ?? '';
+
+			if (!latitude && !longitude) {
+				const sourceUrl = c.googleMapsUrl || c.mapsEmbedUrl || '';
+				const match = sourceUrl.match(/q=([-\d.]+),([-\d.]+)/);
+				if (match) {
+					latitude = match[1];
+					longitude = match[2];
+				}
+			}
+
 			facebookUrl = c.facebookUrl ?? '';
 			instagramUrl = c.instagramUrl ?? '';
 			youtubeUrl = c.youtubeUrl ?? '';
@@ -237,34 +287,71 @@
 			</CardContent>
 		</Card>
 
-		<!-- Section 3: Integrasi Google Maps -->
+		<!-- Section 3: Koordinat & Integrasi Google Maps -->
 		<Card>
 			<CardHeader>
 				<div class="flex items-center gap-2">
 					<IconMapPin size={20} class="text-blue-600" />
-					<CardTitle>Peta Digital & Navigasi</CardTitle>
+					<CardTitle>Titik Koordinat & Peta Google Maps</CardTitle>
 				</div>
-				<CardDescription>Integrasi tautan Google Maps untuk navigasi ke kampus sekolah.</CardDescription>
+				<CardDescription>
+					Masukkan koordinat Latitude (garis lintang) dan Longitude (garis bujur) sekolah. Peta embed dan navigasi Google Maps akan diperbarui secara otomatis.
+				</CardDescription>
 			</CardHeader>
 			<CardContent class="space-y-4">
-				<Input
-					id="mapsEmbedUrl"
-					name="mapsEmbedUrl"
-					label="URL Embed Google Maps (iframe src)"
-					bind:value={mapsEmbedUrl}
-					error={errors.mapsEmbedUrl}
-					placeholder="https://maps.google.com/maps?q=-8.652263,116.518636&hl=id&z=16&output=embed"
-					helperText="Salin tautan dari fitur 'Sematkan Peta' di Google Maps atau gunakan URL koordinat."
-				/>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<Input
+						id="latitude"
+						name="latitude"
+						label="Latitude (Garis Lintang)"
+						bind:value={latitude}
+						error={errors.latitude}
+						placeholder="-8.652263"
+						helperText="Contoh: -8.652263 (bisa paste format 'lat, lng' langsung di sini)"
+						oninput={handleLatInput}
+						onpaste={handleLatPaste}
+					/>
 
-				<Input
-					id="googleMapsUrl"
-					name="googleMapsUrl"
-					label="Link Langsung Google Maps"
-					bind:value={googleMapsUrl}
-					error={errors.googleMapsUrl}
-					placeholder="https://www.google.com/maps?q=-8.652263,116.518636"
-				/>
+					<Input
+						id="longitude"
+						name="longitude"
+						label="Longitude (Garis Bujur)"
+						bind:value={longitude}
+						error={errors.longitude}
+						placeholder="116.518636"
+						helperText="Contoh: 116.518636"
+					/>
+				</div>
+
+				{#if previewEmbedUrl}
+					<div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
+						<div class="flex items-center justify-between text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+							<span class="flex items-center gap-1.5">
+								<IconCurrentLocation size={16} class="text-blue-600" />
+								Pratinjau Peta Lokasi
+							</span>
+							{#if previewDirectUrl}
+								<a
+									href={previewDirectUrl}
+									target="_blank"
+									rel="noreferrer"
+									class="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 hover:underline"
+								>
+									<span>Buka di Google Maps</span>
+									<IconExternalLink size={13} />
+								</a>
+							{/if}
+						</div>
+						<div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 h-64 bg-gray-100 dark:bg-gray-800 shadow-inner">
+							<iframe
+								title="Pratinjau Peta Lokasi Sekolah"
+								src={previewEmbedUrl}
+								class="w-full h-full border-0"
+								loading="lazy"
+							></iframe>
+						</div>
+					</div>
+				{/if}
 			</CardContent>
 		</Card>
 

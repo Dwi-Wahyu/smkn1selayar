@@ -147,6 +147,8 @@ export const schoolContacts = mysqlTable('school_contacts', {
 	email: varchar('email', { length: 150 }).notNull(),
 	jamOperasional: varchar('jam_operasional', { length: 255 }),
 
+	latitude: varchar('latitude', { length: 50 }),
+	longitude: varchar('longitude', { length: 50 }),
 	mapsEmbedUrl: text('maps_embed_url'),
 	googleMapsUrl: varchar('google_maps_url', { length: 500 }),
 

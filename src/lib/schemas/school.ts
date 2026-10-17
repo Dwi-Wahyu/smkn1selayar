@@ -28,6 +28,24 @@ export const schoolContactsSchema = yup.object({
 	whatsapp: yup.string().trim().nullable(),
 	email: yup.string().trim().email('Format email tidak valid').required('Email wajib diisi'),
 	jamOperasional: yup.string().trim().nullable(),
+	latitude: yup
+		.string()
+		.trim()
+		.nullable()
+		.test('valid-latitude', 'Latitude harus berupa angka valid antara -90 dan 90', (val) => {
+			if (!val || val === '') return true;
+			const num = Number(val);
+			return !isNaN(num) && num >= -90 && num <= 90;
+		}),
+	longitude: yup
+		.string()
+		.trim()
+		.nullable()
+		.test('valid-longitude', 'Longitude harus berupa angka valid antara -180 dan 180', (val) => {
+			if (!val || val === '') return true;
+			const num = Number(val);
+			return !isNaN(num) && num >= -180 && num <= 180;
+		}),
 	mapsEmbedUrl: yup.string().trim().nullable(),
 	googleMapsUrl: yup.string().trim().nullable(),
 	facebookUrl: yup.string().trim().nullable(),

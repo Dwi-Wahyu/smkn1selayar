@@ -248,6 +248,8 @@
 	<div class="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 z-20 pointer-events-none">
 		<img
 			src="/logo.webp"
+			srcset="/logo-64w.webp 64w, /logo-96w.webp 96w, /logo-160w.webp 160w, /logo.webp 300w"
+			sizes="(min-width: 768px) 64px, (min-width: 640px) 56px, 48px"
 			alt="Logo SMKN 1 Selayar"
 			class="h-12 sm:h-14 md:h-16 w-auto object-contain drop-shadow-md select-none transition-transform hover:scale-105"
 		/>

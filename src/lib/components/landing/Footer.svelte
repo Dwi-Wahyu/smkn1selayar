@@ -28,6 +28,8 @@
 		whatsapp?: string | null;
 		email?: string;
 		jamOperasional?: string | null;
+		latitude?: string | null;
+		longitude?: string | null;
 		mapsEmbedUrl?: string | null;
 		googleMapsUrl?: string | null;
 		facebookUrl?: string | null;
@@ -67,10 +69,12 @@
 		'https://www.google.com/maps?q=-8.652263,116.518636';
 
 	const mapEmbedUrl = $derived.by(() => {
+		if (contacts?.latitude && contacts?.longitude) {
+			return `https://maps.google.com/maps?q=${contacts.latitude},${contacts.longitude}&hl=id&z=16&output=embed`;
+		}
 		if (
 			!contacts?.mapsEmbedUrl ||
-			contacts.mapsEmbedUrl.includes('selayar') ||
-			contacts.mapsEmbedUrl.includes('-6.1235')
+			contacts.mapsEmbedUrl.includes('selayar5')
 		) {
 			return defaultMapEmbedUrl;
 		}
@@ -78,6 +82,9 @@
 	});
 
 	const googleMapsUrl = $derived.by(() => {
+		if (contacts?.latitude && contacts?.longitude) {
+			return `https://www.google.com/maps?q=${contacts.latitude},${contacts.longitude}`;
+		}
 		if (!contacts?.googleMapsUrl || contacts.googleMapsUrl.includes('selayar5')) {
 			return defaultGoogleMapsUrl;
 		}
@@ -210,7 +217,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="#jurusan" class="text-slate-400 hover:text-white transition-colors">
+						<a href="/program-keahlian" class="text-slate-400 hover:text-white transition-colors">
 							{m.nav_programs()}
 						</a>
 					</li>

@@ -2,9 +2,6 @@
 	import type { PageProps } from './$types.js';
 	import Navbar from '#lib/components/landing/Navbar.svelte';
 	import HeroSection from '#lib/components/landing/HeroSection.svelte';
-	// import QuickActionSection from '#lib/components/landing/QuickActionSection.svelte';
-	// import PpdbBannerSection from '#lib/components/landing/PpdbBannerSection.svelte';
-	import StudyProgramsSection from '#lib/components/landing/StudyProgramsSection.svelte';
 	import PrincipalGreetingSection from '#lib/components/landing/PrincipalGreetingSection.svelte';
 	import VisionMissionSection from '#lib/components/landing/VisionMissionSection.svelte';
 	import NewsSection from '#lib/components/landing/NewsSection.svelte';

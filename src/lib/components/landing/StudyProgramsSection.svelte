@@ -171,8 +171,17 @@
 							</button>
 						</div>
 					</div>
-				{/each}
 			</Reveal>
+
+			<div class="mt-12 text-center">
+				<a
+					href="/program-keahlian"
+					class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-bold bg-slate-100 hover:bg-blue-600 hover:text-white dark:bg-slate-900 dark:hover:bg-blue-600 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 transition-all shadow-xs"
+				>
+					<span>Lihat Seluruh Program</span>
+					<IconArrowRight size={16} />
+				</a>
+			</div>
 		{/if}
 	</div>
 

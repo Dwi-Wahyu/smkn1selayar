@@ -47,6 +47,10 @@
 			<a href="/admin" class="flex items-center gap-3 group min-w-0">
 				<img
 					src="/logo.webp"
+					srcset="/logo-64w.webp 64w, /logo-96w.webp 96w, /logo-160w.webp 160w, /logo.webp 300w"
+					sizes="40px"
+					width="40"
+					height="40"
 					alt="Logo SMKN 1 Selayar"
 					class="w-10 h-10 object-contain shrink-0 drop-shadow-xs group-hover:scale-105 transition-transform"
 				/>

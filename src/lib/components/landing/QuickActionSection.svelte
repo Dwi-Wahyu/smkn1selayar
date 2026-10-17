@@ -42,7 +42,7 @@
 			description: 'Eksplorasi kurikulum berbasis industri pada konsentrasi Nautika Kapal (NKPI), Akuakultur (APAPL), dan Jaringan Komputer (TKJ).',
 			icon: IconSchool,
 			iconBg: 'bg-indigo-600 text-white',
-			href: '#jurusan',
+			href: '/program-keahlian',
 			actionLabel: 'Pelajari Kurikulum'
 		},
 		{

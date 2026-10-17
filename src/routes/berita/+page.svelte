@@ -118,10 +118,6 @@
 				</nav>
 
 				<div class="max-w-3xl space-y-3">
-					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30">
-						<IconSparkles size={14} />
-						<span>{m.news_archive_badge()}</span>
-					</div>
 					<h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
 						{m.news_archive_hero_title()}
 					</h1>
@@ -253,7 +249,7 @@
 												target.src = '/hero.webp';
 											}}
 										/>
-										<div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+										<div class="absolute inset-0 bg-linear-to-t from-slate-950/70 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
 
 										<!-- Badges -->
 										<div class="absolute top-3.5 left-3.5 flex items-center gap-2">

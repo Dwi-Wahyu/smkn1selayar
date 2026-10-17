@@ -17,6 +17,17 @@ export const actions: Actions = {
 	default: async ({ request }) => {
 		const formData = await request.formData();
 
+		const latitude = formData.get('latitude')?.toString().trim() || null;
+		const longitude = formData.get('longitude')?.toString().trim() || null;
+
+		let mapsEmbedUrl = formData.get('mapsEmbedUrl')?.toString() || null;
+		let googleMapsUrl = formData.get('googleMapsUrl')?.toString() || null;
+
+		if (latitude && longitude) {
+			mapsEmbedUrl = `https://maps.google.com/maps?q=${latitude},${longitude}&hl=id&z=16&output=embed`;
+			googleMapsUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
+		}
+
 		const rawData = {
 			alamat: formData.get('alamat')?.toString() ?? '',
 			kelurahanDesa: formData.get('kelurahanDesa')?.toString() || null,
@@ -28,8 +39,10 @@ export const actions: Actions = {
 			whatsapp: formData.get('whatsapp')?.toString() || null,
 			email: formData.get('email')?.toString() ?? '',
 			jamOperasional: formData.get('jamOperasional')?.toString() || null,
-			mapsEmbedUrl: formData.get('mapsEmbedUrl')?.toString() || null,
-			googleMapsUrl: formData.get('googleMapsUrl')?.toString() || null,
+			latitude,
+			longitude,
+			mapsEmbedUrl,
+			googleMapsUrl,
 			facebookUrl: formData.get('facebookUrl')?.toString() || null,
 			instagramUrl: formData.get('instagramUrl')?.toString() || null,
 			youtubeUrl: formData.get('youtubeUrl')?.toString() || null,
