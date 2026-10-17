@@ -6,7 +6,10 @@ declare global {
 	namespace App {
 		interface Locals { user?: User; session?: Session }
 
-		// interface Error {}
+		interface Error {
+			message: string;
+			errorId?: string;
+		}
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}

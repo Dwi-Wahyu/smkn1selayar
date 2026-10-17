@@ -108,15 +108,6 @@
 				<div class="lg:col-span-8 space-y-8">
 					<!-- Hero Header Card -->
 					<div class="relative overflow-hidden rounded-3xl bg-linear-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-8 sm:p-10 border border-slate-800 shadow-xl">
-						<div class="flex items-center gap-3 mb-4">
-							<span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-extrabold uppercase border backdrop-blur-md shadow-xs {colors.badge}">
-								Kode: {data.program.kode}
-							</span>
-							<div class="w-8 h-8 rounded-lg flex items-center justify-center {colors.iconBox}">
-								<IconComp size={18} />
-							</div>
-						</div>
-
 						<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
 							{data.program.nama}
 						</h1>

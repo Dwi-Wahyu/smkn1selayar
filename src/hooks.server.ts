@@ -2,7 +2,7 @@ import { building } from '$app/env';
 import { auth } from '#lib/server/auth.ts';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { redirect } from '@sveltejs/kit';
-import { type Handle, sequence } from '@sveltejs/kit/hooks';
+import { type Handle, type HandleServerError, sequence } from '@sveltejs/kit/hooks';
 import { getTextDirection } from '#lib/paraglide/runtime.js';
 import { paraglideMiddleware } from '#lib/paraglide/server.js';
 import fs from 'node:fs/promises';
@@ -99,3 +99,28 @@ export const handle: Handle = sequence(
 	handleBetterAuth,
 	handleCacheHeaders
 );
+
+export const handleError: HandleServerError = async ({ error, event, kind }) => {
+	const errorId = crypto.randomUUID();
+
+	console.error(`[Server Error ${errorId}] (${kind}) ${event.request.method} ${event.url.pathname}:`, error);
+
+	let safeMessage = 'Terjadi kendala pada server saat memproses permintaan Anda.';
+	if (kind === 'framework' || kind === 'validation') {
+		const status = (error as { status?: number }).status;
+		if (status === 404) {
+			safeMessage = 'Halaman yang Anda tuju tidak ditemukan.';
+		} else if (status === 403) {
+			safeMessage = 'Akses ditolak. Anda tidak memiliki izin untuk halaman ini.';
+		} else {
+			safeMessage = (error as { message?: string }).message || safeMessage;
+		}
+	} else if (kind === 'app' && error && typeof error === 'object' && 'message' in error) {
+		safeMessage = (error as { message: string }).message;
+	}
+
+	return {
+		message: safeMessage,
+		errorId
+	};
+};

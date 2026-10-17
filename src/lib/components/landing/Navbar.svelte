@@ -151,7 +151,7 @@
 <div class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
 	<!-- 1. Top Bar Bahasa & Informasi Instansi -->
 	<div
-		class="hidden lg:block text-xs transition-all border-b duration-300 {isScrolled
+		class="hidden lg:block text-xs transition-all border-b border-b-gray-700 duration-300 {isScrolled
 			? 'max-h-0 opacity-0 overflow-hidden py-0 border-transparent pointer-events-none'
 			: isPastHero
 				? 'bg-slate-900 text-slate-300 border-b border-slate-800 py-2'
@@ -301,10 +301,10 @@
 							srcset="/logo-64w.webp 64w, /logo-96w.webp 96w, /logo-160w.webp 160w, /logo.webp 300w"
 							sizes="48px"
 							width="48"
-							height="48"
+							height="52"
 							decoding="async"
 							alt="Logo SMKN 1 Selayar"
-							class="w-12 h-12 object-contain group-hover:scale-105 transition-transform"
+							class="w-12 h-14 object-contain group-hover:scale-105 transition-transform"
 						/>
 					</div>
 					<div class="flex flex-col">
