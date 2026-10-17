@@ -58,7 +58,7 @@
 				sizes="100vw"
 				width="1200"
 				height="857"
-				alt="Kampus SMK Negeri 5 Selayar"
+				alt="Kampus SMK Negeri 1 Selayar"
 				class="w-full h-full object-cover object-center filter brightness-70 contrast-105"
 				loading="eager"
 				fetchpriority="high"

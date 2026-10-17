@@ -45,7 +45,7 @@
 				{m.vision_title()}
 			</h2>
 			<p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-				Pijakan strategis dan arah mutu SMK Negeri 5 Selayar dalam mencetak taruna serta tenaga ahli kejuruan yang siap bersaing di kancah maritim dan industri digital.
+				Pijakan strategis dan arah mutu SMK Negeri 1 Selayar dalam mencetak taruna serta tenaga ahli kejuruan yang siap bersaing di kancah maritim dan industri digital.
 			</p>
 		</Reveal>
 
@@ -62,7 +62,7 @@
 					</div>
 					<div class="space-y-2">
 						<span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300">
-							{m.vision_tab_vision()} SMK Negeri 5 Selayar
+							{m.vision_tab_vision()} SMK Negeri 1 Selayar
 						</span>
 						<blockquote class="text-lg sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug text-white">
 							&ldquo;{visi}&rdquo;

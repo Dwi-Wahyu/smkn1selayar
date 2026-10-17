@@ -15,10 +15,10 @@
 	let { data }: PageProps = $props();
 
 	const pageTitle = $derived(
-		`${data.profile?.namaSekolah || 'SMK Negeri 5 Selayar'} - Keunggulan Vokasi Maritim & Teknologi`
+		`${data.profile?.namaSekolah || 'SMK Negeri 1 Selayar'} - Keunggulan Vokasi Maritim & Teknologi`
 	);
 	const pageDesc = $derived(
-		`Website Resmi ${data.profile?.namaSekolah || 'SMK Negeri 5 Selayar'}, sekolah kejuruan kemaritiman dan teknologi di Kabupaten Kepulauan Selayar. Program keahlian NKPI, APAPL, dan TKJ.`
+		`Website Resmi ${data.profile?.namaSekolah || 'SMK Negeri 1 Selayar'}, sekolah kejuruan kemaritiman dan teknologi di Kabupaten Kepulauan Selayar. Program keahlian NKPI, APAPL, dan TKJ.`
 	);
 </script>
 

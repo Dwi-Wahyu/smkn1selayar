@@ -47,12 +47,12 @@
 			<a href="/admin" class="flex items-center gap-3 group min-w-0">
 				<img
 					src="/logo.webp"
-					alt="Logo SMKN 5 Selayar"
+					alt="Logo SMKN 1 Selayar"
 					class="w-10 h-10 object-contain shrink-0 drop-shadow-xs group-hover:scale-105 transition-transform"
 				/>
 				<div class="min-w-0">
 					<h2 class="text-sm font-bold text-gray-900 dark:text-white tracking-tight truncate leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-						SMKN 5 SELAYAR
+						SMKN 1 SELAYAR
 					</h2>
 					<p class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
 						admin panel

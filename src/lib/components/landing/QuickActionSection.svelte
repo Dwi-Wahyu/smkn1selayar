@@ -104,7 +104,7 @@
 				Akses Cepat & Informasi Prioritas
 			</h2>
 			<p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-				Pusat navigasi layanan digital yang dirancang untuk mempermudah calon siswa, orang tua murid, dewan guru, serta mitra industri dalam mengakses layanan SMKN 5 Selayar.
+				Pusat navigasi layanan digital yang dirancang untuk mempermudah calon siswa, orang tua murid, dewan guru, serta mitra industri dalam mengakses layanan SMKN 1 Selayar.
 			</p>
 		</Reveal>
 

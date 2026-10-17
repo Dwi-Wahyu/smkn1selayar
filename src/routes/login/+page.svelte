@@ -46,7 +46,7 @@
 </script>
 
 <svelte:head>
-	<title>Masuk Admin - SMK Negeri 5 Selayar</title>
+	<title>Masuk Admin - SMK Negeri 1 Selayar</title>
 </svelte:head>
 
 <div class="relative min-h-screen w-full bg-white text-slate-800 overflow-hidden flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
@@ -58,7 +58,7 @@
 		<!-- Real Image with pure opacity fade-in -->
 		<img
 			src="/hero-cropped.webp"
-			alt="SMK Negeri 5 Selayar"
+			alt="SMK Negeri 1 Selayar"
 			class="animate-fade-in-image absolute top-0 right-0 w-full h-full object-cover object-top lg:object-right-top filter brightness-[0.97] contrast-[1.03] border-0 outline-none"
 		/>
 
@@ -85,7 +85,7 @@
 
 			<!-- Subtitle -->
 			<p class="mt-2 text-sm text-slate-500 leading-relaxed">
-				Sistem Informasi Resmi SMK Negeri 5 Selayar. Silakan masukkan username atau email dan password Anda.
+				Sistem Informasi Resmi SMK Negeri 1 Selayar. Silakan masukkan username atau email dan password Anda.
 			</p>
 
 			<!-- Server Error Alert -->
@@ -150,7 +150,7 @@
 							autocomplete="username"
 							bind:value={username}
 							oninput={() => validateField('username')}
-							placeholder="admin@smkn5selayar.sch.id"
+							placeholder="admin@smkn1selayar.sch.id"
 							class="w-full bg-transparent border-0 border-none outline-none ring-0 shadow-none px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-none focus:outline-none focus:ring-0"
 						/>
 						<div class="pr-4 pointer-events-none text-slate-400">
@@ -241,14 +241,14 @@
 
 	<!-- Footer Notice & Bottom-Right School Logo -->
 	<footer class="relative z-10 w-full px-6 sm:px-12 md:px-16 lg:px-20 pb-6 pt-2 flex items-center justify-between text-xs text-slate-400">
-		<p>© 2026 SMK Negeri 5 Selayar. Hak Cipta Dilindungi.</p>
+		<p>© 2026 SMK Negeri 1 Selayar. Hak Cipta Dilindungi.</p>
 	</footer>
 
 	<!-- Bottom-Right School Logo (Matches reference logo placement) -->
 	<div class="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 z-20 pointer-events-none">
 		<img
 			src="/logo.webp"
-			alt="Logo SMKN 5 Selayar"
+			alt="Logo SMKN 1 Selayar"
 			class="h-12 sm:h-14 md:h-16 w-auto object-contain drop-shadow-md select-none transition-transform hover:scale-105"
 		/>
 	</div>

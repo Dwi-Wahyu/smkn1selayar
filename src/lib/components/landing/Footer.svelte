@@ -83,12 +83,12 @@
 						height="56"
 						loading="lazy"
 						decoding="async"
-						alt="Logo SMKN 5 Selayar"
+						alt="Logo SMKN 1 Selayar"
 						class="w-14 h-14 object-contain"
 					/>
 					<div>
 						<h3 class="text-lg font-bold text-white tracking-tight leading-tight">
-							{profile?.namaSekolah || 'SMK NEGERI 5 SELAYAR'}
+							{profile?.namaSekolah || 'SMK NEGERI 1 SELAYAR'}
 						</h3>
 						<p class="text-xs text-slate-400">
 							NPSN: {profile?.npsn || '40314488'}
@@ -355,7 +355,7 @@
 				<div class="rounded-2xl overflow-hidden border border-slate-800 h-60 w-full bg-slate-900">
 					<iframe
 						src={contacts.mapsEmbedUrl}
-						title="Peta Lokasi SMKN 5 Selayar"
+						title="Peta Lokasi SMKN 1 Selayar"
 						class="w-full h-full border-0 filter grayscale invert contrast-75 opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
 						loading="lazy"
 						referrerpolicy="no-referrer-when-downgrade"
@@ -367,7 +367,7 @@
 		<!-- Bottom Copyright Bar -->
 		<div class="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
 			<div class="text-center sm:text-left">
-				<p>© 2026 {profile?.namaSekolah || 'SMK Negeri 5 Selayar'}. {m.footer_rights()}</p>
+				<p>© 2026 {profile?.namaSekolah || 'SMK Negeri 1 Selayar'}. {m.footer_rights()}</p>
 				<p class="text-[11px] text-slate-600 mt-0.5">
 					Sistem Informasi Resmi Institusi Pendidikan Vokasi Pemerintah Provinsi Sulawesi Selatan.
 				</p>

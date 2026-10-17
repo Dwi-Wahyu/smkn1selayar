@@ -4,15 +4,15 @@ import * as schema from '../schema.js';
 import { createSeedClient, type SeedDb } from './client.js';
 
 export const schoolProfileData = {
-	namaSekolah: 'SMK Negeri 5 Selayar',
+	namaSekolah: 'SMK Negeri 1 Selayar',
 	npsn: '40314488',
 	statusSekolah: 'Negeri',
 	akreditasi: 'B',
 	nomorSkAkreditasi: '1347/BAN-SM/SK/2021',
 	tahunBerdiri: '2012',
-	sejarah: `<h3>Sejarah Pendirian SMK Negeri 5 Selayar</h3>
-<p>SMK Negeri 5 Selayar didirikan pada tahun 2012 sebagai wujud komitmen Pemerintah Daerah Kabupaten Kepulauan Selayar dan Pemerintah Provinsi Sulawesi Selatan dalam memperluas akses pendidikan kejuruan berbasis potensi kemaritiman dan kepulauan.</p>
-<p>Terletak strategis di gugusan Kepulauan Selayar yang kaya akan sumber daya kelautan dan perikanan, SMK Negeri 5 Selayar berfokus mencetak tenaga ahli muda yang terampil, tangguh, dan berdaya saing internasional di bidang Nautika Kapal Penangkap Ikan, Agribisnis Perikanan, serta Teknologi Informasi dan Komunikasi.</p>`,
+	sejarah: `<h3>Sejarah Pendirian SMK Negeri 1 Selayar</h3>
+<p>SMK Negeri 1 Selayar didirikan pada tahun 2012 sebagai wujud komitmen Pemerintah Daerah Kabupaten Kepulauan Selayar dan Pemerintah Provinsi Sulawesi Selatan dalam memperluas akses pendidikan kejuruan berbasis potensi kemaritiman dan kepulauan.</p>
+<p>Terletak strategis di gugusan Kepulauan Selayar yang kaya akan sumber daya kelautan dan perikanan, SMK Negeri 1 Selayar berfokus mencetak tenaga ahli muda yang terampil, tangguh, dan berdaya saing internasional di bidang Nautika Kapal Penangkap Ikan, Agribisnis Perikanan, serta Teknologi Informasi dan Komunikasi.</p>`,
 	visi: 'Menjadi Sekolah Menengah Kejuruan yang unggul, berkarakter, berdaya saing global, dan berakar kuat pada potensi kemaritiman kepulauan lokal.',
 	misi: `<ol>
 <li>Menyelenggarakan proses pembelajaran kejuruan berbasis kompetensi industri dan standar maritim nasional/internasional.</li>
@@ -25,7 +25,7 @@ export const schoolProfileData = {
 	nipKepalaSekolah: '197105121998021004',
 	fotoKepalaSekolah: '/uploads/profiles/kepsek_default.webp',
 	sambutanKepalaSekolah: `<h3>Assalamu’alaikum Warahmatullahi Wabarakatuh</h3>
-<p>Puji syukur kita panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya, Sistem Informasi Resmi SMK Negeri 5 Selayar hadir sebagai jembatan komunikasi digital antara sekolah dengan masyarakat, orang tua, peserta didik, dan mitra industri.</p>
+<p>Puji syukur kita panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya, Sistem Informasi Resmi SMK Negeri 1 Selayar hadir sebagai jembatan komunikasi digital antara sekolah dengan masyarakat, orang tua, peserta didik, dan mitra industri.</p>
 <p>Sebagai sekolah kejuruan di garda depan Kepulauan Selayar, kami terus berinovasi mengintegrasikan teknologi modern dengan kearifan maritim bahari. Kami mengajak seluruh elemen bangsa untuk bersama-sama mendukung generasi muda Indonesia menuju masa depan yang gemilang.</p>
 <p><strong>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</strong></p>`
 };

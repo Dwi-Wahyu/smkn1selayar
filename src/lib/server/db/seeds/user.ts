@@ -10,7 +10,7 @@ export async function seedUser(db: SeedDb): Promise<string> {
 	const adminEmail = process.env.ADMIN_EMAIL;
 	const adminUsername = process.env.ADMIN_USERNAME;
 	const adminPassword = process.env.ADMIN_PASSWORD;
-	const adminName = process.env.ADMIN_NAME || 'Administrator SMKN 5 Selayar';
+	const adminName = process.env.ADMIN_NAME || 'Administrator SMKN 1 Selayar';
 
 	if (!adminEmail || !adminUsername || !adminPassword) {
 		throw new Error(

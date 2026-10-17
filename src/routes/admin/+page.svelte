@@ -31,7 +31,7 @@
 		<div>
 			<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold mb-2">
 				<IconShieldCheck size={16} />
-				<span>Panel Administratif Resmi &bull; SMKN 5 Selayar</span>
+				<span>Panel Administratif Resmi &bull; SMKN 1 Selayar</span>
 			</div>
 			<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
 				Selamat Datang, {data.user.name}!

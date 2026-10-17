@@ -60,7 +60,7 @@
 			<div>
 				<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Kelola Program Keahlian</h1>
 				<p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Kompetensi kejuruan SMK Negeri 5 Selayar (Kemaritiman, Perikanan, dan TIK)
+					Kompetensi kejuruan SMK Negeri 1 Selayar (Kemaritiman, Perikanan, dan TIK)
 				</p>
 			</div>
 		</div>

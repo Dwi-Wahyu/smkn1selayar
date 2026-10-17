@@ -5,9 +5,9 @@ import { createSeedClient, type SeedDb } from './client.js';
 
 export const galleryItemsData = [
 	{
-		judul: 'Selamat! Siswa SMKN 5 Selayar Raih Juara 1 Tingkat Provinsi Sulawesi Selatan',
+		judul: 'Selamat! Siswa SMKN 1 Selayar Raih Juara 1 Tingkat Provinsi Sulawesi Selatan',
 		deskripsi:
-			'Apresiasi dan ucapan selamat setinggi-tingginya kepada kontingen taruna-siswi SMKN 5 Selayar yang berhasil mempersembahkan gelar Juara 1 tingkat Provinsi Sulawesi Selatan dalam ajang kompetisi kejuruan.',
+			'Apresiasi dan ucapan selamat setinggi-tingginya kepada kontingen taruna-siswi SMKN 1 Selayar yang berhasil mempersembahkan gelar Juara 1 tingkat Provinsi Sulawesi Selatan dalam ajang kompetisi kejuruan.',
 		gambarUrl: '/uploads/gallery/prestasi-juara-sulsel.webp',
 		kategori: 'Prestasi',
 		tanggalKegiatan: new Date('2026-03-15'),
@@ -57,7 +57,7 @@ export const galleryItemsData = [
 	{
 		judul: 'Upacara Khidmat Pengibaran Bendera Merah Putih oleh Paskibra Sekolah',
 		deskripsi:
-			'Regu Pasukan Pengibar Bendera (Paskibra) SMKN 5 Selayar memimpin upacara bendera hari Senin dan peringatan hari besar nasional di lapangan upacara Bahari.',
+			'Regu Pasukan Pengibar Bendera (Paskibra) SMKN 1 Selayar memimpin upacara bendera hari Senin dan peringatan hari besar nasional di lapangan upacara Bahari.',
 		gambarUrl: '/uploads/gallery/upacara-bendera-paskibra.webp',
 		kategori: 'Kegiatan',
 		tanggalKegiatan: new Date('2025-10-28'),

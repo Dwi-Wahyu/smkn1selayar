@@ -54,7 +54,7 @@
 
 	$effect(() => {
 		if (p) {
-			namaSekolah = p.namaSekolah ?? 'SMK Negeri 5 Selayar';
+			namaSekolah = p.namaSekolah ?? 'SMK Negeri 1 Selayar';
 			npsn = p.npsn ?? '40314488';
 			statusSekolah = p.statusSekolah ?? 'Negeri';
 			akreditasi = p.akreditasi ?? '';
@@ -183,7 +183,7 @@
 						label="Nama Resmi Sekolah"
 						bind:value={namaSekolah}
 						error={errors.namaSekolah}
-						placeholder="SMK Negeri 5 Selayar"
+						placeholder="SMK Negeri 1 Selayar"
 						required
 					/>
 
@@ -244,7 +244,7 @@
 			<Card>
 				<CardHeader>
 					<CardTitle>Visi, Misi & Tujuan Pendidikan</CardTitle>
-					<CardDescription>Arah strategis dan filosofi pendidikan SMKN 5 Selayar.</CardDescription>
+					<CardDescription>Arah strategis dan filosofi pendidikan SMKN 1 Selayar.</CardDescription>
 				</CardHeader>
 				<CardContent class="space-y-6">
 					<Textarea
@@ -292,7 +292,7 @@
 			<Card>
 				<CardHeader>
 					<CardTitle>Sejarah & Perjalanan Sekolah</CardTitle>
-					<CardDescription>Dokumentasi narasi pembentukan dan transformasi SMKN 5 Selayar.</CardDescription>
+					<CardDescription>Dokumentasi narasi pembentukan dan transformasi SMKN 1 Selayar.</CardDescription>
 				</CardHeader>
 				<CardContent class="space-y-4">
 					{#if errors.sejarah}

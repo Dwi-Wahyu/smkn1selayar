@@ -122,7 +122,7 @@
 					<IconMapPin size={20} class="text-blue-600" />
 					<CardTitle>Alamat Fisik Sekolah</CardTitle>
 				</div>
-				<CardDescription>Lokasi domisili kampus SMK Negeri 5 Selayar.</CardDescription>
+				<CardDescription>Lokasi domisili kampus SMK Negeri 1 Selayar.</CardDescription>
 			</CardHeader>
 			<CardContent class="space-y-4">
 				<Textarea
@@ -204,7 +204,7 @@
 					label="Email Resmi Sekolah"
 					bind:value={email}
 					error={errors.email}
-					placeholder="info@smkn5selayar.sch.id"
+					placeholder="info@smkn1selayar.sch.id"
 					required
 				/>
 
@@ -275,7 +275,7 @@
 					<IconBrandFacebook size={20} class="text-blue-600" />
 					<CardTitle>Kanal Media Sosial Resmi</CardTitle>
 				</div>
-				<CardDescription>Tautan profil publikasi media sosial SMK Negeri 5 Selayar.</CardDescription>
+				<CardDescription>Tautan profil publikasi media sosial SMK Negeri 1 Selayar.</CardDescription>
 			</CardHeader>
 			<CardContent class="grid grid-cols-1 md:grid-cols-2 gap-4">
 				<Input

@@ -63,15 +63,15 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 				judul: 'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 Dibuka',
 				slug: 'penerimaan-peserta-didik-baru-ppdb-2026-2027',
 				ringkasan:
-					'SMK Negeri 5 Selayar secara resmi membuka pendaftaran calon taruna dan siswa baru untuk seluruh program keahlian unggulan kemaritiman dan teknologi.',
-				konten: `<p>SMK Negeri 5 Selayar mengumumkan pembukaan Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027. Sebagai sekolah rujukan kemaritiman di wilayah Kepulauan Selayar, kami membuka pendaftaran jalur afirmasi, prestasi, dan reguler.</p>
+					'SMK Negeri 1 Selayar secara resmi membuka pendaftaran calon taruna dan siswa baru untuk seluruh program keahlian unggulan kemaritiman dan teknologi.',
+				konten: `<p>SMK Negeri 1 Selayar mengumumkan pembukaan Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027. Sebagai sekolah rujukan kemaritiman di wilayah Kepulauan Selayar, kami membuka pendaftaran jalur afirmasi, prestasi, dan reguler.</p>
 <h3>Program Keahlian yang Tersedia:</h3>
 <ul>
 <li><strong>Nautika Kapal Penangkap Ikan (NKPI)</strong>: Pelatihan navigasi kapal niaga dan penangkap ikan berstandar BST/ANAPIN.</li>
 <li><strong>Agribisnis Perikanan Air Payau dan Laut (APAPL)</strong>: Budidaya modern udang vaname, kerapu, dan rumput laut.</li>
 <li><strong>Teknik Komputer dan Jaringan (TKJ)</strong>: Rekayasa infrastruktur jaringan fiber optik, server Linux, dan IoT maritim.</li>
 </ul>
-<p>Informasi pendaftaran dan verifikasi berkas dapat diakses langsung melalui loket panitia di kampus SMKN 5 Selayar.</p>`,
+<p>Informasi pendaftaran dan verifikasi berkas dapat diakses langsung melalui loket panitia di kampus SMKN 1 Selayar.</p>`,
 				thumbnail: '/uploads/news/ppdb_2026.webp',
 				categoryId: categoryMap.get('pengumuman-resmi') ?? null,
 				authorId: resolvedAuthorId || null,
@@ -81,11 +81,11 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 				publishedAt: new Date()
 			},
 			{
-				judul: 'Taruna SMKN 5 Selayar Raih Sertifikasi Keahlian Maritim Standar Internasional',
-				slug: 'taruna-smkn-5-selayar-raih-sertifikasi-keahlian-maritim',
+				judul: 'Taruna SMKN 1 Selayar Raih Sertifikasi Keahlian Maritim Standar Internasional',
+				slug: 'taruna-smkn-1-selayar-raih-sertifikasi-keahlian-maritim',
 				ringkasan:
 					'Sebanyak 35 taruna jurusan Nautika Kapal Penangkap Ikan dinyatakan kompeten dalam uji petik kelayakan sertifikasi Basic Safety Training (BST).',
-				konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik jurusan Nautika Kapal Penangkap Ikan (NKPI) SMK Negeri 5 Selayar. Dalam uji sertifikasi kepelautan yang diselenggarakan bekerja sama dengan Balai Pendidikan dan Pelatihan Ilmu Pelayaran (BP2IP), seluruh taruna tingkat akhir berhasil lulus dengan predikat memuaskan.</p>
+				konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik jurusan Nautika Kapal Penangkap Ikan (NKPI) SMK Negeri 1 Selayar. Dalam uji sertifikasi kepelautan yang diselenggarakan bekerja sama dengan Balai Pendidikan dan Pelatihan Ilmu Pelayaran (BP2IP), seluruh taruna tingkat akhir berhasil lulus dengan predikat memuaskan.</p>
 <p>Kepala Sekolah menyampaikan rasa bangga dan menegaskan bahwa sertifikat ini membuka peluang kerja langsung di kapal-kapal perikanan modern baik dalam maupun luar negeri.</p>`,
 				thumbnail: '/uploads/news/sertifikasi_maritim.webp',
 				categoryId: categoryMap.get('prestasi-siswa') ?? null,
@@ -101,7 +101,7 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 				ringkasan:
 					'Sebanyak 60 siswa dilepas secara resmi untuk menjalani magang industri selama 6 bulan di berbagai mitra DU/DI di Makassar, Surabaya, dan Benoa Bali.',
 				konten: `<p>Upacara pelepasan taruna Praktik Kerja Lapangan (PKL) dipimpin langsung oleh Kepala Sekolah bersama Komite Sekolah. Para siswa akan ditempatkan di kapal penangkap ikan modern, balai budidaya mutiara, serta instalasi telekomunikasi maritim.</p>
-<p>Program PKL ini adalah perwujudan nyata konsep Link and Match antara SMK Negeri 5 Selayar dengan Dunia Industri.</p>`,
+<p>Program PKL ini adalah perwujudan nyata konsep Link and Match antara SMK Negeri 1 Selayar dengan Dunia Industri.</p>`,
 				thumbnail: '/uploads/news/pelepasan_pkl.webp',
 				categoryId: categoryMap.get('kegiatan-sekolah') ?? null,
 				authorId: resolvedAuthorId || null,

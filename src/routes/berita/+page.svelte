@@ -95,7 +95,7 @@
 </script>
 
 <svelte:head>
-	<title>{m.news_archive_page_title()} - {data.profile?.namaSekolah || 'SMK Negeri 5 Selayar'}</title>
+	<title>{m.news_archive_page_title()} - {data.profile?.namaSekolah || 'SMK Negeri 1 Selayar'}</title>
 	<meta
 		name="description"
 		content={m.news_archive_page_desc()}

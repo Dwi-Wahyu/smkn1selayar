@@ -38,7 +38,7 @@
 				<IconSchool size={20} stroke={2} />
 			</div>
 			<div>
-				<h1 class="text-sm font-bold text-gray-900 dark:text-white leading-none">SMKN 5 SELAYAR</h1>
+				<h1 class="text-sm font-bold text-gray-900 dark:text-white leading-none">SMKN 1 SELAYAR</h1>
 				<span class="text-[10px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">admin panel</span>
 			</div>
 		</div>

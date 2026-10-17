@@ -230,7 +230,7 @@
 							target="_blank"
 							rel="noreferrer"
 							class="transition-colors {isPastHero ? 'text-slate-400 hover:text-white' : 'text-slate-300 hover:text-white'}"
-							aria-label="Facebook SMKN 5 Selayar"
+							aria-label="Facebook SMKN 1 Selayar"
 						>
 							<IconBrandFacebook size={16} />
 						</a>
@@ -241,7 +241,7 @@
 							target="_blank"
 							rel="noreferrer"
 							class="transition-colors {isPastHero ? 'text-slate-400 hover:text-pink-400' : 'text-slate-300 hover:text-pink-300'}"
-							aria-label="Instagram SMKN 5 Selayar"
+							aria-label="Instagram SMKN 1 Selayar"
 						>
 							<IconBrandInstagram size={16} />
 						</a>
@@ -252,7 +252,7 @@
 							target="_blank"
 							rel="noreferrer"
 							class="transition-colors {isPastHero ? 'text-slate-400 hover:text-red-400' : 'text-slate-300 hover:text-red-300'}"
-							aria-label="YouTube SMKN 5 Selayar"
+							aria-label="YouTube SMKN 1 Selayar"
 						>
 							<IconBrandYoutube size={16} />
 						</a>
@@ -263,7 +263,7 @@
 							target="_blank"
 							rel="noreferrer"
 							class="transition-colors {isPastHero ? 'text-slate-400 hover:text-cyan-400' : 'text-slate-300 hover:text-cyan-300'}"
-							aria-label="TikTok SMKN 5 Selayar"
+							aria-label="TikTok SMKN 1 Selayar"
 						>
 							<IconBrandTiktok size={16} />
 						</a>
@@ -303,7 +303,7 @@
 							width="48"
 							height="48"
 							decoding="async"
-							alt="Logo SMKN 5 Selayar"
+							alt="Logo SMKN 1 Selayar"
 							class="w-12 h-12 object-contain group-hover:scale-105 transition-transform"
 						/>
 					</div>
@@ -313,7 +313,7 @@
 								? 'text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400'
 								: 'text-white group-hover:text-blue-300 drop-shadow-sm'}"
 						>
-							SMK NEGERI 5 SELAYAR
+							SMK NEGERI 1 SELAYAR
 						</span>
 						<span
 							class="text-xs font-semibold tracking-normal flex items-center gap-1.5 transition-colors {isPastHero
