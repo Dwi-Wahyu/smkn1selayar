@@ -60,6 +60,29 @@
 	const lokasi = $derived(
 		`${contacts?.kecamatan || 'Bontomanai'}, ${contacts?.kabupatenKota || 'Kabupaten Kepulauan Selayar'}, ${contacts?.provinsi || 'Sulawesi Selatan'}`
 	);
+
+	const defaultMapEmbedUrl =
+		'https://maps.google.com/maps?q=-8.652263,116.518636&hl=id&z=16&output=embed';
+	const defaultGoogleMapsUrl =
+		'https://www.google.com/maps?q=-8.652263,116.518636';
+
+	const mapEmbedUrl = $derived.by(() => {
+		if (
+			!contacts?.mapsEmbedUrl ||
+			contacts.mapsEmbedUrl.includes('selayar') ||
+			contacts.mapsEmbedUrl.includes('-6.1235')
+		) {
+			return defaultMapEmbedUrl;
+		}
+		return contacts.mapsEmbedUrl;
+	});
+
+	const googleMapsUrl = $derived.by(() => {
+		if (!contacts?.googleMapsUrl || contacts.googleMapsUrl.includes('selayar5')) {
+			return defaultGoogleMapsUrl;
+		}
+		return contacts.googleMapsUrl;
+	});
 </script>
 
 <footer id="kontak" class="bg-slate-950 text-slate-300 border-t border-slate-800">
@@ -332,10 +355,10 @@
 						</div>
 					{/if}
 
-					{#if contacts?.googleMapsUrl}
+					{#if googleMapsUrl}
 						<div class="pt-2">
 							<a
-								href={contacts.googleMapsUrl}
+								href={googleMapsUrl}
 								target="_blank"
 								rel="noreferrer"
 								class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 underline"
@@ -349,12 +372,12 @@
 			</div>
 		</Reveal>
 
-		<!-- Embedded Map Google Maps (Jika ada) -->
-		{#if contacts?.mapsEmbedUrl}
+		<!-- Embedded Map Google Maps -->
+		{#if mapEmbedUrl}
 			<Reveal preset="fade" delay={100} duration={600} class="mt-12">
 				<div class="rounded-2xl overflow-hidden border border-slate-800 h-60 w-full bg-slate-900">
 					<iframe
-						src={contacts.mapsEmbedUrl}
+						src={mapEmbedUrl}
 						title="Peta Lokasi SMKN 1 Selayar"
 						class="w-full h-full border-0 filter grayscale invert contrast-75 opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
 						loading="lazy"

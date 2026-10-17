@@ -253,8 +253,8 @@
 					label="URL Embed Google Maps (iframe src)"
 					bind:value={mapsEmbedUrl}
 					error={errors.mapsEmbedUrl}
-					placeholder="https://www.google.com/maps/embed?pb=..."
-					helperText="Salin tautan dari fitur 'Sematkan Peta' di Google Maps."
+					placeholder="https://maps.google.com/maps?q=-8.652263,116.518636&hl=id&z=16&output=embed"
+					helperText="Salin tautan dari fitur 'Sematkan Peta' di Google Maps atau gunakan URL koordinat."
 				/>
 
 				<Input
@@ -263,7 +263,7 @@
 					label="Link Langsung Google Maps"
 					bind:value={googleMapsUrl}
 					error={errors.googleMapsUrl}
-					placeholder="https://maps.app.goo.gl/..."
+					placeholder="https://www.google.com/maps?q=-8.652263,116.518636"
 				/>
 			</CardContent>
 		</Card>

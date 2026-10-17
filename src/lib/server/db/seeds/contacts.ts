@@ -14,8 +14,8 @@ export const schoolContactsData = {
 	email: 'info@smkn1selayar.sch.id',
 	jamOperasional: 'Senin - Jumat: 07.30 - 16.00 WITA',
 	mapsEmbedUrl:
-		'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126938.80218764023!2d120.4485!3d-6.1235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbbe68f447cf087%3A0x6b4ef88e5d0b980a!2sKepulauan%20Selayar!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid',
-	googleMapsUrl: 'https://maps.app.goo.gl/selayar5',
+		'https://maps.google.com/maps?q=-8.652263,116.518636&hl=id&z=16&output=embed',
+	googleMapsUrl: 'https://www.google.com/maps?q=-8.652263,116.518636',
 	facebookUrl: 'https://facebook.com/smkn1selayar.official',
 	instagramUrl: 'https://instagram.com/smkn1selayar',
 	youtubeUrl: 'https://youtube.com/@smkn1selayarofficial',
