@@ -171,6 +171,7 @@
 							</button>
 						</div>
 					</div>
+				{/each}
 			</Reveal>
 
 			<div class="mt-12 text-center">

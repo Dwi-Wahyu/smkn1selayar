@@ -23,11 +23,11 @@
 	let isCopied = $state(false);
 
 	const pageTitle = $derived(
-		`${data.article.judul} - ${data.profile?.namaSekolah || 'SMK Negeri 1 Selayar'}`
+		`${data.article.judul} - ${data.profile?.namaSekolah || 'SMKN 1 Selayar'}`
 	);
 	const pageDesc = $derived(
 		data.article.ringkasan ||
-			'Berita dan publikasi resmi dari SMK Negeri 1 Selayar, Kepulauan Selayar.'
+			'Berita dan publikasi resmi dari SMKN 1 Selayar, Kepulauan Selayar.'
 	);
 
 	function formatDate(val: string | Date | null | undefined): string {
@@ -45,7 +45,7 @@
 	function shareToWhatsApp() {
 		if (typeof window === 'undefined') return;
 		const url = window.location.href;
-		const text = `Baca: "${data.article.judul}" di Website Resmi SMK Negeri 1 Selayar:\n${url}`;
+		const text = `Baca: "${data.article.judul}" di Website Resmi SMKN 1 Selayar:\n${url}`;
 		window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
 	}
 

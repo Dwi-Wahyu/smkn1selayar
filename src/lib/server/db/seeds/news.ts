@@ -62,8 +62,8 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 			slug: 'penerimaan-peserta-didik-baru-ppdb-2026-2027',
 			legacySlug: null,
 			ringkasan:
-				'SMK Negeri 1 Selayar secara resmi membuka pendaftaran calon siswa baru untuk seluruh program keahlian kejuruan.',
-			konten: `<p>SMK Negeri 1 Selayar mengumumkan pembukaan Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027. Sebagai sekolah kejuruan di wilayah Kepulauan Selayar, kami membuka pendaftaran jalur afirmasi, prestasi, dan reguler.</p>
+				'SMKN 1 Selayar secara resmi membuka pendaftaran calon siswa baru untuk seluruh program keahlian kejuruan.',
+			konten: `<p>SMKN 1 Selayar mengumumkan pembukaan Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027. Sebagai sekolah kejuruan di wilayah Kepulauan Selayar, kami membuka pendaftaran jalur afirmasi, prestasi, dan reguler.</p>
 <h3>Program Keahlian yang Tersedia:</h3>
 <ul>
 <li><strong>Nautika Kapal Penangkap Ikan (NKPI)</strong>: Pelatihan navigasi kapal niaga dan penangkap ikan berstandar BST/ANAPIN.</li>
@@ -85,7 +85,7 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 			legacySlug: 'taruna-smkn-5-selayar-raih-sertifikasi-keahlian-maritim',
 			ringkasan:
 				'Sebanyak 35 peserta didik jurusan Nautika Kapal Penangkap Ikan dinyatakan kompeten dalam uji sertifikasi keahlian kejuruan.',
-			konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik jurusan Nautika Kapal Penangkap Ikan (NKPI) SMK Negeri 1 Selayar. Seluruh peserta didik tingkat akhir berhasil lulus uji kompetensi dengan predikat memuaskan.</p>
+			konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik jurusan Nautika Kapal Penangkap Ikan (NKPI) SMKN 1 Selayar. Seluruh peserta didik tingkat akhir berhasil lulus uji kompetensi dengan predikat memuaskan.</p>
 <p>Kepala Sekolah menyampaikan rasa bangga dan menegaskan bahwa sertifikat ini membuka peluang kerja langsung di dunia usaha dan dunia industri baik dalam maupun luar negeri.</p>`,
 			thumbnail: '/uploads/news/sertifikasi_maritim.webp',
 			categoryId: categoryMap.get('prestasi-siswa') ?? null,
@@ -102,7 +102,7 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 			ringkasan:
 				'Sebanyak 60 siswa dilepas secara resmi untuk menjalani magang industri selama 6 bulan di berbagai mitra DU/DI di Makassar, Surabaya, dan Benoa Bali.',
 			konten: `<p>Upacara pelepasan siswa Praktik Kerja Lapangan (PKL) dipimpin langsung oleh Kepala Sekolah bersama Komite Sekolah. Para siswa akan ditempatkan di berbagai unit usaha dan instansi industri mitra.</p>
-<p>Program PKL ini adalah perwujudan nyata konsep Link and Match antara SMK Negeri 1 Selayar dengan Dunia Industri.</p>`,
+<p>Program PKL ini adalah perwujudan nyata konsep Link and Match antara SMKN 1 Selayar dengan Dunia Industri.</p>`,
 			thumbnail: '/uploads/news/pelepasan_pkl.webp',
 			categoryId: categoryMap.get('kegiatan-sekolah') ?? null,
 			authorId: resolvedAuthorId || null,

@@ -36,13 +36,19 @@
 	let { data }: PageProps = $props();
 
 	let searchQuery = $state('');
+	let debouncedQuery = $state('');
 	let searchTimeout: ReturnType<typeof setTimeout> | null = null;
-	let currentPromise = $state<Promise<StudyProgram[]>>(data.programsPromise);
+	let reloadTrigger = $state(0);
 	let selectedProgram = $state<StudyProgram | null>(null);
 
-	// Update currentPromise jika data dari page.ts berganti (misal navigasi ulang)
-	$effect(() => {
-		currentPromise = data.programsPromise;
+	let currentPromise = $derived.by<Promise<StudyProgram[]>>(() => {
+		if (reloadTrigger > 0 && !debouncedQuery) {
+			return fetchPrograms('');
+		}
+		if (debouncedQuery) {
+			return fetchPrograms(debouncedQuery);
+		}
+		return data.programsPromise;
 	});
 
 	async function fetchPrograms(q: string): Promise<StudyProgram[]> {
@@ -61,13 +67,14 @@
 		searchQuery = val;
 		if (searchTimeout) clearTimeout(searchTimeout);
 		searchTimeout = setTimeout(() => {
-			currentPromise = fetchPrograms(val);
+			debouncedQuery = val.trim();
 		}, 300);
 	}
 
 	function resetFilter() {
 		searchQuery = '';
-		currentPromise = fetchPrograms('');
+		debouncedQuery = '';
+		reloadTrigger++;
 	}
 
 	function getProgramIcon(kode: string) {
@@ -122,7 +129,7 @@
 </script>
 
 <svelte:head>
-	<title>{m.programs_archive_page_title()} - {data.profile?.namaSekolah || 'SMK Negeri 1 Selayar'}</title>
+	<title>{m.programs_archive_page_title()} - {data.profile?.namaSekolah || 'SMKN 1 Selayar'}</title>
 	<meta
 		name="description"
 		content={m.programs_archive_page_desc()}

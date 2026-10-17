@@ -64,10 +64,10 @@
 </script>
 
 <svelte:head>
-	<title>{data.program.nama} - {data.profile?.namaSekolah || 'SMK Negeri 1 Selayar'}</title>
+	<title>{data.program.nama} - {data.profile?.namaSekolah || 'SMKN 1 Selayar'}</title>
 	<meta
 		name="description"
-		content={data.program.deskripsiSingkat || `Program Keahlian ${data.program.nama} di SMK Negeri 1 Selayar.`}
+		content={data.program.deskripsiSingkat || `Program Keahlian ${data.program.nama} di SMKN 1 Selayar.`}
 	/>
 </svelte:head>
 

@@ -24,17 +24,17 @@
 
 	let a = $derived(data.article);
 
-	let judul = $state(data.article?.judul ?? '');
-	let slug = $state(data.article?.slug ?? '');
-	let ringkasan = $state(data.article?.ringkasan ?? '');
-	let konten = $state(data.article?.konten ?? '');
-	let thumbnail = $state(data.article?.thumbnail ?? '');
-	let categoryId = $state<string>(data.article?.categoryId ? String(data.article.categoryId) : '');
-	let status = $state(data.article?.status ?? 'draft');
-	let isFeatured = $state(Boolean(data.article?.isFeatured));
+	let judul = $state('');
+	let slug = $state('');
+	let ringkasan = $state('');
+	let konten = $state('');
+	let thumbnail = $state('');
+	let categoryId = $state<string>('');
+	let status = $state('draft');
+	let isFeatured = $state(false);
 
 	let isSubmitting = $state(false);
-	let currentArticleId = $state(data.article?.id);
+	let currentArticleId = $state<number | undefined>(undefined);
 
 	$effect(() => {
 		if (a && a.id !== currentArticleId) {

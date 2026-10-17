@@ -4,29 +4,29 @@ import * as schema from '../schema.js';
 import { createSeedClient, type SeedDb } from './client.js';
 
 export const schoolProfileData = {
-	namaSekolah: 'SMK Negeri 1 Selayar',
+	namaSekolah: 'SMKN 1 Selayar',
 	npsn: '40314488',
 	statusSekolah: 'Negeri',
 	akreditasi: 'B',
 	nomorSkAkreditasi: '1347/BAN-SM/SK/2021',
 	tahunBerdiri: '2012',
-	sejarah: `<h3>Sejarah Pendirian SMK Negeri 1 Selayar</h3>
-<p>SMK Negeri 1 Selayar didirikan pada tahun 2012 sebagai wujud komitmen Pemerintah Daerah Kabupaten Kepulauan Selayar dan Pemerintah Provinsi Sulawesi Selatan dalam memperluas akses pendidikan kejuruan berbasis potensi kemaritiman dan kepulauan.</p>
-<p>Terletak strategis di gugusan Kepulauan Selayar yang kaya akan sumber daya kelautan dan perikanan, SMK Negeri 1 Selayar berfokus mencetak tenaga ahli muda yang terampil, tangguh, dan berdaya saing internasional di bidang Nautika Kapal Penangkap Ikan, Agribisnis Perikanan, serta Teknologi Informasi dan Komunikasi.</p>`,
-	visi: 'Menjadi Sekolah Menengah Kejuruan yang unggul, berkarakter, berdaya saing global, dan berakar kuat pada potensi kemaritiman kepulauan lokal.',
+	sejarah: `<h3>Sejarah Pendirian SMKN 1 Selayar</h3>
+<p>SMKN 1 Selayar didirikan pada tahun 2012 sebagai wujud komitmen Pemerintah Daerah Kabupaten Kepulauan Selayar dan Pemerintah Provinsi Sulawesi Selatan dalam memperluas akses pendidikan kejuruan berkualitas.</p>
+<p>SMKN 1 Selayar berfokus mencetak tenaga ahli muda yang terampil, berkarakter, dan berdaya saing di bidang kejuruan yang relevan dengan kebutuhan dunia usaha dan dunia industri.</p>`,
+	visi: 'Menjadi Sekolah Menengah Kejuruan yang unggul, berkarakter, berdaya saing global, dan berakhlak mulia.',
 	misi: `<ol>
-<li>Menyelenggarakan proses pembelajaran kejuruan berbasis kompetensi industri dan standar maritim nasional/internasional.</li>
-<li>Membentuk karakter peserta didik yang bertakwa, berintegritas, disiplin, berjiwa wirausaha, dan berwawasan lingkungan bahari.</li>
-<li>Mengembangkan sarana dan prasarana laboratorium kelautan, simulator navigasi kapal, dan infrastruktur TIK terkini.</li>
-<li>Memperkuat kemitraan strategis dengan Dunia Usaha, Dunia Industri, serta instansi maritim dan kelautan.</li>
+<li>Menyelenggarakan proses pembelajaran kejuruan berbasis kompetensi industri terstandar nasional.</li>
+<li>Membentuk karakter peserta didik yang bertakwa, berintegritas, disiplin, dan berjiwa wirausaha.</li>
+<li>Mengembangkan sarana dan prasarana praktik kejuruan serta infrastruktur teknologi informasi terkini.</li>
+<li>Memperkuat kemitraan strategis dengan Dunia Usaha dan Dunia Industri (DUDI).</li>
 </ol>`,
-	tujuan: `<p>Mencetak lulusan siap kerja, berstandar sertifikasi kompetensi industri (ANAPIN/BST), mampu berwirausaha mandiri di sektor perikanan kelautan, serta memiliki peluang studi lanjut yang luas.</p>`,
+	tujuan: `<p>Mencetak lulusan siap kerja, tersertifikasi kompetensi industri, mampu berwirausaha mandiri, serta memiliki peluang melanjutkan pendidikan ke jenjang yang lebih tinggi.</p>`,
 	namaKepalaSekolah: 'Drs. H. Ahmad Marzuki, M.Pd.',
 	nipKepalaSekolah: '197105121998021004',
 	fotoKepalaSekolah: '/uploads/profiles/kepsek_default.webp',
 	sambutanKepalaSekolah: `<h3>Assalamu’alaikum Warahmatullahi Wabarakatuh</h3>
-<p>Puji syukur kita panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya, Sistem Informasi Resmi SMK Negeri 1 Selayar hadir sebagai jembatan komunikasi digital antara sekolah dengan masyarakat, orang tua, peserta didik, dan mitra industri.</p>
-<p>Sebagai sekolah kejuruan di garda depan Kepulauan Selayar, kami terus berinovasi mengintegrasikan teknologi modern dengan kearifan maritim bahari. Kami mengajak seluruh elemen bangsa untuk bersama-sama mendukung generasi muda Indonesia menuju masa depan yang gemilang.</p>
+<p>Puji syukur kita panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya, Sistem Informasi Resmi SMKN 1 Selayar hadir sebagai jembatan komunikasi digital antara sekolah dengan masyarakat, orang tua, peserta didik, dan mitra industri.</p>
+<p>Sebagai institusi pendidikan vokasi terpercaya di Kepulauan Selayar, kami terus berinovasi mengintegrasikan kurikulum industri dengan pembelajaran berbasis praktik nyata. Kami mengajak seluruh elemen masyarakat untuk bersama-sama mendukung generasi muda Indonesia menuju masa depan yang gemilang.</p>
 <p><strong>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</strong></p>`
 };
 

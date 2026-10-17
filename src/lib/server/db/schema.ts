@@ -23,7 +23,7 @@ export const task = mysqlTable('task', {
 // ==========================================
 export const schoolProfile = mysqlTable('school_profile', {
 	id: int('id').autoincrement().primaryKey(),
-	namaSekolah: varchar('nama_sekolah', { length: 255 }).notNull().default('SMK Negeri 1 Selayar'),
+	namaSekolah: varchar('nama_sekolah', { length: 255 }).notNull().default('SMKN 1 Selayar'),
 	npsn: varchar('npsn', { length: 50 }).notNull().default('40314488'),
 	statusSekolah: varchar('status_sekolah', { length: 50 }).notNull().default('Negeri'),
 	akreditasi: varchar('akreditasi', { length: 500 }),
