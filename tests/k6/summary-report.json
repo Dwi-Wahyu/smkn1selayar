@@ -1,0 +1,442 @@
+{
+  "state": {
+    "isStdOutTTY": true,
+    "isStdErrTTY": true,
+    "testRunDurationMs": 17277.967706
+  },
+  "metrics": {
+    "response_time_berita_api": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 66.2251747,
+        "avg": 63.647437,
+        "min": 60.783284,
+        "med": 63.647437,
+        "max": 66.51159,
+        "p(90)": 65.9387594
+      },
+      "thresholds": {
+        "p(95)<400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_connecting": {
+      "contains": "time",
+      "values": {
+        "avg": 5.835377625,
+        "min": 0,
+        "med": 0,
+        "max": 46.683021,
+        "p(90)": 14.004906299999991,
+        "p(95)": 30.343963649999974
+      },
+      "type": "trend"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "rate": 244.8204599046147,
+        "count": 4230
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 423115,
+        "rate": 24488.701865848947
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 8638.826323000001,
+        "min": 7842.555236,
+        "med": 8638.826323000001,
+        "max": 9435.09741,
+        "p(90)": 9275.843192600001,
+        "p(95)": 9355.4703013
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 160.822713625,
+        "min": 60.783284,
+        "med": 167.53920599999998,
+        "max": 249.8605,
+        "p(90)": 242.2815223,
+        "p(95)": 246.07101115
+      }
+    },
+    "http_req_duration": {
+      "thresholds": {
+        "avg<400": {
+          "ok": true
+        },
+        "p(95)<800": {
+          "ok": true
+        },
+        "p(90)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 249.8605,
+        "p(90)": 242.2815223,
+        "p(95)": 246.07101115,
+        "avg": 160.822713625,
+        "min": 60.783284,
+        "med": 167.53920599999998
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 52.580816,
+        "p(90)": 15.774244799999991,
+        "p(95)": 34.177530399999974,
+        "avg": 6.572602,
+        "min": 0
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 111.80975964999999,
+        "avg": 44.626231874999995,
+        "min": 0.115707,
+        "med": 45.58324,
+        "max": 119.809864,
+        "p(90)": 103.80965529999999
+      }
+    },
+    "total_page_views": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 6,
+        "rate": 0.3472630636944889
+      }
+    },
+    "group_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 310.88505459999993,
+        "avg": 174.29727450000001,
+        "min": 61.151414,
+        "med": 167.8262795,
+        "max": 343.017114,
+        "p(90)": 278.7529952
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.008567,
+        "med": 0.0120725,
+        "max": 102.925864,
+        "p(90)": 30.88894519999998,
+        "p(95)": 66.90740459999995,
+        "avg": 12.875733125000002
+      }
+    },
+    "response_time_berita_list": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 120.484551,
+        "med": 136.3244435,
+        "max": 152.164336,
+        "p(90)": 148.9963575,
+        "p(95)": 150.58034675,
+        "avg": 136.3244435
+      },
+      "thresholds": {
+        "p(95)<800": {
+          "ok": true
+        }
+      }
+    },
+    "response_time_berita_detail": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 198.8720295,
+        "max": 214.829983,
+        "p(90)": 211.6383923,
+        "p(95)": 213.23418765,
+        "avg": 198.8720295,
+        "min": 182.914076
+      },
+      "thresholds": {
+        "p(95)<800": {
+          "ok": true
+        }
+      }
+    },
+    "response_time_login_page": {
+      "values": {
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 8,
+        "rate": 0.4630174182593186
+      }
+    },
+    "success_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 8,
+        "fails": 0
+      }
+    },
+    "response_time_homepage": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 244.4469445,
+        "min": 239.033389,
+        "med": 244.4469445,
+        "max": 249.8605,
+        "p(90)": 248.7777889,
+        "p(95)": 249.31914445
+      },
+      "thresholds": {
+        "p(95)<800": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 116.14709437499998,
+        "min": 60.628443,
+        "med": 124.2505135,
+        "max": 169.085018,
+        "p(90)": 150.1314981,
+        "p(95)": 159.60825804999996
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "vus_max": {
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      },
+      "type": "gauge"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0.0433065,
+        "max": 0.072405,
+        "p(90)": 0.0711009,
+        "p(95)": 0.07175295,
+        "avg": 0.049387375,
+        "min": 0.030467
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 2,
+        "rate": 0.11575435456482965
+      }
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 8
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 0,
+        "rate": 1,
+        "passes": 20
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    }
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "01. Beranda (Homepage)",
+        "path": "::01. Beranda (Homepage)",
+        "id": "fdd9ddbd6b6125c7de15acbf2233bf3a",
+        "groups": [],
+        "checks": [
+            {
+              "name": "Beranda: status 200",
+              "path": "::01. Beranda (Homepage)::Beranda: status 200",
+              "id": "dfe57ba605404f5729eda838d0e0bb36",
+              "passes": 2,
+              "fails": 0
+            },
+            {
+              "fails": 0,
+              "name": "Beranda: response time < 800ms",
+              "path": "::01. Beranda (Homepage)::Beranda: response time < 800ms",
+              "id": "c44052b0fdb50ed35361e12909350097",
+              "passes": 2
+            },
+            {
+              "name": "Beranda: memuat konten sekolah",
+              "path": "::01. Beranda (Homepage)::Beranda: memuat konten sekolah",
+              "id": "51ff397b5858587ec6bf7ffe33de4423",
+              "passes": 2,
+              "fails": 0
+            }
+          ]
+      },
+      {
+        "id": "d605c195e67743b5d2629fae44edc0bf",
+        "groups": [],
+        "checks": [
+            {
+              "passes": 2,
+              "fails": 0,
+              "name": "Daftar Berita: status 200",
+              "path": "::02. Daftar Berita (/berita)::Daftar Berita: status 200",
+              "id": "035a0d3406f82088cad38b5e978c4546"
+            },
+            {
+              "path": "::02. Daftar Berita (/berita)::Daftar Berita: response time < 800ms",
+              "id": "9f1bc4a63f09a6bb641491684b12b3a8",
+              "passes": 2,
+              "fails": 0,
+              "name": "Daftar Berita: response time < 800ms"
+            }
+          ],
+        "name": "02. Daftar Berita (/berita)",
+        "path": "::02. Daftar Berita (/berita)"
+      },
+      {
+        "name": "03. API Pencarian Berita (/api/berita)",
+        "path": "::03. API Pencarian Berita (/api/berita)",
+        "id": "344982ef44da3551310615fa75715f64",
+        "groups": [],
+        "checks": [
+            {
+              "name": "API Berita: status 200",
+              "path": "::03. API Pencarian Berita (/api/berita)::API Berita: status 200",
+              "id": "15cc41c6f9461cd0a4207e0ba1d8e8dd",
+              "passes": 2,
+              "fails": 0
+            },
+            {
+              "passes": 2,
+              "fails": 0,
+              "name": "API Berita: response time < 400ms",
+              "path": "::03. API Pencarian Berita (/api/berita)::API Berita: response time < 400ms",
+              "id": "03ce8d97fc4bb3dca7c8bf999fe6bab0"
+            },
+            {
+              "name": "API Berita: JSON valid",
+              "path": "::03. API Pencarian Berita (/api/berita)::API Berita: JSON valid",
+              "id": "8d5662cf4415dc959cbf6e79e3636d53",
+              "passes": 2,
+              "fails": 0
+            }
+          ]
+      },
+      {
+        "name": "04. Detail Artikel Berita (/berita/:slug)",
+        "path": "::04. Detail Artikel Berita (/berita/:slug)",
+        "id": "76852ebb3aa2a21169b76292e81925d7",
+        "groups": [],
+        "checks": [
+            {
+              "name": "Detail Berita: status 200 atau 404 terkelola",
+              "path": "::04. Detail Artikel Berita (/berita/:slug)::Detail Berita: status 200 atau 404 terkelola",
+              "id": "debe8977d9bb10d83a4274c07194b3aa",
+              "passes": 2,
+              "fails": 0
+            },
+            {
+              "fails": 0,
+              "name": "Detail Berita: response time < 800ms",
+              "path": "::04. Detail Artikel Berita (/berita/:slug)::Detail Berita: response time < 800ms",
+              "id": "b8a9662dbb6627a84b7d14f9f01215b2",
+              "passes": 2
+            }
+          ]
+      }
+    ],
+    "checks": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  }
+}
