@@ -44,7 +44,7 @@
 
 <section
 	id="beranda"
-	class="relative bg-slate-950 text-white min-h-[100vh] min-h-[100dvh] flex flex-col justify-between mb-16 sm:mb-20 lg:mb-24"
+	class="relative bg-slate-950 text-white min-h-[100vh] flex flex-col justify-between mb-16 sm:mb-20 lg:mb-24"
 >
 	<!-- Background Image dengan Foto Gedung / Lingkungan Kampus & Parallax Effect -->
 	<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
