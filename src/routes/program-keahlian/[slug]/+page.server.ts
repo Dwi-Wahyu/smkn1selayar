@@ -18,7 +18,6 @@ export const load: PageServerLoad = async ({ params }) => {
 			deskripsiLengkap: studyPrograms.deskripsiLengkap,
 			prospekKarir: studyPrograms.prospekKarir,
 			gambarSampul: studyPrograms.gambarSampul,
-			icon: studyPrograms.icon,
 			urutan: studyPrograms.urutan
 		})
 		.from(studyPrograms)

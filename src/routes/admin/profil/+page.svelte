@@ -96,7 +96,7 @@
 			<div>
 				<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Kelola Profil Sekolah</h1>
 				<p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Identitas resmi institusi, visi-misi, sejarah bahari, dan profil pimpinan
+					Identitas resmi institusi, visi-misi, sejarah sekolah, dan profil pimpinan
 				</p>
 			</div>
 		</div>

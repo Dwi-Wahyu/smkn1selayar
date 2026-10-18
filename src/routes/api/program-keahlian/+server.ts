@@ -30,7 +30,6 @@ export const GET: RequestHandler = async ({ url }) => {
 				deskripsiLengkap: studyPrograms.deskripsiLengkap,
 				prospekKarir: studyPrograms.prospekKarir,
 				gambarSampul: studyPrograms.gambarSampul,
-				icon: studyPrograms.icon,
 				urutan: studyPrograms.urutan,
 				statusAktif: studyPrograms.statusAktif
 			})

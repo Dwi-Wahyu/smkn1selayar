@@ -7,9 +7,6 @@
 	import {
 		IconChevronRight,
 		IconArrowLeft,
-		IconShip,
-		IconFish,
-		IconDeviceLaptop,
 		IconCertificate,
 		IconCircleCheck,
 		IconBriefcase,
@@ -20,19 +17,6 @@
 	} from '@tabler/icons-svelte';
 
 	let { data }: PageProps = $props();
-
-	function getProgramIcon(kode: string) {
-		switch (kode?.toUpperCase()) {
-			case 'NKPI':
-				return IconShip;
-			case 'APAPL':
-				return IconFish;
-			case 'TKJ':
-				return IconDeviceLaptop;
-			default:
-				return IconCertificate;
-		}
-	}
 
 	function getProgramColor(kode: string) {
 		switch (kode?.toUpperCase()) {
@@ -60,7 +44,6 @@
 	}
 
 	const colors = $derived(getProgramColor(data.program.kode));
-	const IconComp = $derived(getProgramIcon(data.program.kode));
 </script>
 
 <svelte:head>
@@ -208,15 +191,7 @@
 							</div>
 						</div>
 
-						<div class="pt-2">
-							<a
-								href="/#kontak"
-								class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white transition-colors shadow-md"
-							>
-								<span>Konsultasi Pendaftaran PPDB</span>
-								<IconArrowRight size={16} />
-							</a>
-						</div>
+
 					</div>
 
 					<!-- Other Programs Card -->

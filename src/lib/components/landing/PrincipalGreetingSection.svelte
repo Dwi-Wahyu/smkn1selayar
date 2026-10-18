@@ -39,7 +39,7 @@
 		profile?.sambutanKepalaSekolah ||
 			`<h3>Assalamu’alaikum Warahmatullahi Wabarakatuh</h3>
 <p>Puji syukur kita panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya, Sistem Informasi Resmi SMK Negeri 1 Selayar hadir sebagai jembatan komunikasi digital antara sekolah dengan masyarakat, orang tua, peserta didik, dan mitra industri.</p>
-<p>Sebagai sekolah kejuruan di garda depan Kepulauan Selayar, kami terus berinovasi mengintegrasikan teknologi modern dengan kearifan maritim bahari. Kami mengajak seluruh elemen bangsa untuk bersama-sama mendukung generasi muda Indonesia menuju masa depan yang gemilang.</p>
+<p>Sebagai institusi pendidikan vokasi terpercaya di Kepulauan Selayar, kami terus berinovasi mengintegrasikan kurikulum industri dengan pembelajaran berbasis praktik nyata. Kami mengajak seluruh elemen masyarakat untuk bersama-sama mendukung generasi muda Indonesia menuju masa depan yang gemilang.</p>
 <p><strong>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</strong></p>`
 	);
 

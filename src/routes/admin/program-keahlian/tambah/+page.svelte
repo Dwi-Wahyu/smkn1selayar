@@ -5,7 +5,6 @@
 		Button,
 		Input,
 		Textarea,
-		Select,
 		Card,
 		CardHeader,
 		CardTitle,
@@ -31,7 +30,6 @@
 	let deskripsiLengkap = $state('<p>Rincian kurikulum, kompetensi keahlian, dan sarana bengkel praktik...</p>');
 	let prospekKarir = $state('<p>Peluang kerja dan jalur karir bagi lulusan...</p>');
 	let gambarSampul = $state('');
-	let icon = $state('IconCertificate');
 	let urutan = $state(1);
 	let statusAktif = $state(true);
 
@@ -151,7 +149,7 @@
 
 						<div>
 							<label for="editor-kompetensi" class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-200">
-								Deskripsi Lengkap & Standar Kompetensi (Tiptap)
+								Deskripsi Lengkap & Standar Kompetensi
 							</label>
 							{#if errors.deskripsiLengkap}
 								<p class="text-xs text-red-600 dark:text-red-400 mb-1 flex items-center gap-1">
@@ -167,7 +165,7 @@
 
 						<div>
 							<label for="editor-karir" class="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-200">
-								Prospek Karir & Peluang Lapangan Kerja (Tiptap)
+								Prospek Karir & Peluang Lapangan Kerja
 							</label>
 							<Tiptap
 								content={prospekKarir}
@@ -182,22 +180,10 @@
 			<div class="space-y-6">
 				<Card>
 					<CardHeader>
-						<CardTitle>Pengaturan Tampilan</CardTitle>
-						<CardDescription>Urutan dan visibilitas di website.</CardDescription>
+						<CardTitle>Status & Urutan</CardTitle>
+						<CardDescription>Urutan tampil dan status keaktifan di website.</CardDescription>
 					</CardHeader>
 					<CardContent class="space-y-4">
-						<Select
-							id="icon"
-							name="icon"
-							label="Ikon Jurusan"
-							bind:value={icon}
-						>
-							<option value="IconShip">Icon Kapal / Maritim (IconShip)</option>
-							<option value="IconFish">Icon Ikan / Akuakultur (IconFish)</option>
-							<option value="IconDeviceLaptop">Icon Komputer / TIK (IconDeviceLaptop)</option>
-							<option value="IconCertificate">Icon Kejuruan Umum (IconCertificate)</option>
-						</Select>
-
 						<Input
 							id="urutan"
 							name="urutan"

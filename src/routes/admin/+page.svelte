@@ -37,7 +37,7 @@
 				Selamat Datang, {data.user.name}!
 			</h1>
 			<p class="text-blue-100 text-sm mt-1 max-w-xl">
-				Kelola profil resmi sekolah, warta kegiatan taruna, program keahlian kejuruan, dan kemitraan industri dari satu pusat kendali.
+				Kelola profil resmi sekolah, warta kegiatan siswa, program keahlian kejuruan, dan kemitraan industri dari satu pusat kendali.
 			</p>
 		</div>
 
@@ -98,9 +98,6 @@
 				<div class="text-3xl font-extrabold text-gray-900 dark:text-white">
 					{data.metrics.totalPrograms}
 				</div>
-				<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
-					Kompetensi Kemaritiman & TIK
-				</p>
 			</CardContent>
 		</Card>
 
@@ -156,11 +153,11 @@
 				<div>
 					<h3 class="font-bold text-sm text-gray-900 dark:text-white">Profil & Identitas Sekolah</h3>
 					<div class="flex items-center gap-2 mt-0.5">
-						{#if data.metrics.hasProfile}
+						<!-- {#if data.metrics.hasProfile}
 							<Badge variant="success">Terkonfigurasi</Badge>
 						{:else}
 							<Badge variant="warning">Belum Diisi</Badge>
-						{/if}
+						{/if} -->
 						<span class="text-xs text-gray-400">Visi, Misi, Sejarah, Sambutan Kepsek</span>
 					</div>
 				</div>

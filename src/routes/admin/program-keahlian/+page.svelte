@@ -17,9 +17,6 @@
 		IconPlus,
 		IconEdit,
 		IconTrash,
-		IconShip,
-		IconFish,
-		IconDeviceLaptop,
 		IconCheck,
 		IconX
 	} from '@tabler/icons-svelte';
@@ -59,7 +56,7 @@
 			<div>
 				<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Kelola Program Keahlian</h1>
 				<p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Kompetensi kejuruan SMK Negeri 1 Selayar (Kemaritiman, Perikanan, dan TIK)
+					Kompetensi kejuruan SMK Negeri 1 Selayar
 				</p>
 			</div>
 		</div>
@@ -121,14 +118,8 @@
 															target.style.display = 'none';
 														}}
 													/>
-												{:else if prog.icon === 'IconShip'}
-													<IconShip size={24} class="text-blue-600" />
-												{:else if prog.icon === 'IconFish'}
-													<IconFish size={24} class="text-emerald-600" />
-												{:else if prog.icon === 'IconDeviceLaptop'}
-													<IconDeviceLaptop size={24} class="text-purple-600" />
 												{:else}
-													<IconCertificate size={24} class="text-gray-500" />
+													<IconCertificate size={24} class="text-blue-600 dark:text-blue-400" />
 												{/if}
 											</div>
 											<div>

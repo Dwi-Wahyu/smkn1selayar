@@ -7,7 +7,7 @@ export const galleryItemsData = [
 	{
 		judul: 'Selamat! Siswa SMKN 1 Selayar Raih Juara 1 Tingkat Provinsi Sulawesi Selatan',
 		deskripsi:
-			'Apresiasi dan ucapan selamat setinggi-tingginya kepada kontingen taruna-siswi SMKN 1 Selayar yang berhasil mempersembahkan gelar Juara 1 tingkat Provinsi Sulawesi Selatan dalam ajang kompetisi kejuruan.',
+			'Apresiasi dan ucapan selamat setinggi-tingginya kepada kontingen siswa-siswi SMKN 1 Selayar yang berhasil mempersembahkan gelar Juara 1 tingkat Provinsi Sulawesi Selatan dalam ajang kompetisi kejuruan.',
 		gambarUrl: '/uploads/gallery/prestasi-juara-sulsel.webp',
 		kategori: 'Prestasi',
 		tanggalKegiatan: new Date('2026-03-15'),
@@ -25,9 +25,9 @@ export const galleryItemsData = [
 		isFeatured: true
 	},
 	{
-		judul: 'Studi Bahari dan Olah Gerak Kapal Taruna Nautika Kapal Penangkap Ikan (NKPI)',
+		judul: 'Praktik Lapangan dan Uji Keterampilan Siswa Kejuruan',
 		deskripsi:
-			'Taruna jurusan NKPI melaksanakan praktik lapangan navigasi bahari, pembacaan instrumen kapal, dan pengenalan keselamatan pelayaran di dermaga pelabuhan.',
+			'Siswa kejuruan melaksanakan kegiatan pembelajaran praktik lapangan terpadu dan pengenalan keselamatan kerja industri bersama instruktur berpengalaman.',
 		gambarUrl: '/uploads/gallery/praktik-maritim-taruna.webp',
 		kategori: 'Praktik/PKL',
 		tanggalKegiatan: new Date('2026-03-05'),
@@ -57,7 +57,7 @@ export const galleryItemsData = [
 	{
 		judul: 'Upacara Khidmat Pengibaran Bendera Merah Putih oleh Paskibra Sekolah',
 		deskripsi:
-			'Regu Pasukan Pengibar Bendera (Paskibra) SMKN 1 Selayar memimpin upacara bendera hari Senin dan peringatan hari besar nasional di lapangan upacara Bahari.',
+			'Regu Pasukan Pengibar Bendera (Paskibra) SMKN 1 Selayar memimpin upacara bendera hari Senin dan peringatan hari besar nasional di lapangan upacara sekolah.',
 		gambarUrl: '/uploads/gallery/upacara-bendera-paskibra.webp',
 		kategori: 'Kegiatan',
 		tanggalKegiatan: new Date('2025-10-28'),
@@ -67,7 +67,7 @@ export const galleryItemsData = [
 	{
 		judul: 'Latihan Ketangkasan Baris-Berbaris (LKBB) Ekstrakurikuler Pramuka Penegak',
 		deskripsi:
-			'Anggota Gugus Depan Pramuka Penegak aktif mengikuti pembinaan kedisiplinan, formasi baris-berbaris, dan kepemimpinan karakter bahari.',
+			'Anggota Gugus Depan Pramuka Penegak aktif mengikuti pembinaan kedisiplinan, formasi baris-berbaris, dan kepemimpinan karakter berintegritas.',
 		gambarUrl: '/uploads/gallery/ekstrakurikuler-pramuka.webp',
 		kategori: 'Ekstrakurikuler',
 		tanggalKegiatan: new Date('2026-01-14'),
@@ -77,7 +77,7 @@ export const galleryItemsData = [
 	{
 		judul: 'Selamat Atas Kelulusan! Upacara Wisuda & Pelepasan Purna Siswa Angkatan 2025/2026',
 		deskripsi:
-			'Pemberian ucapan selamat dan pelepasan purna siswa yang sukses menyelesaikan pendidikan kejuruan 3 tahun dan siap melangkah ke industri maritim maupun perguruan tinggi.',
+			'Pemberian ucapan selamat dan pelepasan purna siswa yang sukses menyelesaikan pendidikan kejuruan 3 tahun dan siap melangkah ke dunia industri maupun perguruan tinggi.',
 		gambarUrl: '/uploads/gallery/wisuda-kelulusan-siswa.webp',
 		kategori: 'Kegiatan',
 		tanggalKegiatan: new Date('2026-05-18'),
@@ -87,7 +87,7 @@ export const galleryItemsData = [
 	{
 		judul: 'Kegiatan Literasi Mandiri & Riset Pembelajaran Siswa di Perpustakaan',
 		deskripsi:
-			'Suasana belajar kondusif siswa dalam memperdalam literatur sains bahari, teknologi digital, dan referensi akademik di perpustakaan sekolah.',
+			'Suasana belajar kondusif siswa dalam memperdalam literatur kejuruan terapan, teknologi digital, dan referensi akademik di perpustakaan sekolah.',
 		gambarUrl: '/uploads/gallery/literasi-perpustakaan.webp',
 		kategori: 'Akademik',
 		tanggalKegiatan: new Date('2026-02-05'),

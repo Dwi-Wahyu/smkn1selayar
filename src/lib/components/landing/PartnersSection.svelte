@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { IconBuildingSkyscraper, IconExternalLink, IconBriefcase } from '@tabler/icons-svelte';
+	import { IconBuildingSkyscraper, IconExternalLink, IconBriefcase, IconArrowRight } from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
@@ -23,11 +23,11 @@
 	const defaultPartners = [
 		{
 			id: 1,
-			nama: 'PT. Samudera Laut Nusantara',
-			bidangKerjasama: 'Pelayaran & Penangkapan Ikan Laut Dalam',
+			nama: 'PT. Telkom Akses Regional',
+			bidangKerjasama: 'Teknologi Informasi & Telekomunikasi',
 			logo: null,
-			deskripsi: 'Kerjasama rekrutmen taruna PKL, penyediaan instruktur guru tamu pelayaran, dan penyaluran kerja perwira kapal.',
-			websiteUrl: 'https://samuderalaut.example.com',
+			deskripsi: 'Kerjasama rekrutmen magang industri / PKL siswa, penyediaan instruktur guru tamu industri, dan sertifikasi kompetensi.',
+			websiteUrl: 'https://telkomakses.example.com',
 			urutan: 1
 		},
 		{
@@ -56,13 +56,25 @@
 <section id="mitra" class="py-16 sm:py-20 bg-white dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<!-- Section Header (Scroll Reveal) -->
-		<Reveal preset="slide-up" duration={600} class="text-center max-w-3xl mx-auto mb-12">
-			<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-				{m.partners_title()}
-			</h2>
-			<p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-				{m.partners_desc()}
-			</p>
+		<Reveal preset="slide-up" duration={600} class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+			<div class="max-w-2xl">
+				<h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+					{m.partners_title()}
+				</h2>
+				<p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+					{m.partners_desc()}
+				</p>
+			</div>
+
+			<div class="flex items-center shrink-0">
+				<a
+					href="/mitra"
+					class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white shadow-xs transition-colors"
+				>
+					<span>{m.partners_view_all()}</span>
+					<IconArrowRight size={16} />
+				</a>
+			</div>
 		</Reveal>
 
 		<!-- Partners Grid with Staggered Reveal -->
@@ -126,6 +138,17 @@
 					</div>
 				</div>
 			{/each}
+		</Reveal>
+
+		<!-- Mobile View All Button -->
+		<Reveal preset="slide-up" delay={200} duration={600} class="mt-8 text-center sm:hidden">
+			<a
+				href="/mitra"
+				class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white shadow-xs transition-colors"
+			>
+				<span>{m.partners_view_all()}</span>
+				<IconArrowRight size={16} />
+			</a>
 		</Reveal>
 	</div>
 </section>

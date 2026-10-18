@@ -73,7 +73,6 @@ export const studyProgramSchema = yup.object({
 	deskripsiLengkap: yup.string().trim().required('Deskripsi lengkap kompetensi wajib diisi'),
 	prospekKarir: yup.string().trim().nullable(),
 	gambarSampul: yup.string().trim().nullable(),
-	icon: yup.string().trim().nullable(),
 	urutan: yup.number().default(1),
 	statusAktif: yup.boolean().default(true)
 });

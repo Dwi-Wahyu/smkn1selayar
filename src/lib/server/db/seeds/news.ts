@@ -84,8 +84,8 @@ export async function seedNews(db: SeedDb, authorId?: string): Promise<void> {
 			slug: 'siswa-smkn-1-selayar-raih-sertifikasi-keahlian-standar-industri',
 			legacySlug: 'taruna-smkn-5-selayar-raih-sertifikasi-keahlian-maritim',
 			ringkasan:
-				'Sebanyak 35 peserta didik jurusan Nautika Kapal Penangkap Ikan dinyatakan kompeten dalam uji sertifikasi keahlian kejuruan.',
-			konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik jurusan Nautika Kapal Penangkap Ikan (NKPI) SMKN 1 Selayar. Seluruh peserta didik tingkat akhir berhasil lulus uji kompetensi dengan predikat memuaskan.</p>
+				'Sebanyak 35 peserta didik dinyatakan kompeten dalam uji sertifikasi keahlian kejuruan terstandar industri.',
+			konten: `<p>Prestasi membanggakan kembali diukir oleh peserta didik SMKN 1 Selayar. Seluruh peserta didik tingkat akhir berhasil lulus uji kompetensi dengan predikat memuaskan.</p>
 <p>Kepala Sekolah menyampaikan rasa bangga dan menegaskan bahwa sertifikat ini membuka peluang kerja langsung di dunia usaha dan dunia industri baik dalam maupun luar negeri.</p>`,
 			thumbnail: '/uploads/news/sertifikasi_maritim.webp',
 			categoryId: categoryMap.get('prestasi-siswa') ?? null,

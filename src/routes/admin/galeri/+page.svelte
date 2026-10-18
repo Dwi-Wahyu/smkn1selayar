@@ -130,7 +130,7 @@
 			<div>
 				<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Kelola Galeri Kegiatan</h1>
 				<p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Album dokumentasi foto kegiatan taruna, upacara, praktik laut, dan fasilitas sekolah
+					Album dokumentasi foto kegiatan siswa, upacara, praktik kejuruan, dan fasilitas sekolah
 				</p>
 			</div>
 		</div>
@@ -310,7 +310,7 @@
 					label="Judul Dokumentasi Foto"
 					bind:value={judul}
 					error={errors.judul}
-					placeholder="Contoh: Praktik Navigasi Taruna di Laut Lepas"
+					placeholder="Contoh: Praktik Perakitan Jaringan Komputer di Laboratorium"
 					required
 				/>
 

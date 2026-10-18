@@ -41,7 +41,6 @@ export const actions: Actions = {
 			deskripsiLengkap: (formData.get('deskripsiLengkap')?.toString() ?? '').trim(),
 			prospekKarir: formData.get('prospekKarir')?.toString() || null,
 			gambarSampul: formData.get('gambarSampul')?.toString() || null,
-			icon: formData.get('icon')?.toString() || 'IconCertificate',
 			urutan: Number(formData.get('urutan') || 1),
 			statusAktif: formData.get('statusAktif') === 'on' || formData.get('statusAktif') === 'true'
 		};

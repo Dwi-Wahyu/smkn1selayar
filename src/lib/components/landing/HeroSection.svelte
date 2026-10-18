@@ -66,7 +66,7 @@
 			/>
 		</div>
 		<!-- Multi-layer Gradient Overlay untuk Legibility & Kontras Maksimal -->
-		<div class="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-900/80 to-slate-950/95"></div>
+		<div class="absolute inset-0 bg-linear-to-b from-slate-950/90 via-slate-900/80 to-slate-950/95"></div>
 	</div>
 
 	<!-- Content Container (Seluruh Komponen & Teks Ditengah Secara Vertikal) -->
@@ -88,7 +88,7 @@
 			</p>
 		</div>
 
-		<!-- Satu-satunya CTA: "Informasi PPDB 2026" (Ditengah) -->
+		<!-- Satu-satunya CTA: "Informasi Terbaru" (Ditengah) -->
 		<div class="mt-8 flex justify-center">
 			<a
 				href="#berita"
@@ -118,7 +118,7 @@
 					<div class="space-y-1.5 sm:px-3 border-l border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center">
 						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-blue-600 dark:text-sky-400 tracking-tight">100%</div>
 						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Uji Kompetensi Keahlian</div>
-						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Standar BNSP &amp; Dunia Industri</div>
+						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Standar Dunia Industri</div>
 					</div>
 
 					<!-- Stat 3: Mitra Dunia Industri -->

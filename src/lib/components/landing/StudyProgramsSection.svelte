@@ -1,8 +1,6 @@
 <script lang="ts">
 	import {
-		IconShip,
-		IconFish,
-		IconDeviceLaptop,
+		IconCertificate,
 		IconArrowRight,
 		IconCircleCheck
 	} from '@tabler/icons-svelte';
@@ -19,7 +17,6 @@
 		deskripsiLengkap: string;
 		prospekKarir?: string | null;
 		gambarSampul?: string | null;
-		icon?: string | null;
 		urutan: number;
 	}
 
@@ -28,19 +25,6 @@
 	}
 
 	let { programs = [] }: Props = $props();
-
-	function getProgramIcon(kode: string) {
-		switch (kode.toUpperCase()) {
-			case 'NKPI':
-				return IconShip;
-			case 'APAPL':
-				return IconFish;
-			case 'TKJ':
-				return IconDeviceLaptop;
-			default:
-				return IconShip;
-		}
-	}
 
 	function getProgramColor(kode: string) {
 		switch (kode.toUpperCase()) {
@@ -107,7 +91,6 @@
 				class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
 			>
 				{#each programs as prog}
-					{@const IconComponent = getProgramIcon(prog.kode)}
 					{@const colors = getProgramColor(prog.kode)}
 					<div class="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
 						<div>

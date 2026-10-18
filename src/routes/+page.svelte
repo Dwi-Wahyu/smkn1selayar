@@ -48,8 +48,7 @@
 		<!-- 2. Quick Action Section (Belum dibutuhkan pada landing page, dikomentari terlebih dahulu) -->
 		<!-- <QuickActionSection contacts={data.contacts} /> -->
 
-		<!-- 2. Warta Penerimaan Siswa Baru (Dikomentari terlebih dahulu atas permintaan user) -->
-		<!-- <PpdbBannerSection contacts={data.contacts} /> -->
+
 
 		<!-- 3. Study Programs (3 Jurusan Vokasi) -->
 		<!-- <StudyProgramsSection programs={data.programs} /> -->

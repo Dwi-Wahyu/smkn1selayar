@@ -6,9 +6,6 @@
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconSearch,
-		IconShip,
-		IconFish,
-		IconDeviceLaptop,
 		IconCertificate,
 		IconArrowRight,
 		IconCircleCheck,
@@ -28,7 +25,6 @@
 		deskripsiLengkap: string;
 		prospekKarir?: string | null;
 		gambarSampul?: string | null;
-		icon?: string | null;
 		urutan: number;
 		statusAktif?: boolean;
 	}
@@ -77,18 +73,6 @@
 		reloadTrigger++;
 	}
 
-	function getProgramIcon(kode: string) {
-		switch (kode?.toUpperCase()) {
-			case 'NKPI':
-				return IconShip;
-			case 'APAPL':
-				return IconFish;
-			case 'TKJ':
-				return IconDeviceLaptop;
-			default:
-				return IconCertificate;
-		}
-	}
 
 	function getProgramColor(kode: string) {
 		switch (kode?.toUpperCase()) {
@@ -260,7 +244,6 @@
 					<!-- Program Keahlian Cards Grid -->
 					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 						{#each programs as prog, index (prog.id)}
-							{@const IconComponent = getProgramIcon(prog.kode)}
 							{@const colors = getProgramColor(prog.kode)}
 							<div
 								class="program-card-reveal group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-2xl hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-300 flex flex-col justify-between"

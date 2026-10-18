@@ -238,7 +238,7 @@
 									Program Keahlian
 								</div>
 								<div class="text-[11px] text-slate-500 dark:text-slate-400">
-									Jurusan NKPI, APAPL & TKJ
+									Pilihan Jurusan Kejuruan
 								</div>
 							</div>
 						</a>

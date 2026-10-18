@@ -11,7 +11,9 @@
 		IconUserShield,
 		IconChevronDown,
 		IconCheck,
-		IconLanguage
+		IconLanguage,
+		IconSun,
+		IconMoon
 	} from '@tabler/icons-svelte';
 	import { getLocale, setLocale } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
@@ -67,7 +69,7 @@
 			{ name: m.nav_greeting(), href: `${prefix}#sambutan` },
 			{ name: m.nav_vision_mission(), href: `${prefix}#visi-misi` },
 			{ name: m.nav_news(), href: '/berita' },
-			{ name: m.nav_gallery(), href: `${prefix}#galeri` },
+			{ name: m.nav_partner(), href: '/mitra' },
 			{ name: m.nav_contact(), href: `${prefix}#kontak` }
 		];
 	});
@@ -93,7 +95,29 @@
 		}
 	}
 
+	let isDark = $state(false);
+
+	function toggleDarkMode() {
+		isDark = !isDark;
+		if (typeof document !== 'undefined') {
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+				try {
+					localStorage.setItem('theme', 'dark');
+				} catch {}
+			} else {
+				document.documentElement.classList.remove('dark');
+				try {
+					localStorage.setItem('theme', 'light');
+				} catch {}
+			}
+		}
+	}
+
 	onMount(() => {
+		if (typeof document !== 'undefined') {
+			isDark = document.documentElement.classList.contains('dark');
+		}
 		try {
 			const loc = resolveLocale();
 			if (loc && loc !== currentLocale) {
@@ -270,17 +294,35 @@
 					{/if}
 				</div>
 
-				<a
-					href="/admin"
-					class="inline-flex items-center gap-1 font-medium transition-colors hover:underline {isPastHero
-						? 'text-slate-300 hover:text-white'
-						: 'text-slate-200 hover:text-white'}"
-				>
-					<span class={isPastHero ? 'text-blue-400' : 'text-sky-300'}>
-						<IconUserShield size={15} />
-					</span>
-					<span>Portal Admin</span>
-				</a>
+				<div class="flex items-center gap-2.5">
+					<a
+						href="/admin"
+						class="inline-flex items-center gap-1 font-medium transition-colors hover:underline {isPastHero
+							? 'text-slate-300 hover:text-white'
+							: 'text-slate-200 hover:text-white'}"
+					>
+						<span class={isPastHero ? 'text-blue-400' : 'text-sky-300'}>
+							<IconUserShield size={15} />
+						</span>
+						<span>Portal Admin</span>
+					</a>
+
+					<button
+						type="button"
+						onclick={toggleDarkMode}
+						class="p-1 rounded-lg transition-colors cursor-pointer flex items-center justify-center {isPastHero
+							? 'text-slate-300 hover:text-white hover:bg-slate-800'
+							: 'text-slate-200 hover:text-white hover:bg-white/10'}"
+						aria-label={isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+						title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+					>
+						{#if isDark}
+							<IconSun size={16} class="text-amber-400" />
+						{:else}
+							<IconMoon size={16} class="text-sky-300" />
+						{/if}
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -401,6 +443,22 @@
 
 					<button
 						type="button"
+						onclick={toggleDarkMode}
+						class="inline-flex items-center justify-center p-2 rounded-lg text-xs font-bold transition-colors border cursor-pointer {isPastHero
+							? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+							: 'bg-white/10 text-white border-white/20'}"
+						aria-label={isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+						title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+					>
+						{#if isDark}
+							<IconSun size={15} class="text-amber-400" />
+						{:else}
+							<IconMoon size={15} class="text-sky-300" />
+						{/if}
+					</button>
+
+					<button
+						type="button"
 						onclick={() => (isMobileMenuOpen = !isMobileMenuOpen)}
 						class="p-2.5 rounded-xl transition-colors cursor-pointer {isPastHero
 							? 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -448,15 +506,34 @@
 					>
 						<span>{m.hero_cta_ppdb()}</span>
 					</a>
-					<a
-						href="/admin"
-						class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs transition-colors {isPastHero
-							? 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'
-							: 'text-slate-200 hover:bg-white/10 border border-white/20'}"
-					>
-						<IconUserShield size={16} />
-						<span>{m.nav_admin_portal()}</span>
-					</a>
+
+					<div class="flex items-center gap-2">
+						<a
+							href="/admin"
+							class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs transition-colors {isPastHero
+								? 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'
+								: 'text-slate-200 hover:bg-white/10 border border-white/20'}"
+						>
+							<IconUserShield size={16} />
+							<span>{m.nav_admin_portal()}</span>
+						</a>
+
+						<button
+							type="button"
+							onclick={toggleDarkMode}
+							class="px-3 py-2.5 rounded-xl flex items-center justify-center transition-colors border cursor-pointer shrink-0 {isPastHero
+								? 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'
+								: 'text-slate-200 hover:bg-white/10 border border-white/20'}"
+							aria-label={isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+							title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+						>
+							{#if isDark}
+								<IconSun size={16} class="text-amber-400" />
+							{:else}
+								<IconMoon size={16} class="text-sky-300" />
+							{/if}
+						</button>
+					</div>
 				</div>
 			</div>
 		{/if}

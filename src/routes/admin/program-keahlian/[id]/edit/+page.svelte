@@ -5,7 +5,6 @@
 		Button,
 		Input,
 		Textarea,
-		Select,
 		Card,
 		CardHeader,
 		CardTitle,
@@ -32,7 +31,6 @@
 	let deskripsiLengkap = $state('');
 	let prospekKarir = $state('');
 	let gambarSampul = $state('');
-	let icon = $state('IconCertificate');
 	let urutan = $state(1);
 	let statusAktif = $state(true);
 
@@ -47,7 +45,6 @@
 			deskripsiLengkap = prog.deskripsiLengkap ?? '';
 			prospekKarir = prog.prospekKarir ?? '';
 			gambarSampul = prog.gambarSampul ?? '';
-			icon = prog.icon ?? 'IconCertificate';
 			urutan = prog.urutan ?? 1;
 			statusAktif = Boolean(prog.statusAktif);
 		}
@@ -184,22 +181,10 @@
 			<div class="space-y-6">
 				<Card>
 					<CardHeader>
-						<CardTitle>Pengaturan Tampilan</CardTitle>
-						<CardDescription>Urutan dan visibilitas di website.</CardDescription>
+						<CardTitle>Status & Urutan</CardTitle>
+						<CardDescription>Urutan tampil dan status keaktifan di website.</CardDescription>
 					</CardHeader>
 					<CardContent class="space-y-4">
-						<Select
-							id="icon"
-							name="icon"
-							label="Ikon Jurusan"
-							bind:value={icon}
-						>
-							<option value="IconShip">Icon Kapal / Maritim (IconShip)</option>
-							<option value="IconFish">Icon Ikan / Akuakultur (IconFish)</option>
-							<option value="IconDeviceLaptop">Icon Komputer / TIK (IconDeviceLaptop)</option>
-							<option value="IconCertificate">Icon Kejuruan Umum (IconCertificate)</option>
-						</Select>
-
 						<Input
 							id="urutan"
 							name="urutan"

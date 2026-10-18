@@ -1,13 +1,12 @@
 <script lang="ts">
 	import {
-		IconUserPlus,
+		IconNews,
 		IconSchool,
 		IconBriefcase,
 		IconPhoto,
 		IconBrandWhatsapp,
 		IconShieldLock,
-		IconArrowRight,
-		IconCheck
+		IconArrowRight
 	} from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 
@@ -24,22 +23,22 @@
 
 	const quickActions = $derived([
 		{
-			id: 'ppdb',
-			title: 'PPDB 2026/2027',
-			badge: 'Pendaftaran Dibuka',
+			id: 'warta',
+			title: 'Warta & Pengumuman',
+			badge: 'Informasi Terbaru',
 			badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
-			description: 'Penerimaan Peserta Didik Baru (PPDB) jalur reguler, prestasi, dan afirmasi untuk calon taruna serta siswa kejuruan.',
-			icon: IconUserPlus,
+			description: 'Informasi terkini mengenai agenda sekolah, kegiatan vokasi, prestasi siswa, dan rilis pengumuman resmi.',
+			icon: IconNews,
 			iconBg: 'bg-blue-600 text-white',
-			href: '#berita',
-			actionLabel: 'Lihat Syarat & Alur'
+			href: '/berita',
+			actionLabel: 'Baca Selengkapnya'
 		},
 		{
 			id: 'jurusan',
 			title: 'Program Keahlian',
 			badge: '3 Jurusan Unggulan',
 			badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
-			description: 'Eksplorasi kurikulum berbasis industri pada konsentrasi Nautika Kapal (NKPI), Akuakultur (APAPL), dan Jaringan Komputer (TKJ).',
+			description: 'Eksplorasi kurikulum berbasis industri pada berbagai konsentrasi keahlian kejuruan masa depan.',
 			icon: IconSchool,
 			iconBg: 'bg-indigo-600 text-white',
 			href: '/program-keahlian',
@@ -50,10 +49,10 @@
 			title: 'Bursa Kerja & DU/DI',
 			badge: 'Link & Match',
 			badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
-			description: 'Layanan penyaluran Praktik Kerja Lapangan (PKL), sertifikasi keahlian maritim, serta penyerapan lulusan ke mitra industri.',
+			description: 'Layanan penyaluran Praktik Kerja Lapangan (PKL), sertifikasi keahlian terstandar, serta penyerapan lulusan ke mitra industri.',
 			icon: IconBriefcase,
 			iconBg: 'bg-amber-600 text-white',
-			href: '#mitra',
+			href: '/mitra',
 			actionLabel: 'Daftar Kemitraan'
 		},
 		{
@@ -61,7 +60,7 @@
 			title: 'Galeri & Dokumentasi',
 			badge: 'Arsip Foto Kegiatan',
 			badgeColor: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300',
-			description: 'Dokumentasi otentik kegiatan taruna maritim, praktik lab komputer, upacara bendera, dan piala kejuaraan siswa.',
+			description: 'Dokumentasi otentik kegiatan pembelajaran siswa, praktik kejuruan, upacara bendera, dan piala kejuaraan siswa.',
 			icon: IconPhoto,
 			iconBg: 'bg-purple-600 text-white',
 			href: '#galeri',
@@ -155,43 +154,6 @@
 					</div>
 				</div>
 			{/each}
-		</Reveal>
-
-		<!-- Notification Banner PPDB (Scroll Reveal) -->
-		<Reveal preset="slide-up" delay={150} duration={650} class="mt-12">
-			<div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-blue-800 flex flex-col md:flex-row items-center justify-between gap-6">
-				<div class="space-y-2 text-center md:text-left">
-					<div class="inline-flex items-center gap-2 text-xs font-bold px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 uppercase tracking-wide">
-						<IconCheck size={14} stroke={3} />
-						Warta Penerimaan Siswa Baru
-					</div>
-					<h3 class="text-xl sm:text-2xl font-bold">
-						Siap Menjadi Taruna & Siswa Ahli Maritim atau TIK di Kepulauan Selayar?
-					</h3>
-					<p class="text-sm text-slate-300 max-w-2xl">
-						Daftarkan diri Anda pada program kejuruan terakreditasi dan raih sertifikasi standar internasional. Kuota kelas terbatas untuk setiap program keahlian.
-					</p>
-				</div>
-
-				<div class="flex items-center gap-3 shrink-0">
-					<a
-						href="#berita"
-						class="px-5 py-3 rounded-xl font-bold text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-md transition-colors"
-					>
-						Detail Berkas PPDB
-					</a>
-					{#if contacts?.whatsapp}
-						<a
-							href="https://wa.me/{contacts.whatsapp.replace(/\D/g, '')}?text=Halo%20Panitia%20PPDB%20SMKN%205%20Selayar"
-							target="_blank"
-							rel="noreferrer"
-							class="px-4 py-3 rounded-xl font-medium text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors"
-						>
-							WhatsApp Panitia
-						</a>
-					{/if}
-				</div>
-			</div>
 		</Reveal>
 	</div>
 </section>

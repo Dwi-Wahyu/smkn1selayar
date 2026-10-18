@@ -28,7 +28,6 @@ export const programsData = [
 <li>Wirausahawan armada kapal penangkap ikan modern</li>
 </ol>`,
 		gambarSampul: '/uploads/programs/nkpi_cover.webp',
-		icon: 'IconShip',
 		urutan: 1,
 		statusAktif: true
 	},
@@ -54,7 +53,6 @@ export const programsData = [
 <li>Pelaku Wirausaha Budidaya Laut Mandiri</li>
 </ol>`,
 		gambarSampul: '/uploads/programs/apapl_cover.webp',
-		icon: 'IconFish',
 		urutan: 2,
 		statusAktif: true
 	},
@@ -71,7 +69,7 @@ export const programsData = [
 <li>Instalasi dan Splicing Kabel Fiber Optic</li>
 <li>Konfigurasi Router MikroTik & Cisco Switch</li>
 <li>Administrasi Server Berbasis Linux Ubuntu/Debian</li>
-<li>Pembangunan Tower Wireless & Jaringan Radio Maritim</li>
+<li>Pembangunan Tower Wireless & Jaringan Radio Komunikasi</li>
 <li>Dasar Keamanan Jaringan dan IoT</li>
 </ul>`,
 		prospekKarir: `<p>Lulusan TKJ dapat berkarya sebagai:</p>
@@ -79,10 +77,9 @@ export const programsData = [
 <li>Network Administrator / Teknisi Jaringan ISP</li>
 <li>System Administrator & Cloud Support</li>
 <li>Teknisi Perangkat Keras dan Infrastruktur Komputer</li>
-<li>Spesialis Instalasi Jaringan Telekomunikasi & IoT Maritim</li>
+<li>Spesialis Instalasi Jaringan Telekomunikasi & IoT Industri</li>
 </ol>`,
 		gambarSampul: '/uploads/programs/tkj_cover.webp',
-		icon: 'IconDeviceLaptop',
 		urutan: 3,
 		statusAktif: true
 	}

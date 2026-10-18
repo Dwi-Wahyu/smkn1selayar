@@ -17,22 +17,22 @@
 
 	const visi = $derived(
 		profile?.visi ||
-			'Menjadi Sekolah Menengah Kejuruan yang unggul, berkarakter, berdaya saing global, dan berakar kuat pada potensi kemaritiman kepulauan lokal.'
+			'Menjadi Sekolah Menengah Kejuruan yang unggul, berkarakter, berdaya saing global, dan berakhlak mulia.'
 	);
 
 	const misi = $derived(
 		profile?.misi ||
 		`<ol>
-			<li>Menyelenggarakan proses pembelajaran kejuruan berbasis kompetensi industri dan standar maritim nasional/internasional.</li>
-			<li>Membentuk karakter peserta didik yang bertakwa, berintegritas, disiplin, berjiwa wirausaha, dan berwawasan lingkungan bahari.</li>
-			<li>Mengembangkan sarana dan prasarana laboratorium kelautan, simulator navigasi kapal, dan infrastruktur TIK terkini.</li>
-			<li>Memperkuat kemitraan strategis dengan Dunia Usaha, Dunia Industri, serta instansi maritim dan kelautan.</li>
+			<li>Menyelenggarakan proses pembelajaran kejuruan berbasis kompetensi industri terstandar nasional.</li>
+			<li>Membentuk karakter peserta didik yang bertakwa, berintegritas, disiplin, dan berjiwa wirausaha.</li>
+			<li>Mengembangkan sarana dan prasarana praktik kejuruan serta infrastruktur teknologi informasi terkini.</li>
+			<li>Memperkuat kemitraan strategis dengan Dunia Usaha dan Dunia Industri (DUDI).</li>
 		</ol>`
 	);
 
 	const tujuan = $derived(
 		profile?.tujuan ||
-			`<p>Mencetak lulusan siap kerja, berstandar sertifikasi kompetensi industri (ANAPIN/BST), mampu berwirausaha mandiri di sektor perikanan kelautan, serta memiliki peluang studi lanjut yang luas.</p>`
+			`<p>Mencetak lulusan siap kerja, tersertifikasi kompetensi industri, mampu berwirausaha mandiri, serta memiliki peluang melanjutkan pendidikan ke jenjang yang lebih tinggi.</p>`
 	);
 </script>
 
@@ -45,7 +45,7 @@
 				{m.vision_title()}
 			</h2>
 			<p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-				Pijakan strategis dan arah mutu SMK Negeri 1 Selayar dalam mencetak taruna serta tenaga ahli kejuruan yang siap bersaing di kancah maritim dan industri digital.
+				Pijakan strategis dan arah mutu SMK Negeri 1 Selayar dalam mencetak lulusan kejuruan yang terampil, berkarakter, dan berdaya saing global.
 			</p>
 		</Reveal>
 

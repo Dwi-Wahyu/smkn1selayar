@@ -134,7 +134,7 @@
 				</div>
 
 				<p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-					Lembaga pendidikan kejuruan negeri terkemuka di Kepulauan Selayar dengan fokus pengembangan keahlian Nautika Kapal Penangkap Ikan, Agribisnis Perikanan Air Payau & Laut, dan Teknik Komputer Jaringan berstandar sertifikasi industri.
+					{m.footer_school_desc()}
 				</p>
 
 				<!-- Badge Vokasi Kemendikbud -->
@@ -212,7 +212,7 @@
 				</h4>
 				<ul class="space-y-2 text-xs sm:text-sm">
 					<li>
-						<a href="#beranda" class="text-slate-400 hover:text-white transition-colors">
+						<a href="/" class="text-slate-400 hover:text-white transition-colors">
 							{m.nav_home()}
 						</a>
 					</li>
@@ -222,7 +222,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="#sambutan" class="text-slate-400 hover:text-white transition-colors">
+						<a href="/#sambutan" class="text-slate-400 hover:text-white transition-colors">
 							{m.nav_greeting()}
 						</a>
 					</li>
@@ -232,17 +232,17 @@
 						</a>
 					</li>
 					<li>
-						<a href="#berita" class="text-slate-400 hover:text-white transition-colors">
+						<a href="/#berita" class="text-slate-400 hover:text-white transition-colors">
 							{m.nav_news()}
 						</a>
 					</li>
 					<li>
-						<a href="#galeri" class="text-slate-400 hover:text-white transition-colors">
+						<a href="/#galeri" class="text-slate-400 hover:text-white transition-colors">
 							{m.nav_gallery()}
 						</a>
 					</li>
 					<li>
-						<a href="#mitra" class="text-slate-400 hover:text-white transition-colors">
+						<a href="/#mitra" class="text-slate-400 hover:text-white transition-colors">
 							{m.partners_title()}
 						</a>
 					</li>
@@ -255,12 +255,7 @@
 					Layanan & Informasi
 				</h4>
 				<ul class="space-y-2 text-xs sm:text-sm">
-					<li>
-						<a href="#layanan" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
-							<span>PPDB Online 2026/2027</span>
-							<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-400 text-slate-950">Buka</span>
-						</a>
-					</li>
+
 					<li>
 						<a
 							href="https://dapo.kemdikbud.go.id"

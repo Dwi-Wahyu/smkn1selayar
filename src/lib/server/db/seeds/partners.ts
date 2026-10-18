@@ -5,12 +5,12 @@ import { createSeedClient, type SeedDb } from './client.js';
 
 export const partnersData = [
 	{
-		nama: 'PT. Samudera Laut Nusantara',
-		bidangKerjasama: 'Pelayaran & Penangkapan Ikan Laut Dalam',
+		nama: 'PT. Telkom Akses Regional',
+		bidangKerjasama: 'Teknologi Informasi & Telekomunikasi',
 		deskripsi:
-			'Kerjasama rekrutmen taruna PKL, penyediaan instruktur guru tamu pelayaran, dan penyaluran kerja perwira kapal.',
+			'Kerjasama rekrutmen magang industri / PKL siswa, penyediaan instruktur guru tamu industri, dan sertifikasi kompetensi.',
 		logo: '/uploads/partners/samudera_laut.webp',
-		websiteUrl: 'https://samuderalaut.example.com',
+		websiteUrl: 'https://telkomakses.example.com',
 		urutan: 1,
 		statusAktif: true
 	},
