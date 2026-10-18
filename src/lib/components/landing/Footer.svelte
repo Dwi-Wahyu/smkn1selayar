@@ -258,7 +258,7 @@
 
 					<li>
 						<a
-							href="https://dapo.kemdikbud.go.id"
+							href="https://dapo.kemendikdasmen.go.id"
 							target="_blank"
 							rel="noreferrer"
 							class="text-slate-400 hover:text-white transition-colors flex items-center gap-1"
@@ -269,18 +269,7 @@
 					</li>
 					<li>
 						<a
-							href="https://disdik.sulselprov.go.id"
-							target="_blank"
-							rel="noreferrer"
-							class="text-slate-400 hover:text-white transition-colors flex items-center gap-1"
-						>
-							<span>Dinas Pendidikan Sulsel</span>
-							<IconExternalLink size={13} />
-						</a>
-					</li>
-					<li>
-						<a
-							href="https://kemdikbud.go.id"
+							href="https://kemendikdasmen.go.id"
 							target="_blank"
 							rel="noreferrer"
 							class="text-slate-400 hover:text-white transition-colors flex items-center gap-1"
