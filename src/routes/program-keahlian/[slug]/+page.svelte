@@ -186,7 +186,7 @@
 								<span class="text-slate-500 dark:text-slate-400">Sertifikasi</span>
 								<span class="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
 									<IconAward size={16} />
-									<span>BNSP / Standar Industri</span>
+									<span>Standar Industri</span>
 								</span>
 							</div>
 						</div>

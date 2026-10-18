@@ -297,7 +297,7 @@
 											</div>
 											<div class="flex items-center gap-2">
 												<IconCircleCheck size={16} class="text-emerald-500 shrink-0" />
-												<span>Uji Sertifikasi Kompetensi Resmi BNSP</span>
+												<span>Uji Sertifikasi Kompetensi Resmi</span>
 											</div>
 										</div>
 									</div>
