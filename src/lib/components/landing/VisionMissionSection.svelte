@@ -41,6 +41,17 @@
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<!-- Section Header -->
 		<Reveal preset="slide-up" duration={600} class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+			<div class="flex justify-center mb-4 sm:mb-5">
+				<img
+					src="/logo-160w.webp"
+					alt="Logo SMK Negeri 1 Selayar"
+					class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-xs"
+					width="64"
+					height="64"
+					loading="lazy"
+					decoding="async"
+				/>
+			</div>
 			<h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
 				{m.vision_title()}
 			</h2>

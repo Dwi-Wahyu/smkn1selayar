@@ -17,9 +17,10 @@
 
 	interface Props {
 		contacts?: Contacts | null;
+		programsCount?: number;
 	}
 
-	let { contacts }: Props = $props();
+	let { contacts, programsCount = 0 }: Props = $props();
 
 	const quickActions = $derived([
 		{
@@ -36,7 +37,7 @@
 		{
 			id: 'jurusan',
 			title: 'Program Keahlian',
-			badge: '3 Jurusan Unggulan',
+			badge: programsCount > 0 ? `${programsCount} Jurusan Unggulan` : 'Jurusan Unggulan',
 			badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
 			description: 'Eksplorasi kurikulum berbasis industri pada berbagai konsentrasi keahlian kejuruan masa depan.',
 			icon: IconSchool,

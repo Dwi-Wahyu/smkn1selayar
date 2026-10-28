@@ -43,7 +43,11 @@
 	<!-- Main Content Sections -->
 	<main class="flex-1">
 		<!-- 1. Hero Section (dengan 4 floating stat counters di tengah border vertikal) -->
-		<HeroSection profile={data.profile} contacts={data.contacts} />
+		<HeroSection
+			profile={data.profile}
+			contacts={data.contacts}
+			programsCount={data.programs?.length ?? 0}
+		/>
 
 		<!-- 2. Quick Action Section (Belum dibutuhkan pada landing page, dikomentari terlebih dahulu) -->
 		<!-- <QuickActionSection contacts={data.contacts} /> -->

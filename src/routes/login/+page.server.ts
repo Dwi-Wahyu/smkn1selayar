@@ -1,6 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
 import { auth } from '#lib/server/auth.js';
+import { db } from '#lib/server/db/index.js';
+import { user } from '#lib/server/db/schema.js';
+import { eq } from 'drizzle-orm';
 import { loginSchema } from '#lib/schemas/auth.js';
 import { APIError } from 'better-auth/api';
 import type { ValidationError } from 'yup';
@@ -41,8 +44,16 @@ export const actions: Actions = {
 			});
 		}
 
+		let existingUser: { id: string } | undefined;
 		try {
 			const isEmail = username.includes('@');
+			const foundUsers = await db
+				.select({ id: user.id })
+				.from(user)
+				.where(isEmail ? eq(user.email, username) : eq(user.username, username))
+				.limit(1);
+			existingUser = foundUsers[0];
+
 			if (isEmail) {
 				await auth.api.signInEmail({
 					body: {
@@ -62,13 +73,20 @@ export const actions: Actions = {
 			}
 		} catch (error) {
 			if (error instanceof APIError) {
+				if (existingUser) {
+					return fail(400, {
+						errors: {
+							password: 'Password yang Anda masukkan salah.'
+						},
+						values: { username }
+					});
+				}
+
 				return fail(400, {
 					errors: {
-						username: 'Username atau password tidak sesuai',
-						password: 'Username atau password tidak sesuai'
+						username: 'Username atau email tidak terdaftar.'
 					},
-					values: { username },
-					message: error.message || 'Kredensial login tidak valid.'
+					values: { username }
 				});
 			}
 

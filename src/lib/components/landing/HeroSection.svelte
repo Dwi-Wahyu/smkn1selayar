@@ -20,9 +20,10 @@
 	interface Props {
 		profile?: Profile | null;
 		contacts?: Contacts | null;
+		programsCount?: number;
 	}
 
-	let { profile }: Props = $props();
+	let { profile, programsCount = 0 }: Props = $props();
 
 	let scrollY = $state(0);
 	let isReducedMotion = $state(false);
@@ -109,7 +110,7 @@
 				<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
 					<!-- Stat 1: Program Keahlian Vokasi -->
 					<div class="space-y-1.5 sm:px-3 flex flex-col items-center justify-center">
-						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-amber-500 dark:text-amber-400 tracking-tight">3</div>
+						<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-amber-500 dark:text-amber-400 tracking-tight">{programsCount}</div>
 						<div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Program Keahlian</div>
 						<div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Pilihan Konsentrasi Unggulan</div>
 					</div>

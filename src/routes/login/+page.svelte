@@ -17,20 +17,29 @@
 	let password = $state('');
 	let showPassword = $state(false);
 	let clientErrors = $state<Record<string, string>>({});
+	let serverErrors = $state<Record<string, string>>({});
 	let isSubmitting = $state(false);
 
 	$effect(() => {
 		if (form?.values?.username !== undefined) {
 			username = form.values.username;
 		}
+		if (form?.errors) {
+			serverErrors = { ...form.errors };
+		}
 	});
 
 	let errors = $derived<Record<string, string | undefined>>({
-		...(form?.errors ?? {}),
+		...serverErrors,
 		...clientErrors
 	});
 
 	function validateField(field: 'username' | 'password') {
+		if (serverErrors[field]) {
+			const next = { ...serverErrors };
+			delete next[field];
+			serverErrors = next;
+		}
 		try {
 			loginSchema.validateSyncAt(field, { username, password });
 			if (clientErrors[field]) {
@@ -104,6 +113,7 @@
 				class="mt-7 space-y-5"
 				use:enhance={({ cancel }) => {
 					clientErrors = {};
+					serverErrors = {};
 					try {
 						loginSchema.validateSync({ username, password }, { abortEarly: false });
 					} catch (validationErr) {
