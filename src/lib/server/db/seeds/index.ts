@@ -1,5 +1,6 @@
 export { createSeedClient, type SeedDb } from './client.js';
 export { seedUser } from './user.js';
+export { seedRombonganBelajar } from './rombongan-belajar.js';
 export { seedProfile, schoolProfileData } from './profile.js';
 export { seedContacts, schoolContactsData } from './contacts.js';
 export { seedNews, newsCategoriesData } from './news.js';

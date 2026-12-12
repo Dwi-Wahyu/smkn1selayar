@@ -28,10 +28,12 @@
 		"seed:news": "bun run src/lib/server/db/seeds/news.ts",
 		"seed:programs": "bun run src/lib/server/db/seeds/programs.ts",
 		"seed:partners": "bun run src/lib/server/db/seeds/partners.ts",
+		"seed:rombongan-belajar": "bun run src/lib/server/db/seeds/rombongan-belajar.ts",
 		"optimize:images": "bun run src/lib/server/db/seeds/optimize-assets.ts",
 		"auth:schema": "auth generate --config src/lib/server/auth.ts --output src/lib/server/db/auth.schema.ts --yes"
 	},
 	"devDependencies": {
+		"@faker-js/faker": "^10.6.0",
 		"@inlang/paraglide-js": "^2.18.2",
 		"@sveltejs/adapter-node": "^6.0.0",
 		"@sveltejs/enhanced-img": "^1.0.0",
@@ -68,6 +70,7 @@
 		"@tiptap/pm": "^3.31.4",
 		"@tiptap/starter-kit": "^3.31.4",
 		"sharp": "^0.35.5",
+		"xlsx": "^0.18.5",
 		"yup": "^1.7.1"
 	}
 }

@@ -8,6 +8,7 @@ import {
 	seedPrograms,
 	seedPartners,
 	seedGallery,
+	seedRombonganBelajar,
 	optimizeAllSeedAssets
 } from './seeds/index.js';
 
@@ -40,6 +41,9 @@ export async function runAllSeeds() {
 
 		// 7. Dokumentasi Galeri & Prestasi Seeder
 		await seedGallery(db);
+
+		// 8. Rombongan Belajar (Guru & Murid) Seeder
+		await seedRombonganBelajar(db);
 
 		console.log('=== SEED SELURUH MODUL SELESAI DENGAN SUKSES ===');
 	} catch (err) {
@@ -78,6 +82,9 @@ if (import.meta.main || process.argv[1]?.endsWith('seed.ts')) {
 					break;
 				case 'gallery':
 					await seedGallery(db);
+					break;
+				case 'rombongan-belajar':
+					await seedRombonganBelajar(db);
 					break;
 				default:
 					console.error(`Modul seeder "${target}" tidak ditemukan.`);

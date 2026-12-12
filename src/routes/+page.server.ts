@@ -22,13 +22,8 @@ export const load: PageServerLoad = async () => {
 			galleryList,
 			partnersList
 		] = await Promise.all([
-			// 1. Ambil Profil Sekolah
 			db.select().from(schoolProfile).limit(1),
-
-			// 2. Ambil Kontak Sekolah
 			db.select().from(schoolContacts).limit(1),
-
-			// 3. Ambil Berita & Pengumuman yang Terpublikasi (tanpa kolom konten berat untuk landing page)
 			db
 				.select({
 					id: newsArticles.id,
@@ -48,25 +43,17 @@ export const load: PageServerLoad = async () => {
 				.where(eq(newsArticles.status, 'published'))
 				.orderBy(desc(newsArticles.isFeatured), desc(newsArticles.publishedAt))
 				.limit(6),
-
-			// 4. Ambil Kategori Berita
 			db.select().from(newsCategories).orderBy(asc(newsCategories.nama)),
-
-			// 5. Ambil Program Keahlian Aktif
 			db
 				.select()
 				.from(studyPrograms)
 				.where(eq(studyPrograms.statusAktif, true))
 				.orderBy(asc(studyPrograms.urutan)),
-
-			// 6. Ambil Galeri Dokumentasi Sekolah
 			db
 				.select()
 				.from(galleryItems)
 				.orderBy(asc(galleryItems.urutan), desc(galleryItems.id))
 				.limit(12),
-
-			// 7. Ambil Mitra DU/DI Aktif
 			db
 				.select()
 				.from(partners)

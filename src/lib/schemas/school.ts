@@ -96,3 +96,28 @@ export const galleryItemSchema = yup.object({
 	urutan: yup.number().default(1),
 	isFeatured: yup.boolean().default(false)
 });
+
+export const teacherSchema = yup.object({
+	nama: yup.string().trim().required('Nama lengkap guru wajib diisi'),
+	nip: yup.string().trim().nullable(),
+	studyProgramId: yup.number().nullable(),
+	pangkat: yup.string().trim().nullable(),
+	golongan: yup.string().trim().nullable(),
+	jabatan: yup.string().trim().nullable()
+});
+
+export const studentSchema = yup.object({
+	nama: yup.string().trim().required('Nama lengkap murid wajib diisi'),
+	nisn: yup.string().trim().nullable(),
+	studyProgramId: yup
+		.number()
+		.typeError('Program keahlian wajib dipilih')
+		.required('Program keahlian wajib dipilih')
+		.min(1, 'Program keahlian wajib dipilih'),
+	kelas: yup.string().trim().required('Kelas wajib diisi'),
+	jenisKelamin: yup
+		.string()
+		.oneOf(['L', 'P'], 'Jenis kelamin wajib dipilih')
+		.required('Jenis kelamin wajib dipilih'),
+	tahunAjaran: yup.string().trim().nullable()
+});

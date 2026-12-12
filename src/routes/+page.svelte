@@ -7,6 +7,7 @@
 	import NewsSection from '#lib/components/landing/NewsSection.svelte';
 	import GallerySection from '#lib/components/landing/GallerySection.svelte';
 	import PartnersSection from '#lib/components/landing/PartnersSection.svelte';
+	import RombonganBelajarSection from '#lib/components/landing/RombonganBelajarSection.svelte';
 	import Footer from '#lib/components/landing/Footer.svelte';
 
 	let { data }: PageProps = $props();
@@ -62,6 +63,12 @@
 
 		<!-- 5. Visi, Misi & Tujuan Sekolah (Section Mandiri) -->
 		<VisionMissionSection profile={data.profile} />
+
+		<!-- 5b. Rombongan Belajar (Data Guru & Murid) -->
+		<RombonganBelajarSection
+			programs={data.programs}
+			rombelPromise={data.rombelPromise}
+		/>
 
 		<!-- 6. Berita, Pengumuman & Prestasi Siswa -->
 		<NewsSection news={data.news} categories={data.categories} />

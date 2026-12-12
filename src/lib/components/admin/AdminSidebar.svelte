@@ -7,6 +7,7 @@
 		IconNews,
 		IconCertificate,
 		IconBuildingCommunity,
+		IconUsersGroup,
 		IconPhoneCall,
 		IconPhoto,
 		IconLogout,
@@ -27,6 +28,7 @@
 		{ label: 'Profil Sekolah', href: '/admin/profil', icon: IconSchool, exact: false },
 		{ label: 'Berita & Warta', href: '/admin/berita', icon: IconNews, exact: false },
 		{ label: 'Program Keahlian', href: '/admin/program-keahlian', icon: IconCertificate, exact: false },
+		{ label: 'Rombongan Belajar', href: '/admin/rombongan-belajar', icon: IconUsersGroup, exact: false },
 		{ label: 'Mitra & DU/DI', href: '/admin/mitra', icon: IconBuildingCommunity, exact: false },
 		{ label: 'Kontak Sekolah', href: '/admin/kontak', icon: IconPhoneCall, exact: false },
 		{ label: 'Galeri Kegiatan', href: '/admin/galeri', icon: IconPhoto, exact: false }

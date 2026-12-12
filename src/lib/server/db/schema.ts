@@ -185,6 +185,43 @@ export const galleryItems = mysqlTable('gallery_items', {
 });
 
 // ==========================================
+// 7. MODUL ROMBONGAN BELAJAR (GURU & MURID)
+// ==========================================
+export const teachers = mysqlTable('teachers', {
+	id: int('id').autoincrement().primaryKey(),
+	nama: varchar('nama', { length: 255 }).notNull(),
+	nip: varchar('nip', { length: 50 }).unique(),
+	studyProgramId: int('study_program_id').references(() => studyPrograms.id, {
+		onDelete: 'set null'
+	}),
+	pangkat: varchar('pangkat', { length: 150 }),
+	golongan: varchar('golongan', { length: 50 }),
+	jabatan: varchar('jabatan', { length: 150 }),
+	createdAt: timestamp('created_at').notNull().defaultNow(),
+	updatedAt: timestamp('updated_at')
+		.notNull()
+		.defaultNow()
+		.$onUpdate(() => new Date())
+});
+
+export const students = mysqlTable('students', {
+	id: int('id').autoincrement().primaryKey(),
+	nama: varchar('nama', { length: 255 }).notNull(),
+	nisn: varchar('nisn', { length: 50 }).unique(),
+	studyProgramId: int('study_program_id')
+		.notNull()
+		.references(() => studyPrograms.id, { onDelete: 'cascade' }),
+	kelas: varchar('kelas', { length: 50 }).notNull(),
+	jenisKelamin: varchar('jenis_kelamin', { length: 1 }).$type<'L' | 'P'>().notNull(),
+	tahunAjaran: varchar('tahun_ajaran', { length: 20 }),
+	createdAt: timestamp('created_at').notNull().defaultNow(),
+	updatedAt: timestamp('updated_at')
+		.notNull()
+		.defaultNow()
+		.$onUpdate(() => new Date())
+});
+
+// ==========================================
 // DEFINISI RELASI DRIZZLE
 // ==========================================
 export const newsArticlesRelations = relations(newsArticles, ({ one }) => ({
@@ -200,6 +237,25 @@ export const newsArticlesRelations = relations(newsArticles, ({ one }) => ({
 
 export const newsCategoriesRelations = relations(newsCategories, ({ many }) => ({
 	articles: many(newsArticles)
+}));
+
+export const studyProgramsRelations = relations(studyPrograms, ({ many }) => ({
+	teachers: many(teachers),
+	students: many(students)
+}));
+
+export const teachersRelations = relations(teachers, ({ one }) => ({
+	studyProgram: one(studyPrograms, {
+		fields: [teachers.studyProgramId],
+		references: [studyPrograms.id]
+	})
+}));
+
+export const studentsRelations = relations(students, ({ one }) => ({
+	studyProgram: one(studyPrograms, {
+		fields: [students.studyProgramId],
+		references: [studyPrograms.id]
+	})
 }));
 
 // Export tabel otentikasi Better Auth

@@ -66,11 +66,10 @@
 		return [
 			{ name: m.nav_home(), href: isHome ? '#beranda' : '/' },
 			{ name: m.nav_programs(), href: '/program-keahlian' },
-			{ name: m.nav_greeting(), href: `${prefix}#sambutan` },
 			{ name: m.nav_vision_mission(), href: `${prefix}#visi-misi` },
 			{ name: m.nav_news(), href: '/berita' },
 			{ name: m.nav_partner(), href: '/mitra' },
-			{ name: m.nav_contact(), href: `${prefix}#kontak` }
+			{ name: m.nav_study_groups(), href: '/rombongan-belajar' },
 		];
 	});
 
@@ -196,9 +195,6 @@
 				>
 					<IconLanguage size={15} class="text-blue-400" />
 					<span>{currentLocaleUpper}</span>
-					<span class="inline-flex items-center transition-transform duration-200 {isLangOpen ? 'rotate-180' : ''}">
-						<IconChevronDown size={14} />
-					</span>
 				</button>
 
 				{#if isLangOpen}
@@ -440,22 +436,6 @@
 							</div>
 						{/if}
 					</div>
-
-					<button
-						type="button"
-						onclick={toggleDarkMode}
-						class="inline-flex items-center justify-center p-2 rounded-lg text-xs font-bold transition-colors border cursor-pointer {isPastHero
-							? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
-							: 'bg-white/10 text-white border-white/20'}"
-						aria-label={isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
-						title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-					>
-						{#if isDark}
-							<IconSun size={15} class="text-amber-400" />
-						{:else}
-							<IconMoon size={15} class="text-sky-300" />
-						{/if}
-					</button>
 
 					<button
 						type="button"
