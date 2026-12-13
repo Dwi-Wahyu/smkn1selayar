@@ -219,7 +219,16 @@
 										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.golongan || '-'}</td>
 										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.jabatan || '-'}</td>
 									</tr>
-								{:else if rombelViewMode === 'ringkasan'}
+								{:else}
+									<tr>
+										<td colspan="7" class="px-4 py-10 text-center text-slate-500">
+											Belum ada data guru untuk ditampilkan.
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					{:else if rombelViewMode === 'ringkasan'}
 						{@const matrix = buildRombelMatrix(rombel.rombelSummaries)}
 						<table class="w-full text-sm text-left">
 							<thead class="bg-blue-600 text-white text-xs uppercase tracking-wider">
