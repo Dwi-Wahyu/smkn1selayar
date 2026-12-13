@@ -17,6 +17,7 @@
 	let { programs = [], rombelPromise }: Props = $props();
 
 	let activeTab = $state<'guru' | 'rombel'>('guru');
+	let rombelViewMode = $state<'ringkasan' | 'detail'>('ringkasan');
 	let selectedProgram = $state('');
 
 	const programOptions = $derived([
@@ -53,6 +54,39 @@
 			})
 			.slice(0, 15);
 	}
+
+	function buildRombelMatrix(list: PublicRombelSummary[]) {
+		const tingkatSet = new Set<string>();
+		const cellMap = new Map<string, number>();
+
+		for (const item of list) {
+			tingkatSet.add(item.tingkat);
+			const key = `${item.tingkat}::${item.programKode ?? ''}`;
+			cellMap.set(key, (cellMap.get(key) ?? 0) + item.jumlahRombel);
+		}
+
+		const tingkatList = Array.from(tingkatSet).sort((a, b) => Number(a) - Number(b));
+		const rows = tingkatList.map((tingkat) => {
+			const counts: Record<string, number> = {};
+			let total = 0;
+			for (const prog of programs) {
+				const val = cellMap.get(`${tingkat}::${prog.kode}`) ?? 0;
+				counts[prog.kode] = val;
+				total += val;
+			}
+			return { tingkat, counts, total };
+		});
+
+		const colTotals: Record<string, number> = {};
+		let grandTotal = 0;
+		for (const prog of programs) {
+			const sum = rows.reduce((acc, r) => acc + (r.counts[prog.kode] ?? 0), 0);
+			colTotals[prog.kode] = sum;
+			grandTotal += sum;
+		}
+
+		return { rows, colTotals, grandTotal };
+	}
 </script>
 
 <section
@@ -76,7 +110,7 @@
 			</div>
 
 			<a
-				href="/rombongan-belajar?tab={activeTab}"
+				href="/data-master?tab={activeTab}"
 				class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors self-start md:self-auto"
 			>
 				<span>Lihat Selengkapnya</span>
@@ -122,14 +156,37 @@
 					</button>
 				</div>
 
-				<div class="w-full sm:w-72">
-					<CardSelect
-						options={programOptions}
-						bind:value={selectedProgram}
-						placeholder="Semua Program Keahlian"
-						class="w-full"
-					/>
-				</div>
+				{#if activeTab === 'rombel'}
+					<div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 self-start">
+						<button
+							type="button"
+							onclick={() => (rombelViewMode = 'ringkasan')}
+							class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer {rombelViewMode === 'ringkasan'
+								? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+								: 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}"
+						>
+							Ringkasan
+						</button>
+						<button
+							type="button"
+							onclick={() => (rombelViewMode = 'detail')}
+							class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer {rombelViewMode === 'detail'
+								? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+								: 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}"
+						>
+							Detail
+						</button>
+					</div>
+				{:else}
+					<div class="w-full sm:w-72">
+						<CardSelect
+							options={programOptions}
+							bind:value={selectedProgram}
+							placeholder="Semua Program Keahlian"
+							class="w-full"
+						/>
+					</div>
+				{/if}
 			</div>
 
 			<!-- Tabel -->
@@ -162,7 +219,58 @@
 										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.golongan || '-'}</td>
 										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.jabatan || '-'}</td>
 									</tr>
+								{:else if rombelViewMode === 'ringkasan'}
+						{@const matrix = buildRombelMatrix(rombel.rombelSummaries)}
+						<table class="w-full text-sm text-left">
+							<thead class="bg-blue-600 text-white text-xs uppercase tracking-wider">
+								<tr>
+									<th class="px-4 py-3.5 text-center">Tingkat</th>
+									{#each programs as prog (prog.id)}
+										<th class="px-4 py-3.5 text-center">{prog.kode}</th>
+									{/each}
+									<th class="px-4 py-3.5 text-center bg-blue-700">Jumlah</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+								{#each matrix.rows as row (row.tingkat)}
+									<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+										<td class="px-4 py-3.5 text-center font-bold text-slate-900 dark:text-white">
+											{row.tingkat}
+										</td>
+										{#each programs as prog (prog.id)}
+											<td class="px-4 py-3.5 text-center text-slate-700 dark:text-slate-300">
+												{row.counts[prog.kode] ?? 0}
+											</td>
+										{/each}
+										<td class="px-4 py-3.5 text-center font-bold text-blue-600 dark:text-blue-400 bg-slate-50/70 dark:bg-slate-800/30">
+											{row.total}
+										</td>
+									</tr>
 								{:else}
+									<tr>
+										<td colspan={programs.length + 2} class="px-4 py-10 text-center text-slate-500">
+											Belum ada data rombongan belajar untuk ditampilkan.
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+							{#if matrix.rows.length > 0}
+								<tfoot class="bg-slate-100 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700 font-bold">
+									<tr>
+										<td class="px-4 py-3.5 text-center text-slate-900 dark:text-white">Total</td>
+										{#each programs as prog (prog.id)}
+											<td class="px-4 py-3.5 text-center text-slate-900 dark:text-white">
+												{matrix.colTotals[prog.kode] ?? 0}
+											</td>
+										{/each}
+										<td class="px-4 py-3.5 text-center text-blue-600 dark:text-blue-400">
+											{matrix.grandTotal}
+										</td>
+									</tr>
+								</tfoot>
+							{/if}
+						</table>
+					{:else}
 									<tr>
 										<td colspan="7" class="px-4 py-10 text-center text-slate-500">
 											Belum ada data guru untuk ditampilkan.
@@ -170,6 +278,57 @@
 									</tr>
 								{/each}
 							</tbody>
+						</table>
+					{:else if rombelViewMode === 'ringkasan'}
+						{@const matrix = buildRombelMatrix(rombel.rombelSummaries)}
+						<table class="w-full text-sm text-left">
+							<thead class="bg-blue-600 text-white text-xs uppercase tracking-wider">
+								<tr>
+									<th class="px-4 py-3.5 text-center">Tingkat</th>
+									{#each programs as prog (prog.id)}
+										<th class="px-4 py-3.5 text-center">{prog.kode}</th>
+									{/each}
+									<th class="px-4 py-3.5 text-center bg-blue-700">Jumlah</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+								{#each matrix.rows as row (row.tingkat)}
+									<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+										<td class="px-4 py-3.5 text-center font-bold text-slate-900 dark:text-white">
+											{row.tingkat}
+										</td>
+										{#each programs as prog (prog.id)}
+											<td class="px-4 py-3.5 text-center text-slate-700 dark:text-slate-300">
+												{row.counts[prog.kode] ?? 0}
+											</td>
+										{/each}
+										<td class="px-4 py-3.5 text-center font-bold text-blue-600 dark:text-blue-400 bg-slate-50/70 dark:bg-slate-800/30">
+											{row.total}
+										</td>
+									</tr>
+								{:else}
+									<tr>
+										<td colspan={programs.length + 2} class="px-4 py-10 text-center text-slate-500">
+											Belum ada data rombongan belajar untuk ditampilkan.
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+							{#if matrix.rows.length > 0}
+								<tfoot class="bg-slate-100 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700 font-bold">
+									<tr>
+										<td class="px-4 py-3.5 text-center text-slate-900 dark:text-white">Total</td>
+										{#each programs as prog (prog.id)}
+											<td class="px-4 py-3.5 text-center text-slate-900 dark:text-white">
+												{matrix.colTotals[prog.kode] ?? 0}
+											</td>
+										{/each}
+										<td class="px-4 py-3.5 text-center text-blue-600 dark:text-blue-400">
+											{matrix.grandTotal}
+										</td>
+									</tr>
+								</tfoot>
+							{/if}
 						</table>
 					{:else}
 						{@const rows = getFilteredRombel(rombel.rombelSummaries)}
@@ -200,7 +359,58 @@
 										</td>
 										<td class="px-4 py-3 text-center text-slate-600 dark:text-slate-300">{row.tahunAjaran || '-'}</td>
 									</tr>
+								{:else if rombelViewMode === 'ringkasan'}
+						{@const matrix = buildRombelMatrix(rombel.rombelSummaries)}
+						<table class="w-full text-sm text-left">
+							<thead class="bg-blue-600 text-white text-xs uppercase tracking-wider">
+								<tr>
+									<th class="px-4 py-3.5 text-center">Tingkat</th>
+									{#each programs as prog (prog.id)}
+										<th class="px-4 py-3.5 text-center">{prog.kode}</th>
+									{/each}
+									<th class="px-4 py-3.5 text-center bg-blue-700">Jumlah</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+								{#each matrix.rows as row (row.tingkat)}
+									<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+										<td class="px-4 py-3.5 text-center font-bold text-slate-900 dark:text-white">
+											{row.tingkat}
+										</td>
+										{#each programs as prog (prog.id)}
+											<td class="px-4 py-3.5 text-center text-slate-700 dark:text-slate-300">
+												{row.counts[prog.kode] ?? 0}
+											</td>
+										{/each}
+										<td class="px-4 py-3.5 text-center font-bold text-blue-600 dark:text-blue-400 bg-slate-50/70 dark:bg-slate-800/30">
+											{row.total}
+										</td>
+									</tr>
 								{:else}
+									<tr>
+										<td colspan={programs.length + 2} class="px-4 py-10 text-center text-slate-500">
+											Belum ada data rombongan belajar untuk ditampilkan.
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+							{#if matrix.rows.length > 0}
+								<tfoot class="bg-slate-100 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700 font-bold">
+									<tr>
+										<td class="px-4 py-3.5 text-center text-slate-900 dark:text-white">Total</td>
+										{#each programs as prog (prog.id)}
+											<td class="px-4 py-3.5 text-center text-slate-900 dark:text-white">
+												{matrix.colTotals[prog.kode] ?? 0}
+											</td>
+										{/each}
+										<td class="px-4 py-3.5 text-center text-blue-600 dark:text-blue-400">
+											{matrix.grandTotal}
+										</td>
+									</tr>
+								</tfoot>
+							{/if}
+						</table>
+					{:else}
 									<tr>
 										<td colspan="6" class="px-4 py-10 text-center text-slate-500">
 											Belum ada data rombongan belajar untuk ditampilkan.

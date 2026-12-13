@@ -45,7 +45,7 @@
 			{ name: m.nav_programs(), href: '/program-keahlian' },
 			{ name: m.nav_news(), href: '/berita' },
 			{ name: m.nav_partner(), href: '/mitra' },
-			{ name: m.nav_study_groups(), href: '/rombongan-belajar' },
+			{ name: m.nav_study_groups(), href: '/data-master' },
 		];
 	});
 
