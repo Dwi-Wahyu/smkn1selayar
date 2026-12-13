@@ -1,19 +1,20 @@
 import type { PageLoad } from './$types.js';
 import { PAGE_LIMIT_OPTIONS } from '#lib/utils/rombongan-belajar.js';
-import type { PublicTeacher, PublicStudent } from '../+page.js';
+import type { PublicTeacher, PublicRombelSummary } from '../+page.js';
 
 export interface PaginatedRombelData {
-	tab: 'guru' | 'murid';
+	tab: 'guru' | 'rombel';
 	page: number;
 	limit: number;
 	total: number;
 	totalPages: number;
 	teachers: PublicTeacher[];
-	students: PublicStudent[];
+	rombelSummaries: PublicRombelSummary[];
 }
 
 export const load: PageLoad = ({ data, url, fetch }) => {
-	const tab = url.searchParams.get('tab') === 'murid' ? 'murid' : 'guru';
+	const rawTab = url.searchParams.get('tab');
+	const tab = rawTab === 'rombel' || rawTab === 'murid' ? 'rombel' : 'guru';
 	const search = (url.searchParams.get('q') ?? '').trim();
 	const programFilter = (url.searchParams.get('program') ?? '').trim();
 	const rawLimit = Number(url.searchParams.get('limit') ?? 10);
@@ -33,7 +34,7 @@ export const load: PageLoad = ({ data, url, fetch }) => {
 	const rombelPromise: Promise<PaginatedRombelData> = fetch(
 		`/api/rombongan-belajar?${params.toString()}`
 	).then(async (res) => {
-		if (!res.ok) throw new Error('Gagal memuat data rombongan belajar');
+		if (!res.ok) throw new Error('Gagal memuat data master');
 		return (await res.json()) as PaginatedRombelData;
 	});
 

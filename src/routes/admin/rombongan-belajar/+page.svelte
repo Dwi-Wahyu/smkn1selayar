@@ -15,11 +15,7 @@
 		ConfirmModal
 	} from '#lib/components/index.js';
 	import { toast } from '#lib/utils/toast.svelte.js';
-	import {
-		formatJenisKelamin,
-		JENIS_KELAMIN_OPTIONS,
-		PAGE_LIMIT_OPTIONS
-	} from '#lib/utils/rombongan-belajar.js';
+	import { PAGE_LIMIT_OPTIONS } from '#lib/utils/rombongan-belajar.js';
 	import {
 		IconUsersGroup,
 		IconPlus,
@@ -66,15 +62,16 @@
 		jabatan: ''
 	});
 
-	let studentForm = $state({
+	let rombelForm = $state({
 		id: 0,
-		nama: '',
-		nisn: '',
 		studyProgramId: '',
-		kelas: '',
-		jenisKelamin: 'L',
+		tingkat: '10',
+		jumlahRombel: '0',
+		jumlahMurid: '0',
 		tahunAjaran: '2025/2026'
 	});
+
+	const startIndex = $derived((data.page - 1) * data.limit);
 
 	let lastForm: unknown = null;
 	$effect(() => {
@@ -114,7 +111,7 @@
 		goto(buildUrl({ page }), { reset: false });
 	}
 
-	function switchTab(target: 'guru' | 'murid') {
+	function switchTab(target: 'guru' | 'rombel') {
 		importErrors = [];
 		goto(buildUrl({ tab: target, q: '', program: '', page: 1 }), { reset: false });
 	}
@@ -131,13 +128,12 @@
 				jabatan: ''
 			};
 		} else {
-			studentForm = {
+			rombelForm = {
 				id: 0,
-				nama: '',
-				nisn: '',
 				studyProgramId: data.programs[0] ? String(data.programs[0].id) : '',
-				kelas: '',
-				jenisKelamin: 'L',
+				tingkat: '10',
+				jumlahRombel: '1',
+				jumlahMurid: '0',
 				tahunAjaran: '2025/2026'
 			};
 		}
@@ -157,15 +153,14 @@
 		isModalOpen = true;
 	}
 
-	function openEditStudent(row: (typeof data.students)[number]) {
-		studentForm = {
+	function openEditRombel(row: (typeof data.rombelSummaries)[number]) {
+		rombelForm = {
 			id: row.id,
-			nama: row.nama,
-			nisn: row.nisn ?? '',
 			studyProgramId: String(row.studyProgramId),
-			kelas: row.kelas,
-			jenisKelamin: row.jenisKelamin,
-			tahunAjaran: row.tahunAjaran ?? ''
+			tingkat: row.tingkat,
+			jumlahRombel: String(row.jumlahRombel),
+			jumlahMurid: String(row.jumlahMurid),
+			tahunAjaran: row.tahunAjaran ?? '2025/2026'
 		};
 		isModalOpen = true;
 	}
@@ -227,17 +222,18 @@
 		}))
 	]);
 
-	const studentProgramOptions = $derived(
+	const rombelProgramOptions = $derived(
 		data.programs.map((prog) => ({
 			value: String(prog.id),
 			label: `${prog.kode} - ${prog.nama}`
 		}))
 	);
 
-	const genderOptions = JENIS_KELAMIN_OPTIONS.map((opt) => ({
-		value: opt.value,
-		label: opt.label
-	}));
+	const tingkatOptions = [
+		{ value: '10', label: 'Kelas 10' },
+		{ value: '11', label: 'Kelas 11' },
+		{ value: '12', label: 'Kelas 12' }
+	];
 
 	const limitOptions = PAGE_LIMIT_OPTIONS.map((opt) => ({
 		value: String(opt),
@@ -246,7 +242,7 @@
 </script>
 
 <svelte:head>
-	<title>Rombongan Belajar - Admin SMKN 1 Selayar</title>
+	<title>Data Master - Admin SMKN 1 Selayar</title>
 </svelte:head>
 
 <div class="space-y-6">
@@ -257,7 +253,7 @@
 				<IconUsersGroup size={28} stroke={2} />
 			</div>
 			<div>
-				<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Rombongan Belajar</h1>
+				<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Data Master</h1>
 				
 		<div class="flex flex-wrap items-center gap-2">
 			<a href="/api/rombongan-belajar/excel?type={data.tab}&mode=template">
@@ -294,7 +290,7 @@
 
 			<Button variant="primary" size="sm" class="gap-1.5" onclick={openCreateModal}>
 				<IconPlus size={16} />
-				<span>Tambah {data.tab === 'guru' ? 'Guru' : 'Murid'}</span>
+				<span>Tambah {data.tab === 'guru' ? 'Guru' : 'Rombel'}</span>
 			</Button>
 		</div>
 			</div>
@@ -326,12 +322,12 @@
 		</button>
 		<button
 			type="button"
-			onclick={() => switchTab('murid')}
-			class="px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer {data.tab === 'murid'
+			onclick={() => switchTab('rombel')}
+			class="px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer {data.tab === 'rombel'
 				? 'border-blue-600 text-blue-600 dark:text-blue-400'
 				: 'border-transparent text-gray-500 hover:text-gray-800 dark:text-gray-400'}"
 		>
-			Data Murid
+			Rombongan Belajar
 		</button>
 	</div>
 
@@ -339,7 +335,7 @@
 	<Card>
 		<CardHeader>
 			<CardTitle>
-				{data.tab === 'guru' ? 'Daftar Guru' : 'Daftar Murid'} ({data.total})
+				{data.tab === 'guru' ? 'Daftar Guru' : 'Daftar Rombongan Belajar'} ({data.total})
 			</CardTitle>
 			<CardDescription>
 				Gunakan filter program keahlian dan pencarian untuk menyaring data.
@@ -357,7 +353,7 @@
 				>
 					<Input
 						label="Pencarian"
-						placeholder={data.tab === 'guru' ? 'Cari nama, NIP, jabatan...' : 'Cari nama, NISN, kelas...'}
+						placeholder={data.tab === 'guru' ? 'Cari nama, NIP/NPPPK, mapel...' : 'Cari program keahlian atau tingkat...'}
 						bind:value={searchInput}
 					/>
 					<div class="self-end">
@@ -398,11 +394,11 @@
 							<tr>
 								<th class="px-4 py-3 rounded-l-lg w-12">No</th>
 								<th class="px-4 py-3">Nama Lengkap</th>
-								<th class="px-4 py-3">NIP</th>
+								<th class="px-4 py-3">NIP/NPPPK</th>
 								<th class="px-4 py-3">Program Keahlian</th>
 								<th class="px-4 py-3">Pangkat</th>
 								<th class="px-4 py-3">Golongan</th>
-								<th class="px-4 py-3">Jabatan</th>
+								<th class="px-4 py-3">Mapel</th>
 								<th class="px-4 py-3 rounded-r-lg text-right">Aksi</th>
 							</tr>
 						</thead>
@@ -455,44 +451,44 @@
 						<thead class="bg-gray-50 dark:bg-gray-800/80 text-gray-500 dark:text-gray-400 uppercase text-xs">
 							<tr>
 								<th class="px-4 py-3 rounded-l-lg w-12">No</th>
-								<th class="px-4 py-3">Nama Lengkap</th>
-								<th class="px-4 py-3">NISN</th>
 								<th class="px-4 py-3">Program Keahlian</th>
-								<th class="px-4 py-3">Kelas</th>
-								<th class="px-4 py-3">Jenis Kelamin</th>
-								<th class="px-4 py-3">Tahun Ajaran</th>
+								<th class="px-4 py-3 text-center">Tingkat</th>
+								<th class="px-4 py-3 text-center">Jumlah Rombel</th>
+								<th class="px-4 py-3 text-center">Jumlah Murid</th>
+								<th class="px-4 py-3 text-center">Tahun Ajaran</th>
 								<th class="px-4 py-3 rounded-r-lg text-right">Aksi</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-							{#each data.students as row, idx (row.id)}
+							{#each data.rombelSummaries as row, idx (row.id)}
 								<tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/40 transition-colors">
 									<td class="px-4 py-3 text-gray-500">{startIndex + idx + 1}</td>
-									<td class="px-4 py-3 font-semibold text-gray-900 dark:text-white">{row.nama}</td>
-									<td class="px-4 py-3 text-gray-600 dark:text-gray-300">{row.nisn || '-'}</td>
 									<td class="px-4 py-3">
-										<Badge variant="info">{row.programNama}</Badge>
+										<Badge variant="info">{row.programKode} - {row.programNama}</Badge>
 									</td>
-									<td class="px-4 py-3 text-gray-600 dark:text-gray-300">{row.kelas}</td>
-									<td class="px-4 py-3 text-gray-600 dark:text-gray-300">
-										{formatJenisKelamin(row.jenisKelamin)}
+									<td class="px-4 py-3 text-center text-gray-600 dark:text-gray-300">Kelas {row.tingkat}</td>
+									<td class="px-4 py-3 text-center font-semibold text-blue-600 dark:text-blue-400">
+										{row.jumlahRombel}
 									</td>
-									<td class="px-4 py-3 text-gray-600 dark:text-gray-300">{row.tahunAjaran || '-'}</td>
+									<td class="px-4 py-3 text-center font-semibold text-gray-900 dark:text-white">
+										{row.jumlahMurid}
+									</td>
+									<td class="px-4 py-3 text-center text-gray-600 dark:text-gray-300">{row.tahunAjaran || '-'}</td>
 									<td class="px-4 py-3 text-right whitespace-nowrap">
 										<div class="inline-flex items-center gap-1">
 											<button
 												type="button"
-												onclick={() => openEditStudent(row)}
+												onclick={() => openEditRombel(row)}
 												class="p-1.5 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer"
-												title="Sunting Murid"
+												title="Sunting Rombongan Belajar"
 											>
 												<IconEdit size={18} />
 											</button>
 											<button
 												type="button"
-												onclick={() => openDeleteModal(row.id, row.nama)}
+												onclick={() => openDeleteModal(row.id, `${row.programKode} - Kelas ${row.tingkat}`)}
 												class="p-1.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
-												title="Hapus Murid"
+												title="Hapus Rombongan Belajar"
 											>
 												<IconTrash size={18} />
 											</button>
@@ -501,8 +497,8 @@
 								</tr>
 							{:else}
 								<tr>
-									<td colspan="8" class="px-4 py-10 text-center text-gray-500">
-										Belum ada data murid yang sesuai filter.
+									<td colspan="7" class="px-4 py-10 text-center text-gray-500">
+										Belum ada data rombongan belajar yang sesuai filter.
 									</td>
 								</tr>
 							{/each}
@@ -572,7 +568,7 @@
 						{#if data.tab === 'guru'}
 							{teacherForm.id ? 'Sunting Data Guru' : 'Tambah Data Guru'}
 						{:else}
-							{studentForm.id ? 'Sunting Data Murid' : 'Tambah Data Murid'}
+							{rombelForm.id ? 'Sunting Rombongan Belajar' : 'Tambah Rombongan Belajar'}
 						{/if}
 					</h3>
 				</div>
@@ -614,18 +610,18 @@
 					<Input
 						id="nip"
 						name="nip"
-						label="NIP"
+						label="NIP/NPPPK"
 						bind:value={teacherForm.nip}
 						error={errors.nip}
 					/>
 
 					<div>
-						<input type="hidden" name="studyProgramId" value={studentForm.studyProgramId} />
+						<input type="hidden" name="studyProgramId" value={teacherForm.studyProgramId} />
 						<CardSelect
 							id="studyProgramId"
 							label="Program Keahlian"
-							options={studentProgramOptions}
-							bind:value={studentForm.studyProgramId}
+							options={teacherProgramOptions}
+							bind:value={teacherForm.studyProgramId}
 							placeholder="Pilih Program Keahlian"
 							class="w-full"
 						/>
@@ -656,7 +652,7 @@
 					<Input
 						id="jabatan"
 						name="jabatan"
-						label="Jabatan"
+						label="Mapel"
 						bind:value={teacherForm.jabatan}
 						error={errors.jabatan}
 					/>
@@ -673,7 +669,7 @@
 			{:else}
 				<form
 					method="post"
-					action="?/saveStudent"
+					action="?/saveRombel"
 					use:enhance={() => {
 						isSubmitting = true;
 						return async ({ update }) => {
@@ -683,34 +679,17 @@
 					}}
 					class="space-y-4"
 				>
-					{#if studentForm.id}
-						<input type="hidden" name="id" value={studentForm.id} />
+					{#if rombelForm.id}
+						<input type="hidden" name="id" value={rombelForm.id} />
 					{/if}
 
-					<Input
-						id="nama"
-						name="nama"
-						label="Nama Lengkap"
-						bind:value={studentForm.nama}
-						error={errors.nama}
-						required
-					/>
-
-					<Input
-						id="nisn"
-						name="nisn"
-						label="NISN"
-						bind:value={studentForm.nisn}
-						error={errors.nisn}
-					/>
-
 					<div>
-						<input type="hidden" name="studyProgramId" value={teacherForm.studyProgramId} />
+						<input type="hidden" name="studyProgramId" value={rombelForm.studyProgramId} />
 						<CardSelect
 							id="studyProgramId"
 							label="Program Keahlian"
-							options={teacherProgramOptions}
-							bind:value={teacherForm.studyProgramId}
+							options={rombelProgramOptions}
+							bind:value={rombelForm.studyProgramId}
 							placeholder="Pilih Program Keahlian"
 							class="w-full"
 						/>
@@ -721,32 +700,42 @@
 						{/if}
 					</div>
 
+					<div>
+						<input type="hidden" name="tingkat" value={rombelForm.tingkat} />
+						<CardSelect
+							id="tingkat"
+							label="Tingkat Kelas"
+							options={tingkatOptions}
+							bind:value={rombelForm.tingkat}
+							placeholder="Pilih Tingkat Kelas"
+							class="w-full"
+						/>
+						{#if errors.tingkat}
+							<p class="mt-1.5 text-xs text-red-600 dark:text-red-400 font-medium">
+								{errors.tingkat}
+							</p>
+						{/if}
+					</div>
+
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<Input
-							id="kelas"
-							name="kelas"
-							label="Kelas"
-							placeholder="Contoh: X TKJ 1"
-							bind:value={studentForm.kelas}
-							error={errors.kelas}
+							id="jumlahRombel"
+							name="jumlahRombel"
+							type="number"
+							label="Jumlah Rombel"
+							bind:value={rombelForm.jumlahRombel}
+							error={errors.jumlahRombel}
 							required
 						/>
-						<div>
-							<input type="hidden" name="jenisKelamin" value={studentForm.jenisKelamin} />
-							<CardSelect
-								id="jenisKelamin"
-								label="Jenis Kelamin"
-								options={genderOptions}
-								bind:value={studentForm.jenisKelamin}
-								placeholder="Pilih Jenis Kelamin"
-								class="w-full"
-							/>
-							{#if errors.jenisKelamin}
-								<p class="mt-1.5 text-xs text-red-600 dark:text-red-400 font-medium">
-									{errors.jenisKelamin}
-								</p>
-							{/if}
-						</div>
+						<Input
+							id="jumlahMurid"
+							name="jumlahMurid"
+							type="number"
+							label="Jumlah Murid"
+							bind:value={rombelForm.jumlahMurid}
+							error={errors.jumlahMurid}
+							required
+						/>
 					</div>
 
 					<Input
@@ -754,7 +743,7 @@
 						name="tahunAjaran"
 						label="Tahun Ajaran"
 						placeholder="Contoh: 2025/2026"
-						bind:value={studentForm.tahunAjaran}
+						bind:value={rombelForm.tahunAjaran}
 						error={errors.tahunAjaran}
 					/>
 
@@ -763,7 +752,7 @@
 							Batal
 						</Button>
 						<Button variant="primary" type="submit" loading={isSubmitting}>
-							{studentForm.id ? 'Perbarui Data' : 'Simpan Data'}
+							{rombelForm.id ? 'Perbarui Data' : 'Simpan Data'}
 						</Button>
 					</div>
 				</form>
@@ -775,7 +764,7 @@
 <!-- Delete Confirmation Modal -->
 <form
 	method="post"
-	action={data.tab === 'guru' ? '?/deleteTeacher' : '?/deleteStudent'}
+	action={data.tab === 'guru' ? '?/deleteTeacher' : '?/deleteRombel'}
 	id="deleteRombelForm"
 	use:enhance
 >
@@ -784,7 +773,7 @@
 
 <ConfirmModal
 	isOpen={isDeleteModalOpen}
-	title={`Hapus Data ${data.tab === 'guru' ? 'Guru' : 'Murid'}?`}
+	title={`Hapus Data ${data.tab === 'guru' ? 'Guru' : 'Rombongan Belajar'}?`}
 	description={`Apakah Anda yakin ingin menghapus "${deleteName}"? Data yang dihapus tidak dapat dipulihkan kembali.`}
 	confirmText="Ya, Hapus"
 	onConfirm={() => {

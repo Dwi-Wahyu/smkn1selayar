@@ -3,8 +3,6 @@ import { auth } from '#lib/server/auth.ts';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { redirect } from '@sveltejs/kit';
 import { type Handle, type HandleServerError, sequence } from '@sveltejs/kit/hooks';
-import { getTextDirection } from '#lib/paraglide/runtime.js';
-import { paraglideMiddleware } from '#lib/paraglide/server.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -56,12 +54,6 @@ const handleDynamicUploads: Handle = async ({ event, resolve }) => {
 	return resolve(event);
 };
 
-const handleParaglide: Handle = ({ event, resolve }) => paraglideMiddleware(event.request, ({ request, locale }) => {
-	return resolve({ ...event, request }, {
-		transformPageChunk: ({ html }) => html.replace('%paraglide.lang%', locale).replace('%paraglide.dir%', getTextDirection(locale))
-	});
-});
-
 const handleBetterAuth: Handle = async ({ event, resolve }) => {
 	const session = await auth.api.getSession({ headers: event.request.headers });
 
@@ -95,7 +87,6 @@ const handleCacheHeaders: Handle = async ({ event, resolve }) => {
 
 export const handle: Handle = sequence(
 	handleDynamicUploads,
-	handleParaglide,
 	handleBetterAuth,
 	handleCacheHeaders
 );

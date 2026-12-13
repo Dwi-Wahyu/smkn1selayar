@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { IconTarget, IconCompass, IconAward } from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/messages.js';
 
 	interface Profile {
 		visi?: string | null;

@@ -29,6 +29,7 @@
 		"seed:programs": "bun run src/lib/server/db/seeds/programs.ts",
 		"seed:partners": "bun run src/lib/server/db/seeds/partners.ts",
 		"seed:rombongan-belajar": "bun run src/lib/server/db/seeds/rombongan-belajar.ts",
+		"seed:clean-rombel": "bun run src/lib/server/db/seeds/clean-rombongan-belajar.ts",
 		"optimize:images": "bun run src/lib/server/db/seeds/optimize-assets.ts",
 		"auth:schema": "auth generate --config src/lib/server/auth.ts --output src/lib/server/db/auth.schema.ts --yes"
 	},

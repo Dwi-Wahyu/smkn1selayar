@@ -4,9 +4,9 @@
 	import { IconSearch, IconChevronLeft, IconChevronRight } from '@tabler/icons-svelte';
 	import Navbar from '#lib/components/landing/Navbar.svelte';
 	import Footer from '#lib/components/landing/Footer.svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/messages.js';
 	import { CardSelect, Input, Button } from '#lib/components/index.js';
-	import { formatJenisKelamin, PAGE_LIMIT_OPTIONS } from '#lib/utils/rombongan-belajar.js';
+	import { PAGE_LIMIT_OPTIONS } from '#lib/utils/rombongan-belajar.js';
 
 	let { data }: { data: PageData } = $props();
 
@@ -41,7 +41,7 @@
 		goto(buildUrl({ page }), { reset: false });
 	}
 
-	function switchTab(target: 'guru' | 'murid') {
+	function switchTab(target: 'guru' | 'rombel') {
 		goto(buildUrl({ tab: target, q: '', program: '', page: 1 }), { reset: false });
 	}
 
@@ -63,7 +63,7 @@
 </script>
 
 <svelte:head>
-	<title>Rombongan Belajar - {data.profile?.namaSekolah || 'SMKN 1 Selayar'}</title>
+	<title>Data Master - {data.profile?.namaSekolah || 'SMKN 1 Selayar'}</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
@@ -77,15 +77,15 @@
 				<nav class="flex items-center gap-1.5 text-xs text-slate-400 mb-6" aria-label="Breadcrumb">
 					<a href="/" class="hover:text-white transition-colors">{m.nav_home()}</a>
 					<IconChevronRight size={14} class="text-slate-500" />
-					<span class="text-blue-400 font-semibold">Rombongan Belajar</span>
+					<span class="text-blue-400 font-semibold">Data Master</span>
 				</nav>
 
 				<div class="max-w-3xl space-y-3">
 					<h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-						Rombongan Belajar
+						Data Master
 					</h1>
 					<p class="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-						Daftar lengkap tenaga pendidik dan peserta didik berdasarkan program keahlian di {data.profile?.namaSekolah || 'SMKN 1 Selayar'}.
+						Daftar lengkap tenaga pendidik dan rangkuman rombongan belajar berdasarkan program keahlian di {data.profile?.namaSekolah || 'SMKN 1 Selayar'}.
 					</p>
 				</div>
 			</div>
@@ -105,12 +105,12 @@
 				</button>
 				<button
 					type="button"
-					onclick={() => switchTab('murid')}
-					class="px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer {data.tab === 'murid'
+					onclick={() => switchTab('rombel')}
+					class="px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer {data.tab === 'rombel'
 						? 'border-blue-600 text-blue-600 dark:text-blue-400'
 						: 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'}"
 				>
-					Data Murid
+					Rombongan Belajar
 				</button>
 			</div>
 
@@ -125,7 +125,7 @@
 				>
 					<Input
 						label="Pencarian"
-						placeholder={data.tab === 'guru' ? 'Cari nama, NIP, jabatan...' : 'Cari nama atau kelas...'}
+						placeholder={data.tab === 'guru' ? 'Cari nama, NIP/NPPPK, mapel...' : 'Cari program keahlian atau tingkat...'}
 						bind:value={searchInput}
 					/>
 					<div class="self-end">
@@ -175,11 +175,11 @@
 									<tr>
 										<th class="px-4 py-3.5 w-12 text-center">No</th>
 										<th class="px-4 py-3.5">Nama Lengkap</th>
-										<th class="px-4 py-3.5">NIP</th>
+										<th class="px-4 py-3.5">NIP/NPPPK</th>
 										<th class="px-4 py-3.5">Program Keahlian</th>
 										<th class="px-4 py-3.5">Pangkat</th>
 										<th class="px-4 py-3.5">Golongan</th>
-										<th class="px-4 py-3.5">Jabatan</th>
+										<th class="px-4 py-3.5">Mapel</th>
 									</tr>
 								</thead>
 								<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -209,31 +209,33 @@
 								<thead class="bg-blue-600 text-white text-xs uppercase tracking-wider">
 									<tr>
 										<th class="px-4 py-3.5 w-12 text-center">No</th>
-										<th class="px-4 py-3.5">Nama Lengkap</th>
 										<th class="px-4 py-3.5">Program Keahlian</th>
-										<th class="px-4 py-3.5">Kelas</th>
-										<th class="px-4 py-3.5">Jenis Kelamin</th>
-										<th class="px-4 py-3.5">Tahun Ajaran</th>
+										<th class="px-4 py-3.5 text-center">Tingkat</th>
+										<th class="px-4 py-3.5 text-center">Jumlah Rombel</th>
+										<th class="px-4 py-3.5 text-center">Jumlah Murid</th>
+										<th class="px-4 py-3.5 text-center">Tahun Ajaran</th>
 									</tr>
 								</thead>
 								<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-									{#each rombel.students as row, idx (row.id)}
+									{#each rombel.rombelSummaries as row, idx (row.id)}
 										<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
 											<td class="px-4 py-3 text-center text-slate-500">{startIndex + idx + 1}</td>
-											<td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">{row.nama}</td>
-											<td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+											<td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">
 												{row.programKode} - {row.programNama}
 											</td>
-											<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.kelas}</td>
-											<td class="px-4 py-3 text-slate-600 dark:text-slate-300">
-												{formatJenisKelamin(row.jenisKelamin)}
+											<td class="px-4 py-3 text-center text-slate-600 dark:text-slate-300">Kelas {row.tingkat}</td>
+											<td class="px-4 py-3 text-center font-semibold text-blue-600 dark:text-blue-400">
+												{row.jumlahRombel}
 											</td>
-											<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.tahunAjaran || '-'}</td>
+											<td class="px-4 py-3 text-center font-semibold text-slate-800 dark:text-slate-200">
+												{row.jumlahMurid}
+											</td>
+											<td class="px-4 py-3 text-center text-slate-600 dark:text-slate-300">{row.tahunAjaran || '-'}</td>
 										</tr>
 									{:else}
 										<tr>
 											<td colspan="6" class="px-4 py-10 text-center text-slate-500">
-												Data murid tidak ditemukan.
+												Data rombongan belajar tidak ditemukan.
 											</td>
 										</tr>
 									{/each}

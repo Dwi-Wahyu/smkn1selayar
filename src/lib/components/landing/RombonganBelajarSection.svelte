@@ -1,9 +1,7 @@
 <script lang="ts">
 	import { IconUsersGroup, IconArrowRight } from '@tabler/icons-svelte';
-	import { Select } from '#lib/components/index.js';
 	import { CardSelect } from '#lib/components/index.js';
-	import { formatJenisKelamin } from '#lib/utils/rombongan-belajar.js';
-	import type { LandingRombelData, PublicTeacher, PublicStudent } from '../../../routes/+page.js';
+	import type { LandingRombelData, PublicTeacher, PublicRombelSummary } from '../../../routes/+page.js';
 
 	interface StudyProgram {
 		id: number;
@@ -18,7 +16,7 @@
 
 	let { programs = [], rombelPromise }: Props = $props();
 
-	let activeTab = $state<'guru' | 'murid'>('guru');
+	let activeTab = $state<'guru' | 'rombel'>('guru');
 	let selectedProgram = $state('');
 
 	const programOptions = $derived([
@@ -30,9 +28,9 @@
 		}))
 	]);
 
-	function switchTab(tab: 'guru' | 'murid') {
+	function switchTab(tab: 'guru' | 'rombel') {
 		activeTab = tab;
-		if (tab === 'murid' && selectedProgram === 'umum') {
+		if (tab === 'rombel' && selectedProgram === 'umum') {
 			selectedProgram = '';
 		}
 	}
@@ -47,13 +45,13 @@
 			.slice(0, 10);
 	}
 
-	function getFilteredStudents(list: PublicStudent[]) {
+	function getFilteredRombel(list: PublicRombelSummary[]) {
 		return list
 			.filter((s) => {
 				if (!selectedProgram) return true;
 				return String(s.studyProgramId) === selectedProgram;
 			})
-			.slice(0, 10);
+			.slice(0, 15);
 	}
 </script>
 
@@ -67,13 +65,13 @@
 			<div class="space-y-2">
 				<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
 					<IconUsersGroup size={15} />
-					<span>Rombongan Belajar</span>
+					<span>Data Master</span>
 				</div>
 				<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-					Data Pendidik & Peserta Didik
+					Data Pendidik & Rombongan Belajar
 				</h2>
 				<p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-					Daftar tenaga pendidik dan peserta didik berdasarkan program keahlian di lingkungan sekolah.
+					Daftar tenaga pendidik dan rangkuman rombongan belajar berdasarkan program keahlian di lingkungan sekolah.
 				</p>
 			</div>
 
@@ -115,12 +113,12 @@
 					</button>
 					<button
 						type="button"
-						onclick={() => switchTab('murid')}
-						class="px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer {activeTab === 'murid'
+						onclick={() => switchTab('rombel')}
+						class="px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer {activeTab === 'rombel'
 							? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
 							: 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}"
 					>
-						Data Murid ({rombel.students.length})
+						Rombongan Belajar ({rombel.rombelSummaries.reduce((acc, r) => acc + r.jumlahRombel, 0)} Rombel)
 					</button>
 				</div>
 
@@ -144,11 +142,11 @@
 								<tr>
 									<th class="px-4 py-3.5 w-12 text-center">No</th>
 									<th class="px-4 py-3.5">Nama Lengkap</th>
-									<th class="px-4 py-3.5">NIP</th>
+									<th class="px-4 py-3.5">NIP/NPPPK</th>
 									<th class="px-4 py-3.5">Program Keahlian</th>
 									<th class="px-4 py-3.5">Pangkat</th>
 									<th class="px-4 py-3.5">Golongan</th>
-									<th class="px-4 py-3.5">Jabatan</th>
+									<th class="px-4 py-3.5">Mapel</th>
 								</tr>
 							</thead>
 							<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -174,36 +172,38 @@
 							</tbody>
 						</table>
 					{:else}
-						{@const rows = getFilteredStudents(rombel.students)}
+						{@const rows = getFilteredRombel(rombel.rombelSummaries)}
 						<table class="w-full text-sm text-left">
 							<thead class="bg-blue-600 text-white text-xs uppercase tracking-wider">
 								<tr>
 									<th class="px-4 py-3.5 w-12 text-center">No</th>
-									<th class="px-4 py-3.5">Nama Lengkap</th>
 									<th class="px-4 py-3.5">Program Keahlian</th>
-									<th class="px-4 py-3.5">Kelas</th>
-									<th class="px-4 py-3.5">Jenis Kelamin</th>
-									<th class="px-4 py-3.5">Tahun Ajaran</th>
+									<th class="px-4 py-3.5 text-center">Tingkat</th>
+									<th class="px-4 py-3.5 text-center">Jumlah Rombel</th>
+									<th class="px-4 py-3.5 text-center">Jumlah Murid</th>
+									<th class="px-4 py-3.5 text-center">Tahun Ajaran</th>
 								</tr>
 							</thead>
 							<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
 								{#each rows as row, idx (row.id)}
 									<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
 										<td class="px-4 py-3 text-center text-slate-500">{idx + 1}</td>
-										<td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">{row.nama}</td>
-										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+										<td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">
 											{row.programKode} - {row.programNama}
 										</td>
-										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.kelas}</td>
-										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">
-											{formatJenisKelamin(row.jenisKelamin)}
+										<td class="px-4 py-3 text-center text-slate-600 dark:text-slate-300">Kelas {row.tingkat}</td>
+										<td class="px-4 py-3 text-center font-semibold text-blue-600 dark:text-blue-400">
+											{row.jumlahRombel}
 										</td>
-										<td class="px-4 py-3 text-slate-600 dark:text-slate-300">{row.tahunAjaran || '-'}</td>
+										<td class="px-4 py-3 text-center font-semibold text-slate-800 dark:text-slate-200">
+											{row.jumlahMurid}
+										</td>
+										<td class="px-4 py-3 text-center text-slate-600 dark:text-slate-300">{row.tahunAjaran || '-'}</td>
 									</tr>
 								{:else}
 									<tr>
 										<td colspan="6" class="px-4 py-10 text-center text-slate-500">
-											Belum ada data murid untuk ditampilkan.
+											Belum ada data rombongan belajar untuk ditampilkan.
 										</td>
 									</tr>
 								{/each}

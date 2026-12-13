@@ -3,8 +3,7 @@
 	import Navbar from '#lib/components/landing/Navbar.svelte';
 	import Footer from '#lib/components/landing/Footer.svelte';
 	import CardSelect from '#lib/components/ui/CardSelect.svelte';
-	import { m } from '#lib/paraglide/messages.js';
-	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { m } from '#lib/messages.js';
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconSearch,
@@ -85,8 +84,7 @@
 	function formatDate(val: string | Date | null | undefined): string {
 		if (!val) return '';
 		const d = new Date(val);
-		const loc = getLocale() === 'en' ? 'en-US' : 'id-ID';
-		return d.toLocaleDateString(loc, {
+		return d.toLocaleDateString('id-ID', {
 			day: 'numeric',
 			month: 'short',
 			year: 'numeric'

@@ -7,7 +7,7 @@
 	} from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import CardSelect from '#lib/components/ui/CardSelect.svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/messages.js';
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface Article {

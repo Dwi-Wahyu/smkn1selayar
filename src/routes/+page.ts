@@ -12,29 +12,29 @@ export interface PublicTeacher {
 	jabatan: string | null;
 }
 
-export interface PublicStudent {
+export interface PublicRombelSummary {
 	id: number;
-	nama: string;
 	studyProgramId: number;
 	programNama: string | null;
 	programKode: string | null;
-	kelas: string;
-	jenisKelamin: 'L' | 'P';
+	tingkat: string;
+	jumlahRombel: number;
+	jumlahMurid: number;
 	tahunAjaran: string | null;
 }
 
 export interface LandingRombelData {
 	teachers: PublicTeacher[];
-	students: PublicStudent[];
+	rombelSummaries: PublicRombelSummary[];
 }
 
 export const load: PageLoad = ({ data, fetch }) => {
 	const rombelPromise: Promise<LandingRombelData> = fetch('/api/rombongan-belajar?mode=landing')
 		.then(async (res) => {
-			if (!res.ok) throw new Error('Gagal memuat data rombongan belajar');
+			if (!res.ok) throw new Error('Gagal memuat data master');
 			return (await res.json()) as LandingRombelData;
 		})
-		.catch(() => ({ teachers: [], students: [] }));
+		.catch(() => ({ teachers: [], rombelSummaries: [] }));
 
 	return {
 		...data,

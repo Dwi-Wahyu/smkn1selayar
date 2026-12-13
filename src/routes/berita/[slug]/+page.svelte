@@ -3,8 +3,7 @@
 	import Navbar from '#lib/components/landing/Navbar.svelte';
 	import Footer from '#lib/components/landing/Footer.svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
-	import { m } from '#lib/paraglide/messages.js';
-	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { m } from '#lib/messages.js';
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconCalendar,
@@ -33,8 +32,7 @@
 	function formatDate(val: string | Date | null | undefined): string {
 		if (!val) return '';
 		const d = new Date(val);
-		const loc = getLocale() === 'en' ? 'en-US' : 'id-ID';
-		return d.toLocaleDateString(loc, {
+		return d.toLocaleDateString('id-ID', {
 			weekday: 'long',
 			day: 'numeric',
 			month: 'long',

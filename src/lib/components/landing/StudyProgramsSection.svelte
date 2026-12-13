@@ -5,7 +5,7 @@
 		IconCircleCheck
 	} from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/messages.js';
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface StudyProgram {

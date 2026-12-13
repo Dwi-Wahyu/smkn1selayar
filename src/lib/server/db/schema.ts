@@ -204,15 +204,14 @@ export const teachers = mysqlTable('teachers', {
 		.$onUpdate(() => new Date())
 });
 
-export const students = mysqlTable('students', {
+export const studyGroupSummaries = mysqlTable('study_group_summaries', {
 	id: int('id').autoincrement().primaryKey(),
-	nama: varchar('nama', { length: 255 }).notNull(),
-	nisn: varchar('nisn', { length: 50 }).unique(),
 	studyProgramId: int('study_program_id')
 		.notNull()
 		.references(() => studyPrograms.id, { onDelete: 'cascade' }),
-	kelas: varchar('kelas', { length: 50 }).notNull(),
-	jenisKelamin: varchar('jenis_kelamin', { length: 1 }).$type<'L' | 'P'>().notNull(),
+	tingkat: varchar('tingkat', { length: 10 }).notNull(),
+	jumlahRombel: int('jumlah_rombel').notNull().default(0),
+	jumlahMurid: int('jumlah_murid').notNull().default(0),
 	tahunAjaran: varchar('tahun_ajaran', { length: 20 }),
 	createdAt: timestamp('created_at').notNull().defaultNow(),
 	updatedAt: timestamp('updated_at')
@@ -241,7 +240,7 @@ export const newsCategoriesRelations = relations(newsCategories, ({ many }) => (
 
 export const studyProgramsRelations = relations(studyPrograms, ({ many }) => ({
 	teachers: many(teachers),
-	students: many(students)
+	studyGroupSummaries: many(studyGroupSummaries)
 }));
 
 export const teachersRelations = relations(teachers, ({ one }) => ({
@@ -251,9 +250,9 @@ export const teachersRelations = relations(teachers, ({ one }) => ({
 	})
 }));
 
-export const studentsRelations = relations(students, ({ one }) => ({
+export const studyGroupSummariesRelations = relations(studyGroupSummaries, ({ one }) => ({
 	studyProgram: one(studyPrograms, {
-		fields: [students.studyProgramId],
+		fields: [studyGroupSummaries.studyProgramId],
 		references: [studyPrograms.id]
 	})
 }));

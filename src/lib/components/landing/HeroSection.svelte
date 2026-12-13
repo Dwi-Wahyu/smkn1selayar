@@ -2,7 +2,7 @@
 	import { IconArrowRight } from '@tabler/icons-svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
 	import { prefersReducedMotion } from '#lib/animations/index.js';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/messages.js';
 
 	interface Profile {
 		namaSekolah?: string;

@@ -1,8 +1,8 @@
 import { fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types.js';
 import { db } from '#lib/server/db/index.js';
-import { teachers, students, studyPrograms } from '#lib/server/db/schema.js';
-import { teacherSchema, studentSchema } from '#lib/schemas/school.js';
+import { teachers, studyGroupSummaries, studyPrograms } from '#lib/server/db/schema.js';
+import { teacherSchema, studyGroupSummarySchema } from '#lib/schemas/school.js';
 import { and, asc, count, eq, isNull, like, or, type SQL } from 'drizzle-orm';
 import { PAGE_LIMIT_OPTIONS } from '#lib/utils/rombongan-belajar.js';
 import type { ValidationError } from 'yup';
@@ -25,7 +25,8 @@ function extractYupErrors(err: ValidationError): Record<string, string> {
 }
 
 export const load: PageServerLoad = async ({ url }) => {
-	const tab = url.searchParams.get('tab') === 'murid' ? 'murid' : 'guru';
+	const rawTab = url.searchParams.get('tab');
+	const tab = rawTab === 'rombel' || rawTab === 'murid' ? 'rombel' : 'guru';
 	const search = (url.searchParams.get('q') ?? '').trim();
 	const programFilter = (url.searchParams.get('program') ?? '').trim();
 	const rawLimit = Number(url.searchParams.get('limit') ?? 10);
@@ -93,7 +94,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			totalPages: Math.max(1, Math.ceil(total / limit)),
 			programs,
 			teachers: rows,
-			students: []
+			rombelSummaries: []
 		};
 	}
 
@@ -101,33 +102,41 @@ export const load: PageServerLoad = async ({ url }) => {
 	if (search) {
 		const q = `%${search}%`;
 		conditions.push(
-			or(like(students.nama, q), like(students.nisn, q), like(students.kelas, q))!
+			or(
+				like(studyPrograms.nama, q),
+				like(studyPrograms.kode, q),
+				like(studyGroupSummaries.tingkat, q),
+				like(studyGroupSummaries.tahunAjaran, q)
+			)!
 		);
 	}
 	if (programFilter && Number(programFilter) > 0) {
-		conditions.push(eq(students.studyProgramId, Number(programFilter)));
+		conditions.push(eq(studyGroupSummaries.studyProgramId, Number(programFilter)));
 	}
 
 	const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
 	const [totalResult, rows] = await Promise.all([
-		db.select({ total: count() }).from(students).where(whereClause),
+		db
+			.select({ total: count() })
+			.from(studyGroupSummaries)
+			.leftJoin(studyPrograms, eq(studyGroupSummaries.studyProgramId, studyPrograms.id))
+			.where(whereClause),
 		db
 			.select({
-				id: students.id,
-				nama: students.nama,
-				nisn: students.nisn,
-				studyProgramId: students.studyProgramId,
+				id: studyGroupSummaries.id,
+				studyProgramId: studyGroupSummaries.studyProgramId,
 				programNama: studyPrograms.nama,
 				programKode: studyPrograms.kode,
-				kelas: students.kelas,
-				jenisKelamin: students.jenisKelamin,
-				tahunAjaran: students.tahunAjaran
+				tingkat: studyGroupSummaries.tingkat,
+				jumlahRombel: studyGroupSummaries.jumlahRombel,
+				jumlahMurid: studyGroupSummaries.jumlahMurid,
+				tahunAjaran: studyGroupSummaries.tahunAjaran
 			})
-			.from(students)
-			.leftJoin(studyPrograms, eq(students.studyProgramId, studyPrograms.id))
+			.from(studyGroupSummaries)
+			.leftJoin(studyPrograms, eq(studyGroupSummaries.studyProgramId, studyPrograms.id))
 			.where(whereClause)
-			.orderBy(asc(students.kelas), asc(students.nama))
+			.orderBy(asc(studyGroupSummaries.tingkat), asc(studyPrograms.urutan))
 			.limit(limit)
 			.offset(offset)
 	]);
@@ -144,7 +153,7 @@ export const load: PageServerLoad = async ({ url }) => {
 		totalPages: Math.max(1, Math.ceil(total / limit)),
 		programs,
 		teachers: [],
-		students: rows
+		rombelSummaries: rows
 	};
 };
 
@@ -209,62 +218,55 @@ export const actions: Actions = {
 		}
 	},
 
-	saveStudent: async ({ request }) => {
+	saveRombel: async ({ request }) => {
 		const fd = await request.formData();
 		const id = Number(fd.get('id') ?? 0);
 
 		const rawData = {
-			nama: (fd.get('nama')?.toString() ?? '').trim(),
-			nisn: cleanStr(fd.get('nisn')),
 			studyProgramId: Number(fd.get('studyProgramId') ?? 0),
-			kelas: (fd.get('kelas')?.toString() ?? '').trim(),
-			jenisKelamin: (fd.get('jenisKelamin')?.toString() ?? '').trim() as 'L' | 'P',
+			tingkat: (fd.get('tingkat')?.toString() ?? '').trim(),
+			jumlahRombel: Number(fd.get('jumlahRombel') ?? 0),
+			jumlahMurid: Number(fd.get('jumlahMurid') ?? 0),
 			tahunAjaran: cleanStr(fd.get('tahunAjaran'))
 		};
 
 		try {
-			await studentSchema.validate(rawData, { abortEarly: false });
+			await studyGroupSummarySchema.validate(rawData, { abortEarly: false });
 		} catch (validationErr) {
 			return fail(400, {
 				errors: extractYupErrors(validationErr as ValidationError),
-				message: 'Mohon periksa kembali isian data murid.'
+				message: 'Mohon periksa kembali isian data rombongan belajar.'
 			});
 		}
 
 		try {
 			if (id > 0) {
 				await db
-					.update(students)
+					.update(studyGroupSummaries)
 					.set({ ...rawData, updatedAt: new Date() })
-					.where(eq(students.id, id));
-				return { success: true, message: 'Data murid berhasil diperbarui.' };
+					.where(eq(studyGroupSummaries.id, id));
+				return { success: true, message: 'Data rombongan belajar berhasil diperbarui.' };
 			}
 
-			await db.insert(students).values(rawData);
-			return { success: true, message: 'Data murid berhasil ditambahkan.' };
-		} catch (err: any) {
-			if (err?.code === 'ER_DUP_ENTRY') {
-				return fail(400, {
-					errors: { nisn: 'NISN sudah terdaftar pada data murid lain.' },
-					message: 'NISN sudah terdaftar pada data murid lain.'
-				});
-			}
-			console.error('Error saveStudent:', err);
-			return fail(500, { message: 'Gagal menyimpan data murid.' });
+			await db.insert(studyGroupSummaries).values(rawData);
+			return { success: true, message: 'Data rombongan belajar berhasil ditambahkan.' };
+		} catch (err) {
+			console.error('Error saveRombel:', err);
+			return fail(500, { message: 'Gagal menyimpan data rombongan belajar.' });
 		}
 	},
 
-	deleteStudent: async ({ request }) => {
+	deleteRombel: async ({ request }) => {
 		const fd = await request.formData();
 		const id = Number(fd.get('id') ?? 0);
-		if (!id) return fail(400, { message: 'ID murid tidak valid.' });
+		if (!id) return fail(400, { message: 'ID rombongan belajar tidak valid.' });
 
 		try {
-			await db.delete(students).where(eq(students.id, id));
-			return { success: true, message: 'Data murid berhasil dihapus.' };
+			await db.delete(studyGroupSummaries).where(eq(studyGroupSummaries.id, id));
+			return { success: true, message: 'Data rombongan belajar berhasil dihapus.' };
 		} catch (err) {
-			console.error('Error deleteStudent:', err);
-			return fail(500, { message: 'Gagal menghapus data murid.' });
+			console.error('Error deleteRombel:', err);
+			return fail(500, { message: 'Gagal menghapus data rombongan belajar.' });
 		}
 	}
 };

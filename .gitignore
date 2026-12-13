@@ -26,3 +26,5 @@ src/lib/paraglide
 project.inlang/cache/
 
 ecosystem.config.cjs
+guru-dan-rombel.xlsx
+.~lock.*

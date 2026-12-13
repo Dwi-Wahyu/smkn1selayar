@@ -2,7 +2,7 @@
 	import type { PageProps } from './$types.js';
 	import Navbar from '#lib/components/landing/Navbar.svelte';
 	import Footer from '#lib/components/landing/Footer.svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/messages.js';
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 	import {
 		IconChevronRight,

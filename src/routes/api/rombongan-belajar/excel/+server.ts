@@ -2,13 +2,18 @@ import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
 import * as XLSX from 'xlsx';
 import { db } from '#lib/server/db/index.js';
-import { teachers, students, studyPrograms } from '#lib/server/db/schema.js';
-import { asc, eq } from 'drizzle-orm';
-import { formatJenisKelamin, parseJenisKelamin } from '#lib/utils/rombongan-belajar.js';
+import { teachers, studyGroupSummaries, studyPrograms } from '#lib/server/db/schema.js';
+import { and, asc, eq } from 'drizzle-orm';
 
 function cleanStr(val: unknown): string | null {
 	const s = String(val ?? '').trim();
 	return s.length > 0 ? s : null;
+}
+
+function cleanNipOrDash(val: unknown): string | null {
+	const s = cleanStr(val);
+	if (!s || s === '-') return null;
+	return s;
 }
 
 export const GET: RequestHandler = async ({ url, locals }) => {
@@ -16,7 +21,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		throw error(401, 'Tidak memiliki akses.');
 	}
 
-	const type = url.searchParams.get('type') === 'murid' ? 'murid' : 'guru';
+	const rawType = url.searchParams.get('type');
+	const type = rawType === 'rombel' || rawType === 'murid' ? 'rombel' : 'guru';
 	const mode = url.searchParams.get('mode') === 'template' ? 'template' : 'export';
 
 	const wb = XLSX.utils.book_new();
@@ -28,20 +34,22 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		if (mode === 'template') {
 			rows = [
 				{
-					'Nama Lengkap': 'Contoh: Drs. Ahmad Fauzi, M.Pd.',
-					NIP: '197504122005011002',
-					'Kode Program Keahlian': programs[0]?.kode ?? '',
+					No: 1,
+					Nama: 'Contoh: Drs. Ahmad Fauzi, M.Pd.',
+					'NIP/NPPPK': '19750412 200501 1 002',
+					'Program Keahlian': programs[0]?.kode ?? 'TKJ',
 					Pangkat: 'Pembina',
-					Golongan: 'IV/a',
-					Jabatan: 'Guru Ahli Madya'
+					Gol: 'IV/a',
+					Mapel: `Produktif ${programs[0]?.kode ?? 'TKJ'}`
 				},
 				{
-					'Nama Lengkap': 'Contoh: Siti Rahmawati, S.Pd.',
-					NIP: '',
-					'Kode Program Keahlian': '',
-					Pangkat: '',
-					Golongan: '',
-					Jabatan: 'Guru Mata Pelajaran Umum'
+					No: 2,
+					Nama: 'Contoh: Siti Rahmawati, S.Pd.',
+					'NIP/NPPPK': '',
+					'Program Keahlian': 'Umum',
+					Pangkat: 'Ahli Pertama',
+					Gol: 'IX',
+					Mapel: 'Bahasa Indonesia'
 				}
 			];
 		} else {
@@ -50,7 +58,6 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 					nama: teachers.nama,
 					nip: teachers.nip,
 					kodeProgram: studyPrograms.kode,
-					namaProgram: studyPrograms.nama,
 					pangkat: teachers.pangkat,
 					golongan: teachers.golongan,
 					jabatan: teachers.jabatan
@@ -61,13 +68,12 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 
 			rows = data.map((item, idx) => ({
 				No: idx + 1,
-				'Nama Lengkap': item.nama,
-				NIP: item.nip ?? '',
-				'Kode Program Keahlian': item.kodeProgram ?? '',
-				'Program Keahlian': item.namaProgram ?? 'Umum',
+				Nama: item.nama,
+				'NIP/NPPPK': item.nip ?? '',
+				'Program Keahlian': item.kodeProgram ?? 'Umum',
 				Pangkat: item.pangkat ?? '',
-				Golongan: item.golongan ?? '',
-				Jabatan: item.jabatan ?? ''
+				Gol: item.golongan ?? '',
+				Mapel: item.jabatan ?? ''
 			}));
 		}
 
@@ -79,43 +85,42 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		if (mode === 'template') {
 			rows = [
 				{
-					'Nama Lengkap': 'Contoh: Andi Muhammad Yusuf',
-					NISN: '0081234567',
+					No: 1,
 					'Kode Program Keahlian': programs[0]?.kode ?? 'TKJ',
-					Kelas: `X ${programs[0]?.kode ?? 'TKJ'} 1`,
-					'Jenis Kelamin': 'L',
+					'Program Keahlian': programs[0]?.nama ?? 'Teknik Komputer dan Jaringan',
+					Tingkat: '10',
+					'Jumlah Rombel': 2,
+					'Jumlah Murid': 64,
 					'Tahun Ajaran': '2025/2026'
 				}
 			];
 		} else {
 			const data = await db
 				.select({
-					nama: students.nama,
-					nisn: students.nisn,
 					kodeProgram: studyPrograms.kode,
 					namaProgram: studyPrograms.nama,
-					kelas: students.kelas,
-					jenisKelamin: students.jenisKelamin,
-					tahunAjaran: students.tahunAjaran
+					tingkat: studyGroupSummaries.tingkat,
+					jumlahRombel: studyGroupSummaries.jumlahRombel,
+					jumlahMurid: studyGroupSummaries.jumlahMurid,
+					tahunAjaran: studyGroupSummaries.tahunAjaran
 				})
-				.from(students)
-				.leftJoin(studyPrograms, eq(students.studyProgramId, studyPrograms.id))
-				.orderBy(asc(students.kelas), asc(students.nama));
+				.from(studyGroupSummaries)
+				.leftJoin(studyPrograms, eq(studyGroupSummaries.studyProgramId, studyPrograms.id))
+				.orderBy(asc(studyGroupSummaries.tingkat), asc(studyPrograms.urutan));
 
 			rows = data.map((item, idx) => ({
 				No: idx + 1,
-				'Nama Lengkap': item.nama,
-				NISN: item.nisn ?? '',
 				'Kode Program Keahlian': item.kodeProgram ?? '',
 				'Program Keahlian': item.namaProgram ?? '',
-				Kelas: item.kelas,
-				'Jenis Kelamin': formatJenisKelamin(item.jenisKelamin),
+				Tingkat: item.tingkat,
+				'Jumlah Rombel': item.jumlahRombel,
+				'Jumlah Murid': item.jumlahMurid,
 				'Tahun Ajaran': item.tahunAjaran ?? ''
 			}));
 		}
 
 		const ws = XLSX.utils.json_to_sheet(rows);
-		XLSX.utils.book_append_sheet(wb, ws, 'Data Murid');
+		XLSX.utils.book_append_sheet(wb, ws, 'Rombongan Belajar');
 	}
 
 	const refSheet = XLSX.utils.json_to_sheet(
@@ -143,7 +148,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	}
 
 	const formData = await request.formData();
-	const type = formData.get('type') === 'murid' ? 'murid' : 'guru';
+	const rawType = formData.get('type');
+	const type = rawType === 'rombel' || rawType === 'murid' ? 'rombel' : 'guru';
 	const file = formData.get('file');
 
 	if (!(file instanceof File)) {
@@ -163,18 +169,24 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		});
 
 		if (rows.length === 0) {
-			return json({ success: false, message: 'Tidak ada baris data pada file Excel.' }, { status: 400 });
+			return json(
+				{ success: false, message: 'Tidak ada baris data pada file Excel.' },
+				{ status: 400 }
+			);
 		}
 
 		const programs = await db.select().from(studyPrograms);
-		const programByCode = new Map(programs.map((p) => [p.kode.toLowerCase(), p.id]));
-		const programByName = new Map(programs.map((p) => [p.nama.toLowerCase(), p.id]));
+		const programByCode = new Map(programs.map((p) => [p.kode.trim().toLowerCase(), p.id]));
+		const programByName = new Map(programs.map((p) => [p.nama.trim().toLowerCase(), p.id]));
 
 		const resolveProgramId = (rawCode: unknown, rawName?: unknown): number | null => {
 			const code = cleanStr(rawCode)?.toLowerCase();
-			if (code && programByCode.has(code)) return programByCode.get(code)!;
+			if (code && code !== 'umum' && programByCode.has(code)) return programByCode.get(code)!;
 			const name = cleanStr(rawName)?.toLowerCase();
-			if (name && programByName.has(name)) return programByName.get(name)!;
+			if (name && name !== 'umum') {
+				if (programByCode.has(name)) return programByCode.get(name)!;
+				if (programByName.has(name)) return programByName.get(name)!;
+			}
 			return null;
 		};
 
@@ -187,21 +199,21 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			for (let i = 0; i < rows.length; i++) {
 				const row = rows[i];
 				const rowNum = i + 2;
-				const nama = cleanStr(row['Nama Lengkap'] ?? row['Nama'] ?? row['nama']);
+				const nama = cleanStr(row['Nama'] ?? row['Nama Lengkap'] ?? row['nama']);
 				if (!nama) {
 					skipped++;
-					errors.push(`Baris ${rowNum}: Nama Lengkap wajib diisi.`);
+					errors.push(`Baris ${rowNum}: Nama wajib diisi.`);
 					continue;
 				}
 
-				const nip = cleanStr(row['NIP'] ?? row['nip']);
+				const nip = cleanNipOrDash(row['NIP/NPPPK'] ?? row['NIP'] ?? row['nip']);
 				const studyProgramId = resolveProgramId(
 					row['Kode Program Keahlian'] ?? row['kode_program'],
 					row['Program Keahlian'] ?? row['program_keahlian']
 				);
 				const pangkat = cleanStr(row['Pangkat'] ?? row['pangkat']);
-				const golongan = cleanStr(row['Golongan'] ?? row['golongan']);
-				const jabatan = cleanStr(row['Jabatan'] ?? row['jabatan']);
+				const golongan = cleanNipOrDash(row['Gol'] ?? row['Golongan'] ?? row['golongan']);
+				const jabatan = cleanStr(row['Mapel'] ?? row['Jabatan'] ?? row['jabatan']);
 
 				if (nip) {
 					const existing = await db
@@ -234,51 +246,52 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			for (let i = 0; i < rows.length; i++) {
 				const row = rows[i];
 				const rowNum = i + 2;
-				const nama = cleanStr(row['Nama Lengkap'] ?? row['Nama'] ?? row['nama']);
-				const kelas = cleanStr(row['Kelas'] ?? row['kelas']);
-				const jk = parseJenisKelamin(row['Jenis Kelamin'] ?? row['jenis_kelamin']);
 				const studyProgramId = resolveProgramId(
 					row['Kode Program Keahlian'] ?? row['kode_program'],
 					row['Program Keahlian'] ?? row['program_keahlian']
 				);
+				const tingkat = cleanStr(row['Tingkat'] ?? row['tingkat']);
+				const jumlahRombel = Number(row['Jumlah Rombel'] ?? row['jumlah_rombel'] ?? 0);
+				const jumlahMurid = Number(row['Jumlah Murid'] ?? row['jumlah_murid'] ?? 0);
+				const tahunAjaran = cleanStr(row['Tahun Ajaran'] ?? row['tahun_ajaran']);
 
-				if (!nama || !kelas || !jk || !studyProgramId) {
+				if (!studyProgramId || !tingkat) {
 					skipped++;
 					errors.push(
-						`Baris ${rowNum}: Nama Lengkap, Kode Program Keahlian valid, Kelas, dan Jenis Kelamin (L/P) wajib diisi.`
+						`Baris ${rowNum}: Kode/Nama Program Keahlian valid dan Tingkat wajib diisi.`
 					);
 					continue;
 				}
 
-				const nisn = cleanStr(row['NISN'] ?? row['nisn']);
-				const tahunAjaran = cleanStr(row['Tahun Ajaran'] ?? row['tahun_ajaran']);
+				const existing = await db
+					.select({ id: studyGroupSummaries.id })
+					.from(studyGroupSummaries)
+					.where(
+						and(
+							eq(studyGroupSummaries.studyProgramId, studyProgramId),
+							eq(studyGroupSummaries.tingkat, tingkat)
+						)
+					)
+					.limit(1);
 
-				if (nisn) {
-					const existing = await db
-						.select({ id: students.id })
-						.from(students)
-						.where(eq(students.nisn, nisn))
-						.limit(1);
-
-					if (existing.length > 0) {
-						await db
-							.update(students)
-							.set({ nama, studyProgramId, kelas, jenisKelamin: jk, tahunAjaran })
-							.where(eq(students.id, existing[0].id));
-						updated++;
-						continue;
-					}
-				}
-
-				await db.insert(students).values({
-					nama,
-					nisn,
+				const payload = {
 					studyProgramId,
-					kelas,
-					jenisKelamin: jk,
+					tingkat,
+					jumlahRombel: Number.isFinite(jumlahRombel) ? Math.max(0, Math.floor(jumlahRombel)) : 0,
+					jumlahMurid: Number.isFinite(jumlahMurid) ? Math.max(0, Math.floor(jumlahMurid)) : 0,
 					tahunAjaran
-				});
-				inserted++;
+				};
+
+				if (existing.length > 0) {
+					await db
+						.update(studyGroupSummaries)
+						.set(payload)
+						.where(eq(studyGroupSummaries.id, existing[0].id));
+					updated++;
+				} else {
+					await db.insert(studyGroupSummaries).values(payload);
+					inserted++;
+				}
 			}
 		}
 

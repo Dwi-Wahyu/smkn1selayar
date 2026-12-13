@@ -106,18 +106,24 @@ export const teacherSchema = yup.object({
 	jabatan: yup.string().trim().nullable()
 });
 
-export const studentSchema = yup.object({
-	nama: yup.string().trim().required('Nama lengkap murid wajib diisi'),
-	nisn: yup.string().trim().nullable(),
+export const studyGroupSummarySchema = yup.object({
 	studyProgramId: yup
 		.number()
 		.typeError('Program keahlian wajib dipilih')
 		.required('Program keahlian wajib dipilih')
 		.min(1, 'Program keahlian wajib dipilih'),
-	kelas: yup.string().trim().required('Kelas wajib diisi'),
-	jenisKelamin: yup
-		.string()
-		.oneOf(['L', 'P'], 'Jenis kelamin wajib dipilih')
-		.required('Jenis kelamin wajib dipilih'),
+	tingkat: yup.string().trim().required('Tingkat kelas wajib diisi'),
+	jumlahRombel: yup
+		.number()
+		.typeError('Jumlah rombel harus berupa angka')
+		.integer('Jumlah rombel harus berupa bilangan bulat')
+		.min(0, 'Jumlah rombel minimal 0')
+		.required('Jumlah rombel wajib diisi'),
+	jumlahMurid: yup
+		.number()
+		.typeError('Jumlah murid harus berupa angka')
+		.integer('Jumlah murid harus berupa bilangan bulat')
+		.min(0, 'Jumlah murid minimal 0')
+		.required('Jumlah murid wajib diisi'),
 	tahunAjaran: yup.string().trim().nullable()
 });

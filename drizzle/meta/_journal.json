@@ -43,6 +43,13 @@
       "when": 1797068057916,
       "tag": "0005_damp_makkari",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1797158205305,
+      "tag": "0006_massive_norrin_radd",
+      "breakpoints": true
     }
   ]
 }

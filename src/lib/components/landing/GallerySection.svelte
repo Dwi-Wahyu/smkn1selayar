@@ -2,7 +2,7 @@
 	import { IconTag, IconCalendar, IconZoomIn, IconPhoto } from '@tabler/icons-svelte';
 	import LightboxModal from './LightboxModal.svelte';
 	import Reveal from '#lib/components/Reveal.svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/messages.js';
 	import { getOptimizedImageUrl, getResponsiveSrcSet } from '#lib/utils/image.js';
 
 	interface GalleryItem {

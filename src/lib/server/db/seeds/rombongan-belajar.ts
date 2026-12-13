@@ -1,116 +1,190 @@
 import 'dotenv/config';
-import { fakerID_ID as faker } from '@faker-js/faker';
+import path from 'node:path';
+import * as XLSX from 'xlsx';
+import { eq } from 'drizzle-orm';
 import { createSeedClient } from './client.js';
-import { studyPrograms, teachers, students } from '../schema.js';
+import { studyPrograms, teachers, studyGroupSummaries } from '../schema.js';
 import type { MySql2Database } from 'drizzle-orm/mysql2';
 import type * as schema from '../schema.js';
 
-const PANGKAT_GOLONGAN: Array<{ pangkat: string | null; golongan: string | null }> = [
-	{ pangkat: 'Pembina Utama Muda', golongan: 'IV/c' },
-	{ pangkat: 'Pembina Tingkat I', golongan: 'IV/b' },
-	{ pangkat: 'Pembina', golongan: 'IV/a' },
-	{ pangkat: 'Penata Tingkat I', golongan: 'III/d' },
-	{ pangkat: 'Penata', golongan: 'III/c' },
-	{ pangkat: 'Penata Muda Tingkat I', golongan: 'III/b' },
-	{ pangkat: 'Penata Muda', golongan: 'III/a' },
-	{ pangkat: null, golongan: null }
+const DEFAULT_EXCEL_PATH = path.resolve(process.cwd(), 'guru-dan-rombel.xlsx');
+
+const REAL_STUDY_PROGRAMS = [
+	{
+		kode: 'TKJ',
+		nama: 'Teknik Komputer dan Jaringan',
+		slug: 'teknik-komputer-dan-jaringan',
+		deskripsiSingkat:
+			'Menguasai perakitan komputer, instalasi jaringan fiber optik, administrasi server Linux, keamanan siber, dan sistem IoT kepulauan.',
+		deskripsiLengkap:
+			'<h3>Profil Kompetensi Keahlian TKJ</h3><p>Program Keahlian TKJ membekali peserta didik dengan pemahaman mendalam tentang arsitektur jaringan lokal dan luas (LAN/WAN), sistem operasi server, routing, dan infrastruktur teknologi informasi.</p>',
+		urutan: 1,
+		statusAktif: true
+	},
+	{
+		kode: 'DKV',
+		nama: 'Desain Komunikasi Visual',
+		slug: 'desain-komunikasi-visual',
+		deskripsiSingkat:
+			'Mempelajari desain grafis, ilustrasi digital, fotografi, videografi, dan produksi media kreatif berbasis industri.',
+		deskripsiLengkap:
+			'<h3>Profil Kompetensi Keahlian DKV</h3><p>Program Keahlian DKV membekali siswa dengan keterampilan komunikasi visual, branding, desain digital, serta produksi konten multimedia kreatif.</p>',
+		urutan: 2,
+		statusAktif: true
+	},
+	{
+		kode: 'ULP',
+		nama: 'Usaha Layanan Pariwisata',
+		slug: 'usaha-layanan-pariwisata',
+		deskripsiSingkat:
+			'Mengembangkan kompetensi pemanduan wisata, reservasi perjalanan, manajemen destinasi, dan layanan hospitaliti kepulauan.',
+		deskripsiLengkap:
+			'<h3>Profil Kompetensi Keahlian ULP</h3><p>Program Keahlian ULP mempersiapkan tenaga profesional di bidang pariwisata, tour guiding, tiketing, dan pengelolaan layanan perjalanan wisata.</p>',
+		urutan: 3,
+		statusAktif: true
+	},
+	{
+		kode: 'AKL',
+		nama: 'Akuntansi dan Keuangan Lembaga',
+		slug: 'akuntansi-dan-keuangan-lembaga',
+		deskripsiSingkat:
+			'Menguasai penyusunan laporan keuangan, akuntansi komputerisasi, perpajakan, dan tata kelola keuangan lembaga modern.',
+		deskripsiLengkap:
+			'<h3>Profil Kompetensi Keahlian AKL</h3><p>Program Keahlian AKL mendidik siswa menjadi tenaga akuntansi dan keuangan yang teliti, berintegritas, serta mahir mengoperasikan perangkat lunak akuntansi.</p>',
+		urutan: 4,
+		statusAktif: true
+	},
+	{
+		kode: 'MPLB',
+		nama: 'Manajemen Perkantoran dan Layanan Bisnis',
+		slug: 'manajemen-perkantoran-dan-layanan-bisnis',
+		deskripsiSingkat:
+			'Mempelajari administrasi perkantoran digital, kearsipan modern, korespondensi bisnis, dan pelayanan prima.',
+		deskripsiLengkap:
+			'<h3>Profil Kompetensi Keahlian MPLB</h3><p>Program Keahlian MPLB membekali siswa dengan keterampilan manajemen administrasi perkantoran modern, teknologi perkantoran, dan layanan bisnis profesional.</p>',
+		urutan: 5,
+		statusAktif: true
+	}
 ];
 
-const JABATAN_GURU = [
-	'Guru Ahli Madya',
-	'Guru Ahli Muda',
-	'Guru Ahli Pertama',
-	'Kepala Program Keahlian',
-	'Guru Produktif',
-	'Guru Mata Pelajaran Umum',
-	'Wali Kelas'
-];
-
-const GELAR_BELAKANG = ['S.Pd.', 'S.Pd., M.Pd.', 'S.T.', 'S.Kom.', 'S.Pi.', 'S.Tr.Pi.', 'M.T.'];
-
-function generateNip(index: number): string {
-	const birthYear = faker.number.int({ min: 1968, max: 1996 });
-	const birthMonth = String(faker.number.int({ min: 1, max: 12 })).padStart(2, '0');
-	const birthDay = String(faker.number.int({ min: 1, max: 28 })).padStart(2, '0');
-	const cpnsYear = faker.number.int({ min: Math.max(birthYear + 23, 1995), max: 2024 });
-	const cpnsMonth = String(faker.number.int({ min: 1, max: 12 })).padStart(2, '0');
-	const genderDigit = faker.helpers.arrayElement(['1', '2']);
-	const seq = String(index + 1).padStart(3, '0');
-	return `${birthYear}${birthMonth}${birthDay}${cpnsYear}${cpnsMonth}${genderDigit}${seq}`;
+function cleanStr(val: unknown): string | null {
+	const s = String(val ?? '').trim();
+	return s.length > 0 ? s : null;
 }
 
-export async function seedRombonganBelajar(db: MySql2Database<typeof schema>) {
-	console.log('-> Menjalankan seeder Rombongan Belajar (Guru & Murid)...');
+function cleanNip(val: unknown): string | null {
+	const s = cleanStr(val);
+	if (!s || s === '-') return null;
+	return s;
+}
 
-	const programs = await db.select().from(studyPrograms);
-	if (programs.length === 0) {
-		console.warn('   [SKIP] Tabel study_programs kosong. Jalankan seed:programs terlebih dahulu.');
-		return;
+export async function seedRombonganBelajar(
+	db: MySql2Database<typeof schema>,
+	excelPath: string = DEFAULT_EXCEL_PATH
+) {
+	console.log('-> Menjalankan seeder Data Master (Guru & Rombongan Belajar) dari Excel...');
+
+	// Pastikan seluruh program keahlian pada Excel tersedia di study_programs
+	for (const prog of REAL_STUDY_PROGRAMS) {
+		const existing = await db
+			.select({ id: studyPrograms.id })
+			.from(studyPrograms)
+			.where(eq(studyPrograms.kode, prog.kode))
+			.limit(1);
+
+		if (existing.length === 0) {
+			await db.insert(studyPrograms).values(prog);
+			console.log(`   Program keahlian ditambahkan: ${prog.kode} - ${prog.nama}`);
+		}
 	}
 
-	const existingTeachers = await db.select({ id: teachers.id }).from(teachers).limit(1);
-	if (existingTeachers.length === 0) {
-		const teacherRows: Array<typeof teachers.$inferInsert> = [];
+	const programs = await db.select().from(studyPrograms);
+	const programByCode = new Map(programs.map((p) => [p.kode.trim().toUpperCase(), p.id]));
 
-		for (let i = 0; i < 24; i++) {
-			const isUmum = i < 6;
-			const program = isUmum ? null : programs[i % programs.length];
-			const pg = faker.helpers.arrayElement(PANGKAT_GOLONGAN);
-			const isAsn = pg.pangkat !== null;
-			const gelar = faker.helpers.arrayElement(GELAR_BELAKANG);
+	const wb = XLSX.readFile(excelPath);
+	const sheet1 = wb.Sheets[wb.SheetNames[0]];
+	const sheet2 = wb.Sheets[wb.SheetNames[1]];
+
+	const existingTeachers = await db.select({ id: teachers.id }).from(teachers).limit(1);
+	if (existingTeachers.length === 0 && sheet1) {
+		const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet1, { defval: '' });
+		const teacherRows: Array<typeof teachers.$inferInsert> = [];
+		const seenNips = new Set<string>();
+
+		for (const row of rows) {
+			const nama = cleanStr(row['Nama'] ?? row['Nama Lengkap']);
+			if (!nama) continue;
+
+			const nip = cleanNip(row['NIP/NPPPK'] ?? row['NIP']);
+			if (nip) {
+				if (seenNips.has(nip)) {
+					console.log(`   [SKIP DUPLIKAT NIP] ${nama} (${nip})`);
+					continue;
+				}
+				seenNips.add(nip);
+			}
+
+			const rawProg = cleanStr(row['Program Keahlian'] ?? row['Kode Program Keahlian']);
+			const studyProgramId =
+				rawProg && rawProg.toLowerCase() !== 'umum'
+					? (programByCode.get(rawProg.toUpperCase()) ?? null)
+					: null;
 
 			teacherRows.push({
-				nama: `${faker.person.fullName()}, ${gelar}`,
-				nip: isAsn ? generateNip(i) : null,
-				studyProgramId: program ? program.id : null,
-				pangkat: pg.pangkat,
-				golongan: pg.golongan,
-				jabatan: isUmum
-					? 'Guru Mata Pelajaran Umum'
-					: faker.helpers.arrayElement(JABATAN_GURU)
+				nama,
+				nip,
+				studyProgramId,
+				pangkat: cleanStr(row['Pangkat']),
+				golongan: cleanNip(row['Gol'] ?? row['Golongan']),
+				jabatan: cleanStr(row['Mapel'] ?? row['Jabatan'])
 			});
 		}
 
-		await db.insert(teachers).values(teacherRows);
-		console.log(`   Berhasil menambahkan ${teacherRows.length} data guru.`);
+		if (teacherRows.length > 0) {
+			await db.insert(teachers).values(teacherRows);
+			console.log(`   Berhasil menambahkan ${teacherRows.length} data guru dari Excel.`);
+		}
 	} else {
 		console.log('   Data guru sudah ada, melewati proses insert.');
 	}
 
-	const existingStudents = await db.select({ id: students.id }).from(students).limit(1);
-	if (existingStudents.length === 0) {
-		const studentRows: Array<typeof students.$inferInsert> = [];
-		const tingkatList = ['X', 'XI', 'XII'];
-		let nisnCounter = 1;
+	const existingSummaries = await db
+		.select({ id: studyGroupSummaries.id })
+		.from(studyGroupSummaries)
+		.limit(1);
 
-		for (const program of programs) {
-			for (const tingkat of tingkatList) {
-				for (let rombel = 1; rombel <= 2; rombel++) {
-					const kelas = `${tingkat} ${program.kode} ${rombel}`;
-					for (let s = 0; s < 5; s++) {
-						const jk = faker.helpers.arrayElement<'L' | 'P'>(['L', 'P']);
-						const fullName = faker.person.fullName({
-							sex: jk === 'L' ? 'male' : 'female'
-						});
-						const nisn = `00${faker.number.int({ min: 7, max: 9 })}${String(nisnCounter++).padStart(7, '0')}`;
+	if (existingSummaries.length === 0 && sheet2) {
+		const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet2, { defval: '' });
+		const summaryRows: Array<typeof studyGroupSummaries.$inferInsert> = [];
+		const programCodes = ['TKJ', 'DKV', 'ULP', 'AKL', 'MPLB'];
 
-						studentRows.push({
-							nama: fullName,
-							nisn,
-							studyProgramId: program.id,
-							kelas,
-							jenisKelamin: jk,
-							tahunAjaran: '2025/2026'
-						});
-					}
-				}
+		for (const row of rows) {
+			const tingkat = cleanStr(row['Tingkat']);
+			if (!tingkat) continue;
+
+			for (const kode of programCodes) {
+				const studyProgramId = programByCode.get(kode);
+				if (!studyProgramId) continue;
+
+				const jumlahRombel = Number(row[kode] ?? 0);
+				summaryRows.push({
+					studyProgramId,
+					tingkat,
+					jumlahRombel: Number.isFinite(jumlahRombel) ? jumlahRombel : 0,
+					jumlahMurid: 0,
+					tahunAjaran: '2025/2026'
+				});
 			}
 		}
 
-		await db.insert(students).values(studentRows);
-		console.log(`   Berhasil menambahkan ${studentRows.length} data murid.`);
+		if (summaryRows.length > 0) {
+			await db.insert(studyGroupSummaries).values(summaryRows);
+			console.log(
+				`   Berhasil menambahkan ${summaryRows.length} data rangkuman rombongan belajar dari Excel.`
+			);
+		}
 	} else {
-		console.log('   Data murid sudah ada, melewati proses insert.');
+		console.log('   Data rombongan belajar sudah ada, melewati proses insert.');
 	}
 }
 
@@ -118,9 +192,9 @@ if (import.meta.main || process.argv[1]?.endsWith('rombongan-belajar.ts')) {
 	const { pool, db } = createSeedClient();
 	try {
 		await seedRombonganBelajar(db);
-		console.log('=== Seeder Rombongan Belajar selesai ===');
+		console.log('=== Seeder Data Master selesai ===');
 	} catch (err) {
-		console.error('Error saat menjalankan seeder Rombongan Belajar:', err);
+		console.error('Error saat menjalankan seeder Data Master:', err);
 		process.exit(1);
 	} finally {
 		await pool.end();
