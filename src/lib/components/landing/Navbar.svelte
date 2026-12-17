@@ -46,6 +46,7 @@
 			{ name: m.nav_news(), href: '/berita' },
 			{ name: m.nav_partner(), href: '/mitra' },
 			{ name: m.nav_study_groups(), href: '/data-master' },
+			{ name: m.nav_contact(), href: '/#kontak' },
 		];
 	});
 
